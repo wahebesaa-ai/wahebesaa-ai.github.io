@@ -142,6 +142,10 @@ input[type="checkbox"]:focus-visible { outline: 3px solid var(--warm); outline-o
 .warn { background: var(--warm-soft); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
 .warn ul { padding-inline-start: 20px; margin: 4px 0 0; }
 .warn li { margin: 4px 0; }
+.hidden { display: none !important; }
+#w-chart { margin-top: 10px; }
+#w-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+#w-msg { min-height: 1.4em; }
 </style>
 
 <div class="wrap">
@@ -184,14 +188,30 @@ input[type="checkbox"]:focus-visible { outline: 3px solid var(--warm); outline-o
     </div>
   </section>
 
-  <section class="warn" aria-labelledby="h-warn">
-    <h2 id="h-warn">توقف واستشر فوراً إذا</h2>
-    <ul>
-      <li>شعرت بدوخة أو ألم في الصدر أو ضيق نفس غير معتاد.</li>
-      <li>كنت متعباً أو مصاباً، فلا تركض.</li>
-    </ul>
-    <p class="muted" style="color:var(--ink); margin-top:8px">لا تستخدم الميزان أو رقم خسارة أسبوعي لتحكم على نجاحك. ركّز على النشاط والطاقة والنوم والعادات. إذا كان عندك قلق بشأن وزنك، تحدث مع ولي أمرك وطبيب أو أخصائي تغذية يناسب عمرك.</p>
+  <section class="card" aria-labelledby="h-weight">
+    <h2 id="h-weight">الوزن</h2>
+    <div id="w-start-form" class="hidden">
+      <p class="muted">سجّل وزن البداية مرة وحدة.</p>
+      <div class="row">
+        <input type="date" id="ws-date">
+        <input type="number" id="ws-kg" min="20" max="300" step="0.1" placeholder="كغ">
+        <button class="primary" id="ws-save">حفظ</button>
+      </div>
+    </div>
+    <div id="w-week-form" class="hidden">
+      <p class="muted">سجّل وزنك مرة كل أسبوع.</p>
+      <div class="row">
+        <input type="date" id="ww-date">
+        <input type="number" id="ww-kg" min="20" max="300" step="0.1" placeholder="كغ">
+        <button class="primary" id="ww-save">حفظ وزن الأسبوع</button>
+      </div>
+    </div>
+    <p class="muted" id="w-msg" role="status"></p>
+    <svg id="w-chart" viewBox="0 0 320 140" width="100%" role="img" aria-label="رسم بياني للوزن"></svg>
+    <ul id="w-list" style="padding-inline-start:0; list-style:none;"></ul>
   </section>
+
+  <p class="muted" style="margin-top:14px">إذا شعرت بدوخة أو ألم في الصدر أو ضيق نفس، توقف فوراً واستشر طبيباً.</p>
 
 
 </div>
@@ -396,6 +416,96 @@ input[type="checkbox"]:focus-visible { outline: 3px solid var(--warm); outline-o
 
   renderCalendar();
   renderPanel();
+})();
+
+(function () {
+  var KEY = 'hd-weight';
+  var msg = document.getElementById('w-msg');
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function store(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  function todayStr() {
+    var t = new Date();
+    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  }
+  // Monday that starts the week of this date, used to allow one weekly entry.
+  function weekKey(s) {
+    var d = new Date(s + 'T00:00:00');
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function validKg(v) { return v >= 20 && v <= 300; }
+
+  function render() {
+    var a = load().sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    var start = a.filter(function (e) { return e.kind === 'start'; })[0];
+    document.getElementById('w-start-form').classList.toggle('hidden', !!start);
+    document.getElementById('w-week-form').classList.toggle('hidden', !start);
+    if (!document.getElementById('ws-date').value) document.getElementById('ws-date').value = todayStr();
+    if (!document.getElementById('ww-date').value) document.getElementById('ww-date').value = todayStr();
+
+    var ul = document.getElementById('w-list');
+    ul.innerHTML = '';
+    a.forEach(function (e) {
+      var li = document.createElement('li');
+      var left = document.createElement('span');
+      left.textContent = (e.kind === 'start' ? 'البداية' : 'أسبوع') + ' · ' + e.date;
+      var right = document.createElement('span');
+      var diff = start && e.kind === 'week' ? (e.kg - start.kg).toFixed(1) : '';
+      right.textContent = e.kg + ' كغ' + (diff !== '' ? ' (' + (diff > 0 ? '+' : '') + diff + ')' : '');
+      li.appendChild(left);
+      li.appendChild(right);
+      ul.appendChild(li);
+    });
+
+    var svg = document.getElementById('w-chart');
+    if (a.length > 1) {
+      var kgs = a.map(function (e) { return e.kg; });
+      var min = Math.min.apply(null, kgs), max = Math.max.apply(null, kgs);
+      var pad = Math.max(0.5, (max - min) * 0.1);
+      min -= pad; max += pad;
+      var W = 320, H = 140, P = 20;
+      var pts = a.map(function (e, i) {
+        var x = P + (W - 2 * P) * (i / (a.length - 1));
+        var y = H - P - (H - 2 * P) * ((e.kg - min) / (max - min));
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      }).join(' ');
+      svg.innerHTML = '<polyline fill="none" stroke-width="3" points="' + pts + '" style="stroke:var(--accent)"/>';
+    } else {
+      svg.innerHTML = '<text x="160" y="70" text-anchor="middle" style="fill:var(--muted)">سجّل قياسين على الأقل لتظهر الرسمة</text>';
+    }
+  }
+
+  document.getElementById('ws-save').addEventListener('click', function () {
+    var date = document.getElementById('ws-date').value;
+    var kg = Math.round(parseFloat(document.getElementById('ws-kg').value) * 10) / 10;
+    if (!date || !validKg(kg)) { msg.textContent = 'أدخل تاريخ ووزن بين 20 و300 كغ.'; return; }
+    var a = load();
+    a.push({ date: date, kg: kg, kind: 'start' });
+    store(a);
+    msg.textContent = 'تم حفظ وزن البداية.';
+    render();
+  });
+
+  document.getElementById('ww-save').addEventListener('click', function () {
+    var date = document.getElementById('ww-date').value;
+    var kg = Math.round(parseFloat(document.getElementById('ww-kg').value) * 10) / 10;
+    if (!date || !validKg(kg)) { msg.textContent = 'أدخل تاريخ ووزن بين 20 و300 كغ.'; return; }
+    var a = load();
+    var wk = weekKey(date);
+    var existing = a.filter(function (e) { return e.kind === 'week' && weekKey(e.date) === wk; })[0];
+    if (existing) {
+      existing.date = date;
+      existing.kg = kg;
+      msg.textContent = 'حدّثنا وزن هذا الأسبوع.';
+    } else {
+      a.push({ date: date, kg: kg, kind: 'week' });
+      msg.textContent = 'تم حفظ وزن الأسبوع.';
+    }
+    store(a);
+    render();
+  });
+
+  render();
 })();
 </script>
 
