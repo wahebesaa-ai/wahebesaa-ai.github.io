@@ -32,7 +32,8 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let n = {};
   try { n = e.data.json(); } catch (err) {}
-  e.waitUntil(self.registration.showNotification(n.title || 'نمط حياة', { body: n.body || 'افتح التطبيق وشوف خطوتك الجاي.', tag: n.tag || 'app', icon: '/icon-192.png', badge: '/badge.png', lang: 'ar', dir: 'rtl' }));
+  e.waitUntil(self.registration.showNotification(n.title || 'نمط حياة', { body: n.body || 'افتح التطبيق وشوف خطوتك الجاي.', tag: String(n.tag || 'app').replace(/-\d$/, ''), renotify: true, // a follow-up replaces the first one
+    icon: '/icon-192.png', badge: '/badge.png', lang: 'ar', dir: 'rtl' }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
