@@ -2242,7 +2242,7 @@ var HD = (function () {
     var fail = function (t) { busy = false; shotMsg = t; look = HD.times(today()).map(function (x) { return x[0]; }).indexOf(id); renderNow(); };
     if (day !== HD.ymd(today())) return fail('بدأ يوم جديد، فما قدرنا نسجل صورة أمس.');
     busy = true; shotMsg = ''; renderNow();
-    takenAt(f).then(function (t) { if (Math.abs(Date.now() - t) > 10 * 60000) throw new Error('old'); return shrink(f); }).then(function (src) { return keep(id, src);
+    takenAt(f).then(function (t) { return shrink(f); }).then(function (src) { return keep(id, src);
     }).catch(function (e) { fail(e && e.message === 'old' ? 'هاي صورة قديمة. صوّر وجبتك الآن واختارها خلال 10 دقائق.' : e && e.message === 'dark' ? 'الصورة طلعت سودا. جرّب تصوّر مرة ثانية.' : e && e.message === 'decode' ? 'ما قدرنا نفتح الصورة. جرّب تصوّر مرة ثانية.' : 'ما قدرنا نحفظ الصورة على هذا الجهاز، فالوجبة ما تسجلت.'); });
   }
   $('shot').addEventListener('change', taken); $('shot-pick').addEventListener('change', taken);
