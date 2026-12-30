@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><title>test</title><style>body{margin:0;font:12px monospace;direction:ltr}canvas{display:block}</style><canvas id=c></canvas><pre id=o>start</pre><script type=module>
+const o=document.getElementById('o'),log=t=>o.textContent+='\n'+t;
+try{
+const F=await import('./food.js?'+Date.now()),L=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+const ID='Xenova/clip-vit-base-patch16',tk=await L.AutoTokenizer.from_pretrained(ID),tm=await L.CLIPTextModelWithProjection.from_pretrained(ID,{dtype:location.hash==='#q'?'q8':'fp32',device:'wasm'});
+const T=['a photo of {}, a type of food.','a plate of {}.','a close-up photo of {}.'],E=[];
+for(let i=0;i<F.TEXTS.length;i++){const food=i<F.FOODS.length,t=food?T.map(x=>x.replace('{}',F.TEXTS[i])):['a photo of '+F.TEXTS[i]+'.'];const r=await tm(tk(t,{padding:true,truncation:true}));const d=r.text_embeds.data,s=new Float32Array(512);for(let k=0;k<t.length;k++){const u=F.unit(Float32Array.from(d.slice(k*512,k*512+512)));u.forEach((x,j)=>s[j]+=x)}E.push(F.unit(s))}
+log('embedded '+E.length);
+// int8 as grey pixels: 512 wide, one row per text
+const c=document.getElementById('c');c.width=512;c.height=E.length;const x=c.getContext('2d'),im=x.createImageData(512,E.length);
+const Q=E.map(e=>{const m=Math.max(...e.map(Math.abs));return e.map(v=>Math.round(v/m*127))});
+Q.forEach((q,r)=>q.forEach((v,k)=>{const p=(r*512+k)*4;im.data[p]=im.data[p+1]=im.data[p+2]=v+128;im.data[p+3]=255}));x.putImageData(im,0,0);
+await F.load(p=>0,Q.map(q=>F.unit(Float32Array.from(q))));log('model ready dpr '+devicePixelRatio);
+for(const w of ['Banana','Apple','White_rice','Maqluba','Mansaf','Mujaddara','Musakhan','Dolma','Hummus','Falafel','Tabbouleh','Fattoush','Shakshouka','Knafeh','Ful_medames','French_fries','Pizza','Hamburger','Shawarma','Fried_egg','Boiled_egg','Labneh','Lentil_soup','Roast_chicken','Mulukhiyah','Fruit_salad','Spaghetti','Watermelon','Date_palm','Croissant','Salad','Breakfast','Full_breakfast','Cat','Living_room','Laptop']){
+ try{const j=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(r=>r.json());const im=new Image();im.crossOrigin='anonymous';im.src=j.thumbnail.source;await im.decode();const t=performance.now(),r=await F.look(im);log(w+' ['+Math.round(performance.now()-t)+'ms] bad '+r.bad.toFixed(2)+' | '+r.rank.slice(0,5).map(a=>F.FOODS[a.i][1].slice(0,18)+' '+a.whole.toFixed(2)+'/'+a.part.toFixed(2)).join(' | '))}catch(e){log(w+' ERR '+e.message)}}
+log('DONE');
+}catch(e){log('FAIL '+e.message+' '+e.stack)}
+</script>
