@@ -223,14 +223,6 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--done); f
 <body>
 
 <div class="wrap">
-  <header class="hero">
-    <span class="chip">الهدف: نزول حوالي 1 كغ كل أسبوع</span>
-    <h1>برنامج نمط حياة صحي</h1>
-    <p>يبدأ من 1 يناير 2027. اختر يوم من التقويم، شوف وجباته وحركته، وعلّم اللي خلّصته.</p>
-    <div class="bar big" aria-hidden="true"><span id="year-bar"></span></div>
-    <p style="margin-top:8px">أنجزت <b id="year-pct">0٪</b> من البرنامج كله</p>
-  </header>
-
   <section class="card" id="acc" aria-label="الحساب" hidden>
     <div id="acc-out">
       <h2>تسجيل الدخول</h2>
@@ -248,6 +240,16 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--done); f
     </div>
     <p class="muted" id="acc-msg" role="status"></p>
   </section>
+
+  <div id="app" hidden>
+  <header class="hero">
+    <span class="chip">الهدف: نزول حوالي 1 كغ كل أسبوع</span>
+    <h1>برنامج نمط حياة صحي</h1>
+    <p>يبدأ من 1 يناير 2027. اختر يوم من التقويم، شوف وجباته وحركته، وعلّم اللي خلّصته.</p>
+    <div class="bar big" aria-hidden="true"><span id="year-bar"></span></div>
+    <p style="margin-top:8px">أنجزت <b id="year-pct">0٪</b> من البرنامج كله</p>
+  </header>
+
 
   <section class="card" aria-label="التقويم">
     <div class="row">
@@ -315,6 +317,7 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--done); f
   </section>
 
   <p class="note">الهدف حوالي 1 كغ في الأسبوع، وهو معدل مناسب لمعظم البالغين. إذا كان عمرك أقل من 18 سنة، أو عندك مرض، أو تاخذ دواء، استشر طبيبك قبل أي تغيير. إذا شعرت بدوخة أو ألم في الصدر أو ضيق نفس، توقف فوراً واستشر طبيباً.</p>
+  </div>
 </div>
 
 <script>
@@ -790,8 +793,9 @@ var hdSync = { push: function () {} };
     return found;
   }
 
-  function showOut() { out.hidden = false; inn.hidden = true; }
-  function showIn() { out.hidden = true; inn.hidden = false; who.textContent = 'داخل بحسابك. بياناتك تتزامن تلقائياً.'; }
+  var app = document.getElementById('app');
+  function showOut() { out.hidden = false; inn.hidden = true; app.hidden = true; }
+  function showIn() { out.hidden = true; inn.hidden = false; app.hidden = false; who.textContent = 'داخل بحسابك. بياناتك تتزامن تلقائياً.'; }
 
   // Each save made by the page is sent to the server for this account.
   hdSync.push = function (key, value) {
