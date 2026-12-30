@@ -443,6 +443,8 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 .state { color: var(--muted); text-align: center; margin: 0; }
 .state:not(:empty) { margin-bottom: 8px; }
 .state.bad { color: var(--ink); background: var(--warm-soft); border-radius: 14px; padding: 12px 14px; text-align: start; }
+.link { align-self: flex-start; border: 0; background: none; color: var(--accent); padding: 0; margin: -12px 0 8px; }
+.view .code { text-align: center; font-size: 1.7rem; font-weight: 700; letter-spacing: .3em; }
 .foot { text-align: center; margin: 6px 0 0; }
 .foot button { border: 0; background: none; color: var(--accent); padding: 0 6px; }
 .view .busy { opacity: .75; }
@@ -484,7 +486,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <div class="pass"><input type="password" id="signup-pass" name="password" autocomplete="new-password" dir="ltr" aria-describedby="signup-pass-err"><button type="button" class="eye" aria-label="إظهار كلمة السر" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M4 4l16 16"/></svg></button></div>
       <p class="err" id="signup-pass-err" role="alert"></p>
       <p class="rule" id="signup-rule"><i aria-hidden="true"></i>8 أحرف أو أكثر</p>
-      <p class="keep">احفظ كلمة السر بمكان آمن. حالياً ما في طريقة لاسترجاعها.</p>
+      <p class="keep" id="no-reset">احفظ كلمة السر بمكان آمن. حالياً ما في طريقة لاسترجاعها.</p>
       <button type="submit" class="primary big">أنشئ حسابي</button>
       <p class="state" role="status"></p>
       <p class="foot">عندك حساب؟ <button type="button" data-go="login">سجّل دخولك</button></p>
@@ -499,9 +501,35 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <label for="login-pass">كلمة السر</label>
       <div class="pass"><input type="password" id="login-pass" name="password" autocomplete="current-password" dir="ltr" aria-describedby="login-pass-err"><button type="button" class="eye" aria-label="إظهار كلمة السر" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M4 4l16 16"/></svg></button></div>
       <p class="err" id="login-pass-err" role="alert"></p>
+      <button type="button" class="link" id="to-forgot" data-go="forgot" hidden>نسيت كلمة السر؟</button>
       <button type="submit" class="primary big">دخول</button>
       <p class="state" role="status"></p>
       <p class="foot">ما عندك حساب؟ <button type="button" data-go="signup">أنشئ واحد</button></p>
+    </form>
+    <form class="view" id="forgot" novalidate hidden>
+      <button type="button" class="back" data-go="login"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>
+      <h1 tabindex="-1">نسيت كلمة السر؟</h1>
+      <p class="lead">بنبعت لك كود على إيميلك، وبتختار كلمة سر جديدة.</p>
+      <label for="forgot-email">الإيميل</label>
+      <input type="email" id="forgot-email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="email" dir="ltr" placeholder="name@example.com" aria-describedby="forgot-email-err">
+      <p class="err" id="forgot-email-err" role="alert"></p>
+      <button type="submit" class="primary big">ابعت الكود</button>
+      <p class="state" role="status"></p>
+    </form>
+    <form class="view" id="reset" novalidate hidden>
+      <button type="button" class="back" data-go="forgot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>
+      <h1 tabindex="-1">شوف إيميلك</h1>
+      <p class="lead">إذا <bdi id="reset-to"></bdi> مسجل عندنا، بيوصلك كود من 6 أرقام خلال دقيقة. شوف كمان Spam.</p>
+      <label for="reset-code">الكود</label>
+      <input type="text" id="reset-code" class="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" aria-describedby="reset-code-err">
+      <p class="err" id="reset-code-err" role="alert"></p>
+      <label for="reset-pass">كلمة السر الجديدة</label>
+      <div class="pass"><input type="password" id="reset-pass" name="password" autocomplete="new-password" dir="ltr" aria-describedby="reset-pass-err"><button type="button" class="eye" aria-label="إظهار كلمة السر" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M4 4l16 16"/></svg></button></div>
+      <p class="err" id="reset-pass-err" role="alert"></p>
+      <p class="rule" id="reset-rule"><i aria-hidden="true"></i>8 أحرف أو أكثر</p>
+      <button type="submit" class="primary big" style="margin-top:12px">غيّر كلمة السر وادخل</button>
+      <p class="state" role="status"></p>
+      <p class="foot">ما وصلك؟ <button type="button" data-go="forgot">ابعت كود ثاني</button></p>
     </form>
     <details class="priv"><summary>شو بنحفظ عنك؟</summary><p>في حسابك: إيميلك وبيانات خطتك (العمر والطول والوزن، وإذا عندك مرض أو دواء) وتقدمك اليومي. صور الوجبات بتضل على جهازك. وتقدر تحذف حسابك وكل بياناته بأي وقت من صفحة «خطتي».</p></details>
     </div>
@@ -2435,7 +2463,7 @@ var HD = (function () {
   var LOCAL = ['hd-theme', 'hd-size'];
   var ERR = {
     invalid_email: 'الإيميل مش صحيح.', weak_password: 'كلمة السر لازم تكون 8 أحرف أو أكثر.', email_taken: 'هذا الإيميل مسجل قبل. اضغط دخول.',
-    invalid_credentials: 'الإيميل أو كلمة السر غلط.', too_many: 'محاولات كثيرة. استنى ربع ساعة وجرّب.'
+    invalid_credentials: 'الإيميل أو كلمة السر غلط.', bad_code: 'الكود غلط أو انتهى وقته.', mail_off: 'إرسال الكود مش متاح الآن. جرّب بعدين.', too_many: 'محاولات كثيرة. استنى ربع ساعة وجرّب.'
   };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -2445,12 +2473,14 @@ var HD = (function () {
   function mine() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (synced(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
   function token() { return get('auth-token') || ''; }
   // Welcome, sign-up and sign-in are separate views; the phone's back button moves between them.
-  var VIEWS = ['signup', 'login'], shown = null;
+  var VIEWS = ['signup', 'login', 'forgot', 'reset'], shown = null, resetFor = '';
   function go(v, quiet) {
     if (VIEWS.indexOf(v) === -1) v = '';
+    if (v === 'reset' && !resetFor) v = 'forgot';
     ['welcome'].concat(VIEWS).forEach(function (id) { $(id).hidden = id !== (v || 'welcome'); });
     $('acc').classList.toggle('form', !!v);
-    if (v && shown && shown !== v && !$(v + '-email').value) $(v + '-email').value = $(shown + '-email').value;
+    var to = $(v + '-email'), was = $(shown + '-email');
+    if (to && was && shown !== v && !to.value) to.value = was.value;
     if (v !== shown) say('', false);
     shown = v; window.scrollTo(0, 0);
     if (!quiet) $(v || 'welcome').querySelector('h1').focus({ preventScroll: true });
@@ -2475,7 +2505,7 @@ var HD = (function () {
       var h = new Date();
       $('acc-art').innerHTML = HD.tree(0.72, h, [1, 1, 1, 1, 1, 1]).replace('<svg ', '<svg preserveAspectRatio="xMidYMax slice" ');
       go(location.hash.slice(1), true);
-      fetch(API + '/').catch(function () {}); // wakes the server while the person types
+      fetch(API + '/').then(function (r) { return r.json(); }).then(function (j) { $('to-forgot').hidden = !j.mail; $('no-reset').hidden = !!j.mail; }).catch(function () {}); // wakes the server while the person types
     }
   }
   function expired() { del('auth-token'); show(false); go('login', true); $('login-email').value = get('auth-email') || ''; say('انتهت الجلسة. سجّل دخولك من جديد، وتغييراتك محفوظة على الجهاز.', true); }
@@ -2535,22 +2565,33 @@ var HD = (function () {
     put('auth-email', email);
   }
   function enter(v) {
-    var email = $(v + '-email').value.trim(), pass = $(v + '-pass').value, btn = $(v).querySelector('[type=submit]'), label = btn.textContent;
-    var badMail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), badPass = v === 'signup' ? pass.length < 8 : !pass;
-    wrong(v, 'email', badMail ? (email ? ERR.invalid_email : 'اكتب إيميلك.') : ''); wrong(v, 'pass', badPass ? (pass ? ERR.weak_password : 'اكتب كلمة السر.') : '');
-    if (badMail || badPass) { $(v + (badMail ? '-email' : '-pass')).focus(); return; }
+    var has = function (f) { return $(v + '-' + f); }, val = function (f) { return has(f) ? has(f).value : ''; };
+    var email = v === 'reset' ? resetFor : val('email').trim(), pass = val('pass'), code = val('code').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/\D/g, '');
+    var btn = $(v).querySelector('[type=submit]'), label = btn.textContent, bad = {};
+    if (has('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.email = email ? ERR.invalid_email : 'اكتب إيميلك.';
+    if (has('code') && code.length !== 6) bad.code = 'اكتب الكود كامل، 6 أرقام.';
+    if (has('pass') && (v === 'login' ? !pass : pass.length < 8)) bad.pass = pass ? ERR.weak_password : 'اكتب كلمة السر.';
+    var first = ['email', 'code', 'pass'].filter(function (f) { if (has(f)) wrong(v, f, bad[f] || ''); return bad[f]; })[0];
+    if (first) { has(first).focus(); return; }
     btn.disabled = true; btn.classList.add('busy'); btn.textContent = 'لحظة...'; say('');
     var slow = setTimeout(function () { say('السيرفر عم يصحى. ممكن تاخذ لدقيقة.'); }, 4000);
-    api('/api/' + v, 'POST', { email: email, password: pass }).then(function (j) {
+    var idle = function () { clearTimeout(slow); btn.disabled = false; btn.classList.remove('busy'); btn.textContent = label; };
+    if (v === 'forgot') {
+      api('/api/forgot', 'POST', { email: email }).then(function () { idle(); say(''); resetFor = email; $('reset-to').textContent = email; $('reset-code').value = ''; location.hash = 'reset'; },
+        function (e) { idle(); say(ERR[e.message] || 'ما قدرنا نوصل للسيرفر. تأكد من الاتصال وجرّب مرة ثانية.', true); });
+      return;
+    }
+    api('/api/' + v, 'POST', { email: email, password: pass, code: code || undefined }).then(function (j) {
       clearTimeout(slow); $(v + '-pass').value = ''; put('auth-token', j.token); switchTo(j.email);
       say(v === 'signup' ? 'تم. عم نجهّز خطتك...' : 'أهلاً. عم نحمّل بياناتك...');
       return sync(true);
     }).then(home).catch(function (e) {
-      clearTimeout(slow); btn.disabled = false; btn.classList.remove('busy'); btn.textContent = label;
+      idle();
       if (token() && e.status !== 401) { home(); return; }
       say('');
       if (e.message === 'email_taken') wrong(v, 'email', 'هذا الإيميل مسجل. اضغط «سجّل دخولك» تحت.');
       else if (e.message === 'invalid_email') wrong(v, 'email', ERR.invalid_email);
+      else if (e.message === 'bad_code') wrong(v, 'code', ERR.bad_code);
       else if (e.message === 'invalid_credentials') wrong(v, 'pass', ERR.invalid_credentials);
       else say(ERR[e.message] || 'ما قدرنا نوصل للسيرفر. تأكد من الاتصال وجرّب مرة ثانية.', true);
     });
@@ -2558,10 +2599,10 @@ var HD = (function () {
   function home() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} location.reload(); }
   VIEWS.forEach(function (v) {
     $(v).addEventListener('submit', function (e) { e.preventDefault(); enter(v); });
-    ['email', 'pass'].forEach(function (f) { $(v + '-' + f).addEventListener('input', function () { wrong(v, f, ''); }); });
-    $(v).querySelector('.eye').addEventListener('click', function () { var p = $(v + '-pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; this.setAttribute('aria-pressed', String(on)); });
+    ['email', 'code', 'pass'].forEach(function (f) { if ($(v + '-' + f)) $(v + '-' + f).addEventListener('input', function () { wrong(v, f, ''); }); });
+    if ($(v).querySelector('.eye')) $(v).querySelector('.eye').addEventListener('click', function () { var p = $(v + '-pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; this.setAttribute('aria-pressed', String(on)); });
   });
-  $('signup-pass').addEventListener('input', function () { $('signup-rule').classList.toggle('ok2', this.value.length >= 8); });
+  ['signup', 'reset'].forEach(function (v) { $(v + '-pass').addEventListener('input', function () { $(v + '-rule').classList.toggle('ok2', this.value.length >= 8); }); });
   $('acc').querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { location.hash = b.dataset.go; }); });
   window.addEventListener('hashchange', function () { if (!token()) go(location.hash.slice(1)); });
 
