@@ -1,5 +1,0 @@
-<!doctype html><meta charset=utf-8><title>test</title><pre id=o>start</pre><script type=module>
-const o=document.getElementById('o'),log=t=>o.textContent+='\n'+t;
-try{const F=await import('./food.js?v=2');await F.load(()=>{});log('ready');
-for(const w of ['Banana','White_rice','Mansaf','Hummus','Knafeh','Cat']){try{await new Promise(r=>setTimeout(r,1500));const j=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+w).then(r=>r.json());const im=new Image();im.crossOrigin='anonymous';im.src=j.thumbnail.source;await im.decode();const r=await F.look(im);log(w+' bad '+r.bad.toFixed(2)+' '+r.rank.slice(0,2).map(a=>F.FOODS[a.i][0]+' '+a.s.toFixed(2)).join(' | '))}catch(e){log(w+' ERR '+e.message)}}log('DONE')}catch(e){log('FAIL '+e.message)}
-</script>
