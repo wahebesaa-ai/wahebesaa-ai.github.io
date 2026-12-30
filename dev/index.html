@@ -474,6 +474,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 </style>
 </head>
 <body>
+<div style="position:fixed;top:0;left:0;z-index:99999;background:#d0463b;color:#fff;font:700 11px/1 system-ui;padding:3px 7px;border-bottom-right-radius:8px">ديف</div>
 <dialog id="inst" aria-labelledby="inst-t"><div>
   <h2 id="inst-t">ثبّته على هاتفك</h2>
   <div id="inst-ios"><ol><li>افتح هاي الصفحة من <b>Safari</b>.</li><li>اضغط زر المشاركة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg></li><li>انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>إضافة</b>، وافتحه من الأيقونة وسجّل دخولك.</li></ol></div>
@@ -2663,7 +2664,7 @@ var HD = (function () {
     });
   });
 
-  show(true); /* DEV: نتخطى شاشة الدخول؛ لو مسجّل دخول بتشتغل الداتا الحقيقية */
+  show(!!token());
   if (token()) sync(!get('hd-profile') || undefined).catch(function () {});
   window.addEventListener('online', function () { sync(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') sync(); });
