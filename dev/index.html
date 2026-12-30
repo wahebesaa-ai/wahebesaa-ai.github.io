@@ -474,7 +474,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 </style>
 </head>
 <body>
-<div style="position:fixed;top:0;left:0;z-index:99999;background:#d0463b;color:#fff;font:700 11px/1 system-ui;padding:3px 7px;border-bottom-right-radius:8px">ديف</div>
+<div style="position:fixed;top:0;left:0;z-index:99999;pointer-events:none;background:#d0463b;color:#fff;font:700 11px/1 system-ui;padding:3px 7px;border-bottom-right-radius:8px">ديف</div>
 <dialog id="inst" aria-labelledby="inst-t"><div>
   <h2 id="inst-t">ثبّته على هاتفك</h2>
   <div id="inst-ios"><ol><li>افتح هاي الصفحة من <b>Safari</b>.</li><li>اضغط زر المشاركة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg></li><li>انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>إضافة</b>، وافتحه من الأيقونة وسجّل دخولك.</li></ol></div>
@@ -2287,7 +2287,7 @@ var HD = (function () {
         main = '<button type="button" class="primary" data-a="photo"' + (busy ? ' disabled' : '') + '><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>' + (busy ? 'جاري الحفظ' : late ? 'صوّر وسجّلها متأخر' : 'صوّر وجبتك') + '</button><button type="button" class="pick" data-a="pick"' + (busy ? ' disabled' : '') + '>اختار صورة صوّرتها الآن</button><p class="muted hint" role="status">' + (shotMsg ? '<b>' + shotMsg + '</b>' : 'الوجبة تتسجل بعد الصورة.') + '</p>';
         if (!done) more = '<button type="button" data-a="swap">غيّر الوجبة</button><button type="button" data-a="have">من اللي عندي</button>';
       } else if (id === 'move') {
-        body = '<p>' + esc($('p-move-now').textContent) + '</p>'; main = '<button type="button" class="primary" data-a="play">ابدأ التمرين</button>'; more = '<button type="button" data-a="done">عملتها بدون مؤقّت</button>';
+        body = '<p>' + esc($('p-move-now').textContent) + '</p><p class="muted">🔥 بيحرق حوالي ' + Math.round(plansFor(d)[DEF[d.getDay()]][1].reduce(function (t, x) { return t + burn(x, x.s); }, 0)) + ' سعرة</p>'; main = '<button type="button" class="primary" data-a="play">ابدأ التمرين</button>'; more = '<button type="button" data-a="done">عملتها بدون مؤقّت</button>';
       } else if (id === 'sleep') { body = '<p>كم ساعة نمت؟</p>'; main = '<button type="button" class="primary" data-a="good">7 ساعات أو أكثر</button>'; more = '<button type="button" data-a="less">أقل من 7</button>'; }
       else { body = '<p>وزّع الماء على دفعات من الإفطار للسحور، مش مرة وحدة.</p>'; main = '<button type="button" class="primary" data-a="done">شربت ماء كفاية</button>'; }
       if (shut) main = '<button type="button" class="primary" disabled>بيفتح ' + HD.clock(s[1]) + ' · بعد ' + wait(s[1]) + '</button>';
@@ -2431,17 +2431,23 @@ var HD = (function () {
     return '<ellipse cx="100" cy="150" rx="62" ry="4" fill="#000" opacity=".25" stroke="none"/><g stroke="#5d7f74">' + (PROP[f] || '') + (f === 'row' ? '<path d="M172 76L' + q[8] + ' ' + q[9] + '" stroke="#f0a46a" stroke-width="3"/>' : '') + '</g>' +
       L([2, 10, 12], '#5fa389', 9) + L([4, 18, 20], '#47776a', 11) + L([2, 4], '#9fdcc4', 17) + L([4, 14, 16], '#6f9f90', 11) + L([2, 6, 8], '#c8efdf', 9) + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="11" fill="#f2d3b3" stroke="none"/>';
   }
+  var DEF = { 0: 'walk', 1: 'run', 2: 'power', 3: 'walk', 4: 'run', 5: 'power', 6: 'stretch' };
+  // Calories above rest, per kg per hour, by movement.
+  var NET = { walk: 3.3, run: 6, push: 2.8, squat: 2.8, row: 2.5, reach: 1.3, fold: 1.3, rest: 0.3 };
+  function burn(s, sec) { var kg = +prof().w; return (s.n === 'مشي هادي' || s.n.indexOf('تهدئة') === 0 ? 2 : NET[s.f] || 0) * (kg > 20 && kg < 400 ? kg : 70) * sec / 3600; }
+  window.dmBurn = burn; window.dmOpen = function () { openPlayer(today()); };
   function openPlayer(d) {
-    var all = plansFor(d), def = { 0: 'walk', 1: 'run', 2: 'power', 3: 'walk', 4: 'run', 5: 'power', 6: 'stretch' }[d.getDay()], back = document.activeElement;
+    var all = plansFor(d), def = DEF[d.getDay()], back = document.activeElement;
     var el = document.createElement('div'); el.id = 'player'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'التمرين');
     el.innerHTML = '<div class="in"><div class="top"><span id="pl-step"></span><button type="button" id="pl-x">إغلاق</button></div><div class="chips" id="pl-kind">' + Object.keys(all).map(function (k) { return '<button type="button" data-p="' + k + '">' + all[k][0] + '</button>'; }).join('') +
-      '</div><svg class="fig" viewBox="20 0 165 158" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><h2 id="pl-name"></h2><div id="pl-time" role="timer"></div><p id="pl-cue"></p><div class="bar"><span></span></div><div class="acts"><button type="button" class="primary" id="pl-go">ابدأ</button><button type="button" id="pl-next">التالي</button></div><p class="muted" style="color:var(--hero-muted);margin-top:14px">أوقف فوراً إذا حسيت بألم في الصدر أو دوخة أو ضيق نفس.</p></div>';
+      '</div><svg class="fig" viewBox="20 0 165 158" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><h2 id="pl-name"></h2><div id="pl-time" role="timer"></div><div id="pl-burn"></div><p id="pl-cue"></p><div class="bar"><span></span></div><div class="acts"><button type="button" class="primary" id="pl-go">ابدأ</button><button type="button" id="pl-next">التالي</button></div><p class="muted" style="color:var(--hero-muted);margin-top:14px">أوقف فوراً إذا حسيت بألم في الصدر أو دوخة أو ضيق نفس.</p></div>';
     document.body.appendChild(el); document.body.style.overflow = 'hidden';
     var fig = el.querySelector('.fig'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
-    function load(k) { pl = { list: all[k][1], i: 0, left: all[k][1][0].s, run: false, last: 0 }; el.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === k)); }); paint(); }
+    function load(k) { dmPlayer.pause(); pl = { name: all[k][0], list: all[k][1], i: 0, left: all[k][1][0].s, run: false, last: 0 }; el.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === k)); }); paint(); }
     function paint() {
       var end = pl.i >= pl.list.length, s = end ? { n: 'خلصت التمرين', s: 1, f: 'rest', c: 'ممتاز. تسجلت حركة اليوم.' } : pl.list[pl.i], sec = Math.max(0, Math.ceil(pl.left));
       $('pl-name').textContent = s.n; $('pl-cue').textContent = s.c; $('pl-time').textContent = end ? '✓' : Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+      dmPlayer.show(pl.list);
       $('pl-step').textContent = end ? '' : 'خطوة ' + (pl.i + 1) + ' من ' + pl.list.length;
       $('pl-go').textContent = end ? 'رجوع' : pl.run ? 'وقفة' : pl.left < s.s || pl.i ? 'كمّل' : 'ابدأ'; $('pl-next').hidden = end;
       el.querySelector('.bar span').style.width = (end ? 100 : (1 - pl.left / s.s) * 100) + '%';
@@ -2453,17 +2459,17 @@ var HD = (function () {
     }
     function loop(n) {
       if (!pl) return;
-      if (pl.run) { pl.left -= (n - pl.last) / 1000; pl.last = n; pl.moved = true; while (pl.run && pl.left <= 0) step(); paint(); }
+      if (pl.run) { dmPlayer.tick(pl.list, pl.i, pl.left, (n - pl.last) / 1000); pl.left -= (n - pl.last) / 1000; pl.last = n; pl.moved = true; while (pl.run && pl.left <= 0) step(); paint(); }
       fig.innerHTML = figure(pl.i < pl.list.length ? pl.list[pl.i].f : 'rest', still ? 0 : (n - t0) / 1000);
       raf = requestAnimationFrame(loop);
     }
-    function close() { pl = null; cancelAnimationFrame(raf); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (back && back.isConnected) back.focus(); }
+    function close() { dmPlayer.end(); pl = null; cancelAnimationFrame(raf); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (back && back.isConnected) back.focus(); }
     function key(e) { if (e.key === 'Escape') close(); }
     document.addEventListener('keydown', key);
     on(el, '[data-p]', function (b) { load(b.dataset.p); });
     $('pl-x').addEventListener('click', close);
     $('pl-next').addEventListener('click', function () { pl.left = 0; step(true); paint(); });
-    $('pl-go').addEventListener('click', function () { if (pl.i >= pl.list.length) { close(); return; } if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } pl.run = !pl.run; pl.last = performance.now(); paint(); });
+    $('pl-go').addEventListener('click', function () { if (pl.i >= pl.list.length) { close(); return; } if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } pl.run = !pl.run; if (pl.run) dmPlayer.go(pl.name); else dmPlayer.pause(); pl.last = performance.now(); paint(); });
     load(def); $('pl-go').focus(); raf = requestAnimationFrame(loop);
   }
   $('day-play').addEventListener('click', function () { openPlayer(hdDay.selected()); });
@@ -2866,6 +2872,7 @@ var HD = (function () {
 #dm .tot{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
 #dm .spin{display:inline-block;width:16px;height:16px;border:2px solid #8886;border-top-color:#2e7d6b;border-radius:50%;animation:dmsp 1s linear infinite;vertical-align:-3px;margin-inline-end:6px}
 @keyframes dmsp{to{transform:rotate(360deg)}}
+#pl-burn{text-align:center;font-size:1.15rem;margin:4px 0 2px}#pl-burn b{font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums}#pl-burn small{display:block;color:var(--hero-muted);font-size:.95rem}
 </style>
 <script id="dm-js">
 (function () {
@@ -2874,27 +2881,25 @@ var HD = (function () {
   var API = window.HD_API || 'https://healthy-api-nkcn.onrender.com';
   var $ = function (id) { return document.getElementById(id); };
   function prof() { return HD.get('hd-profile', {}) || {}; }
-  function sp() { return (localStorage.getItem('auth-email') || 'me') + '|'; }
-  function selDay() { try { return window.hdDay.selected(); } catch (e) { return new Date(); } }
   function ymd(d) { return HD.ymd(d); }
   function wkg() { var w = +prof().w; return w > 20 && w < 400 ? w : 70; }
   function target() { try { var t = HD.plan(prof()).target; return t ? Math.round(t) : 0; } catch (e) { return 0; } }
   function burnGoal() { return Math.round(Math.min(400, Math.max(150, wkg() * 3.5))); }
-  function eatKey() { return 'hd-eat-' + sp() + ymd(selDay()); }
-  function moveKey() { return 'hd-move-' + sp() + ymd(selDay()); }
+  function eatKey() { return 'hd-eat-' + ymd(new Date()); }
+  function moveKey() { return 'hd-move-' + ymd(new Date()); }
   function eaten() { return HD.get(eatKey(), []) || []; }
   function moves() { return HD.get(moveKey(), []) || []; }
   function sum(a, f) { return a.reduce(function (s, x) { return s + (f(x) || 0); }, 0); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function kcalKm(km) { return Math.round(0.5 * wkg() * km); }
-  function kcalMin(min) { return Math.round(3.8 * wkg() * min / 60); }
+  function kcalMin(min) { return Math.round(3.3 * wkg() * min / 60); }
   function kmFromMin(min) { return min / 12; }
   function kmFromSteps(st) { return st * 0.72 / 1000; }
   function inK() { return Math.round(sum(eaten(), function (x) { return x.kcal; })); }
   function outK() { return Math.round(sum(moves(), function (x) { return x.kcal; })); }
   function kmTot() { return sum(moves(), function (x) { return x.km; }); }
 
-  var pend = null, showManual = false;
+  var pend = null, showManual = false, reading = false, last = '';
 
   function card() {
     var t = target(), i = inK(), o = outK(), z = burnGoal(),
@@ -2917,15 +2922,14 @@ var HD = (function () {
         '<div class="gsub"><span>مشيت ' + km.toFixed(2) + ' كم</span><span>باقي تحرق: <b>' + Math.max(0, z - o) + '</b></span></div></div>' +
 
       '<div class="row2" style="margin-top:14px"><button class="cam" id="dm-cam">📷 صوّر وجبة</button>' +
-        '<button class="ped' + (ped.on ? ' on' : '') + '" id="dm-ped">' + (ped.on ? '⏹ أوقف المشي' : '👟 ابدأ المشي') + '</button></div>' +
+        '<button class="ped" id="dm-go">ابدأ التمرين</button></div>' +
 
-      (ped.on ? '<div class="ped-live"><b id="dm-ped-n">' + ped.steps + '</b><span>خطوة · <span id="dm-ped-km">' + kmFromSteps(ped.steps).toFixed(2) + '</span> كم · <span id="dm-ped-k">' + kcalKm(kmFromSteps(ped.steps)) + '</span> سعرة</span></div>' : '') +
 
       (eaten().length ? '<ul class="list">' + eaten().map(function (x, n) {
         return '<li><span>🍽 ' + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-del-eat="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul>' : '') +
       (moves().length ? '<ul class="list">' + moves().map(function (x, n) {
-        return '<li><span>👟 ' + x.km.toFixed(2) + ' كم' + (x.steps ? ' · ' + x.steps + ' خطوة' : x.min ? ' · ' + x.min + ' دقيقة' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
+        return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul>' : '') +
 
       '<button class="fold" id="dm-man-t">' + (showManual ? '▾ إخفاء التسجيل اليدوي' : '▸ سجّل مشي يدوي (كم أو دقائق)') + '</button>' +
@@ -2959,10 +2963,10 @@ var HD = (function () {
 
   function render() {
     var host = $('dm'); if (!host) return;
-    if (pend) { host.innerHTML = pickerHTML(); bindPicker(); return; }
-    host.innerHTML = card();
-    bind();
-    if (ped.on) startDraw(); else maybeAutoPed();
+    if (pend) { reading = false; last = ''; host.innerHTML = pickerHTML(); bindPicker(); return; }
+    if (reading) return;
+    var h = card(); if (h === last && host.children.length) return;
+    last = h; host.innerHTML = h; bind();
   }
   function host() { return $('dm'); }
   function save(k, arr) { HD.set(k, arr); render(); }
@@ -2972,7 +2976,7 @@ var HD = (function () {
     var mt = $('dm-man-t'); if (mt) mt.onclick = function () { showManual = !showManual; render(); };
     var ak = $('dm-add-km'); if (ak) ak.onclick = function () { var km = +$('dm-km').value; if (km > 0) { var a = moves(); a.push({ km: km, kcal: kcalKm(km), at: Date.now() }); save(moveKey(), a); } };
     var am = $('dm-add-min'); if (am) am.onclick = function () { var m = +$('dm-min').value; if (m > 0) { var a = moves(); a.push({ km: +kmFromMin(m).toFixed(2), min: m, kcal: kcalMin(m), at: Date.now() }); save(moveKey(), a); } };
-    var pd = $('dm-ped'); if (pd) pd.onclick = pedToggle;
+    $('dm-go').onclick = function () { window.dmOpen(); };
     host().querySelectorAll('[data-del-eat]').forEach(function (b) { b.onclick = function () { var a = eaten(); a.splice(+b.getAttribute('data-del-eat'), 1); save(eatKey(), a); }; });
     host().querySelectorAll('[data-del-move]').forEach(function (b) { b.onclick = function () { var a = moves(); a.splice(+b.getAttribute('data-del-move'), 1); save(moveKey(), a); }; });
   }
@@ -2989,6 +2993,7 @@ var HD = (function () {
     fileInput.click();
   }
   function handlePhoto(file) {
+    reading = true; last = '';
     var h = $('dm'); if (h) h.innerHTML = '<div class="dm-card"><h3>الصورة</h3><p class="mut" style="margin-top:0"><span class="spin"></span> عم نقرأ الوجبة من الصورة...</p></div>';
     downscale(file, function (dataUrl) {
       if (!dataUrl) { pend = { ai: null, rows: manualRows() }; render(); return; }
@@ -3026,62 +3031,65 @@ var HD = (function () {
     };
   }
 
-  // ---- pedometer (while app open): saves progressively ----
-  var ped = { on: false, steps: 0, last: 0, lastT: 0, drawing: false, sid: 0, nsave: 0 };
-  function liveIdx(a) { for (var i = 0; i < a.length; i++) if (a[i] && a[i].sid === ped.sid) return i; return -1; }
-  function persistPed(finalize) {
-    if (!ped.sid) return;
-    var a = moves(), i = liveIdx(a), km = +kmFromSteps(ped.steps).toFixed(2);
-    if (km <= 0.02) { if (finalize && i >= 0) { a.splice(i, 1); HD.set(moveKey(), a); } return; }
-    var rec = { sid: ped.sid, km: km, kcal: kcalKm(km), steps: ped.steps, at: Date.now(), live: !finalize };
-    if (i < 0) a.push(rec); else a[i] = rec;
-    HD.set(moveKey(), a);
+  // ---- workout player: live calories, steps and km, saved as it runs ----
+  var w = null, lock = null;
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity; if (!a || !w || !w.foot) return;
+    var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z), now = Date.now();
+    if (mag > 12 && w.mag <= 12 && now - w.at > 300) { w.steps++; w.at = now; }
+    w.mag = mag;
   }
-  function pedToggle() {
-    if (ped.on) { stopPed(); return; }
-    requestMotion(function (ok) {
-      if (!ok) { alert('ما قدرنا نشغّل عدّاد الخطوات. لازم تفتح التطبيق كصفحة حقيقية على هاتفك وتسمح بالحركة. لهلأ سجّل مشيك يدوي من «سجّل مشي يدوي».'); showManual = true; render(); return; }
-      ped.on = true; ped.steps = 0; ped.sid = Date.now(); ped.nsave = 0; HD.set('hd-motion-ok', true);
-      window.addEventListener('devicemotion', onMotion); render();
+  function store() {
+    if (!w || w.kcal < 0.5) return;
+    var a = moves(), i = a.map(function (x) { return x.sid; }).indexOf(w.sid);
+    var rec = { sid: w.sid, t: w.name, km: +kmFromSteps(w.steps).toFixed(2), steps: w.steps, min: Math.round(w.sec / 6) / 10, kcal: Math.round(w.kcal), at: Date.now() };
+    if (i < 0) a.push(rec); else a[i] = rec;
+    HD.set(moveKey(), a); w.saved = w.sec; render();
+  }
+  function show(list) {
+    var b = $('pl-burn'); if (!b) return;
+    var all = Math.round(list.reduce(function (t, s) { return t + window.dmBurn(s, s.s); }, 0));
+    b.innerHTML = '<b>🔥 ' + (w ? w.kcal : 0).toFixed(1) + '</b> سعرة حرقتها<small>التمرين كامل بيحرق حوالي ' + all + ' سعرة' +
+      (w && w.steps ? '<br>👟 ' + w.steps + ' خطوة · ' + kmFromSteps(w.steps).toFixed(2) + ' كم' : '') + '</small>';
+  }
+  window.dmPlayer = {
+    show: show,
+    go: function (name) {            // called from the button tap, as iPhone requires for motion access
+      if (!w) w = { sid: Date.now(), kcal: 0, sec: 0, steps: 0, mag: 0, at: 0, saved: 0, foot: false };
+      w.name = name;
+      if (!w.asked && typeof DeviceMotionEvent !== 'undefined') {
+        w.asked = true;
+        var add = function () { window.removeEventListener('devicemotion', onMotion); window.addEventListener('devicemotion', onMotion); };
+        if (DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(function (x) { if (x === 'granted') add(); }).catch(function () {}); else add();
+      }
+      try { if (!lock) navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); if (!w) l.release(); }).catch(function () {}); } catch (e) {}
+    },
+    tick: function (list, i, left, dt) {
+      if (!w) return;
+      w.foot = !!list[i] && (list[i].f === 'walk' || list[i].f === 'run');
+      while (dt > 0 && i < list.length) { var u = Math.min(dt, left); w.kcal += window.dmBurn(list[i], u); w.sec += u; dt -= u; i++; left = list[i] ? list[i].s : 0; }
+      if (w.sec - w.saved >= 5) store();
+    },
+    pause: function () { if (w) w.foot = false; store(); },
+    end: function () { store(); w = null; window.removeEventListener('devicemotion', onMotion); if (lock) { lock.release(); lock = null; } }
+  };
+
+  // Records saved earlier under names the server refuses: move them once.
+  function migrate() {
+    ['hd-eat-', 'hd-move-'].forEach(function (p) {
+      ['me|', (localStorage.getItem('auth-email') || 'me') + '|'].forEach(function (o) {
+        Object.keys(localStorage).filter(function (k) { return k.indexOf(p + o) === 0; }).forEach(function (k) {
+          try { JSON.parse(localStorage.getItem(k)).forEach(function (x) { var n = p + ymd(new Date(x.at || Date.now())); HD.set(n, (HD.get(n, []) || []).concat([x])); }); localStorage.removeItem(k); } catch (e) {}
+        });
+      });
     });
   }
-  function requestMotion(cb) {
-    if (typeof DeviceMotionEvent === 'undefined') return cb(false);
-    if (DeviceMotionEvent.requestPermission) { DeviceMotionEvent.requestPermission().then(function (r) { cb(r === 'granted'); }).catch(function () { cb(false); }); }
-    else cb(true);
-  }
-  function maybeAutoPed() {
-    if (!ped.on && HD.get('hd-motion-ok', false) && typeof DeviceMotionEvent !== 'undefined' && !DeviceMotionEvent.requestPermission) {
-      ped.on = true; ped.steps = 0; ped.sid = Date.now(); ped.nsave = 0; window.addEventListener('devicemotion', onMotion); render();
-    }
-  }
-  function onMotion(e) {
-    var a = e.accelerationIncludingGravity; if (!a) return;
-    var mag = Math.sqrt((a.x || 0) * (a.x || 0) + (a.y || 0) * (a.y || 0) + (a.z || 0) * (a.z || 0)), now = Date.now();
-    if (mag > 12 && ped.last <= 12 && now - ped.lastT > 300) { ped.steps++; ped.lastT = now; }
-    ped.last = mag;
-  }
-  function startDraw() {
-    if (ped.drawing) return; ped.drawing = true;
-    (function tick() {
-      if (!ped.on) { ped.drawing = false; return; }
-      var n = $('dm-ped-n');
-      if (n) { n.textContent = ped.steps; var kk = $('dm-ped-km'), kc = $('dm-ped-k'); if (kk) kk.textContent = kmFromSteps(ped.steps).toFixed(2); if (kc) kc.textContent = kcalKm(kmFromSteps(ped.steps)); }
-      if (++ped.nsave >= 5) { ped.nsave = 0; persistPed(false); render(); }
-      setTimeout(tick, 500);
-    })();
-  }
-  function stopPed() {
-    ped.on = false; ped.drawing = false; window.removeEventListener('devicemotion', onMotion);
-    persistPed(true); ped.sid = 0; render();
-  }
+  try { migrate(); } catch (e) {}
 
-  window.addEventListener('hashchange', function () { pend = null; render(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && ped.on) stopPed(); else if (!document.hidden) render(); });
-  if (document.readyState !== 'loading') render(); else document.addEventListener('DOMContentLoaded', render);
-  var tries = 0, iv = setInterval(function () { if ($('dm') && $('dm').children.length) clearInterval(iv); else { render(); if (++tries > 20) clearInterval(iv); } }, 400);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) store(); else render(); });
+  render();
+  setInterval(function () { if (!pend && !showManual && !reading && !document.hidden) render(); }, 3000);
 })();
 </script>
-
 </body>
 </html>
