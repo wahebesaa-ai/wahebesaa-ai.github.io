@@ -2989,7 +2989,7 @@ var HD = (function () {
   function openCam() {
     if (!fileInput) {
       fileInput = document.createElement('input');
-      fileInput.type = 'file'; fileInput.accept = 'image/*'; fileInput.setAttribute('capture', 'environment');
+      fileInput.type = 'file'; fileInput.accept = 'image/*';
       fileInput.style.display = 'none'; document.body.appendChild(fileInput);
       fileInput.addEventListener('change', function () { var f = fileInput.files && fileInput.files[0]; fileInput.value = ''; if (f) handlePhoto(f); });
     }
