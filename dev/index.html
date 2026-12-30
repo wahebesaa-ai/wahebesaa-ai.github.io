@@ -3025,13 +3025,22 @@ var HD = (function () {
     };
   }
 
-  // ---- pedometer (while app open) ----
-  var ped = { on: false, steps: 0, last: 0, lastT: 0, drawing: false };
+  // ---- pedometer (while app open): saves progressively ----
+  var ped = { on: false, steps: 0, last: 0, lastT: 0, drawing: false, sid: 0, nsave: 0 };
+  function liveIdx(a) { for (var i = 0; i < a.length; i++) if (a[i] && a[i].sid === ped.sid) return i; return -1; }
+  function persistPed(finalize) {
+    if (!ped.sid) return;
+    var a = moves(), i = liveIdx(a), km = +kmFromSteps(ped.steps).toFixed(2);
+    if (km <= 0.02) { if (finalize && i >= 0) { a.splice(i, 1); HD.set(moveKey(), a); } return; }
+    var rec = { sid: ped.sid, km: km, kcal: kcalKm(km), steps: ped.steps, at: Date.now(), live: !finalize };
+    if (i < 0) a.push(rec); else a[i] = rec;
+    HD.set(moveKey(), a);
+  }
   function pedToggle() {
     if (ped.on) { stopPed(); return; }
     requestMotion(function (ok) {
       if (!ok) { alert('ما قدرنا نشغّل عدّاد الخطوات. لازم تفتح التطبيق كصفحة حقيقية على هاتفك وتسمح بالحركة. لهلأ سجّل مشيك يدوي من «سجّل مشي يدوي».'); showManual = true; render(); return; }
-      ped.on = true; ped.steps = 0; HD.set('hd-motion-ok', true);
+      ped.on = true; ped.steps = 0; ped.sid = Date.now(); ped.nsave = 0; HD.set('hd-motion-ok', true);
       window.addEventListener('devicemotion', onMotion); render();
     });
   }
@@ -3042,7 +3051,7 @@ var HD = (function () {
   }
   function maybeAutoPed() {
     if (!ped.on && HD.get('hd-motion-ok', false) && typeof DeviceMotionEvent !== 'undefined' && !DeviceMotionEvent.requestPermission) {
-      ped.on = true; ped.steps = 0; window.addEventListener('devicemotion', onMotion); render();
+      ped.on = true; ped.steps = 0; ped.sid = Date.now(); ped.nsave = 0; window.addEventListener('devicemotion', onMotion); render();
     }
   }
   function onMotion(e) {
@@ -3053,13 +3062,17 @@ var HD = (function () {
   }
   function startDraw() {
     if (ped.drawing) return; ped.drawing = true;
-    (function tick() { if (!ped.on) { ped.drawing = false; return; } var n = $('dm-ped-n'); if (n) { n.textContent = ped.steps; $('dm-ped-km').textContent = kmFromSteps(ped.steps).toFixed(2); $('dm-ped-k').textContent = kcalKm(kmFromSteps(ped.steps)); } setTimeout(tick, 500); })();
+    (function tick() {
+      if (!ped.on) { ped.drawing = false; return; }
+      var n = $('dm-ped-n');
+      if (n) { n.textContent = ped.steps; var kk = $('dm-ped-km'), kc = $('dm-ped-k'); if (kk) kk.textContent = kmFromSteps(ped.steps).toFixed(2); if (kc) kc.textContent = kcalKm(kmFromSteps(ped.steps)); }
+      if (++ped.nsave >= 5) { ped.nsave = 0; persistPed(false); render(); }
+      setTimeout(tick, 500);
+    })();
   }
   function stopPed() {
     ped.on = false; ped.drawing = false; window.removeEventListener('devicemotion', onMotion);
-    var km = +kmFromSteps(ped.steps).toFixed(2);
-    if (km > 0.02) { var a = moves(); a.push({ km: km, kcal: kcalKm(km), at: Date.now(), steps: ped.steps }); HD.set(moveKey(), a); }
-    render();
+    persistPed(true); ped.sid = 0; render();
   }
 
   window.addEventListener('hashchange', function () { pend = null; render(); });
