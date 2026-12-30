@@ -1,11 +1,11 @@
 // Opens the app without a connection. The newest page always wins when there is one.
-const CACHE = 'dev-v5';
+const CACHE = 'dev-v6';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-180.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('dev-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 async function page(req) {
   const c = await caches.open(CACHE);
