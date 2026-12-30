@@ -2716,25 +2716,23 @@ var HD = (function () {
     var out = [], t = new Date(), easy = HD.gentle(HD.get('hd-profile', {}));
     for (var i = 0; i < 7; i++) {
       var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i), ids = HD.ids(d), marks = hdDay.read(d), ram = HD.ramadan(d);
-      var add = function (id, n, h, title, body) {
-        var at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(h), Math.round(h % 1 * 60)).getTime();
-        if (at > Date.now()) out.push({ tag: 'd-' + HD.ymd(d) + '-' + id + (n > 1 ? '-' + n : ''), at: at, title: title, body: body });
-      };
-      HD.times(d).forEach(function (s) {
-        var id = s[0];
-        if (marks[ids.indexOf(id)]) return;
-        if (MEAL[id]) {
-          // Ramadan: after sunset for iftar, and near the end of the night for suhoor.
-          var h = id === 'iftar' ? 17.75 : id === 'suhoor' ? 4 : s[1];
-          add(id, 1, h, 'وقت ' + MEAL[id], 'صوّر وجبتك وخذ نقطتك. الوقت لحد ' + HD.clock(s[2]) + '.');
-          add(id, 2, h + 0.25, 'لسا ما سجّلت ' + MEAL[id], 'صار له ربع ساعة. صوّر وجبتك، والوقت لحد ' + HD.clock(s[2]) + '.');
-        } else if (id === 'move') {
-          var m = MOVE[d.getDay()];
-          if (easy && m[2] === 'الركض') m = ['وقت المشي', 'مشي مريح 25 دقيقة، بدون ركض.', 'المشي'];
-          add(id, 1, s[1], m[0], m[1] + ' افتح التطبيق وابدأ.');
-          add(id, 2, s[1] + (ram ? 1.5 : 2.75), 'لسا ما عملت ' + m[2], 'في وقت. افتح التطبيق، والمؤقّت بيمشي معك.');
-          add(id, 3, s[1] + (ram ? 2.5 : 3.75), 'آخر تذكير لليوم: ' + m[2], 'لو تعبان، مشي خفيف 10 دقائق أحسن من ولا شي.');
-        }
+      var time = function (h) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(h), Math.round(h % 1 * 60)).getTime(); };
+      // One entry per step. The server repeats it every 15 minutes until the next step begins.
+      var steps = HD.times(d).filter(function (s) { return MEAL[s[0]] || s[0] === 'move'; }).map(function (s) {
+        return { id: s[0], from: s[0] === 'iftar' ? 17.75 : s[0] === 'suhoor' ? 4 : s[1], close: s[2] };
+      });
+      steps.forEach(function (s, k) {
+        if (marks[ids.indexOf(s.id)]) return;
+        var next = steps[k + 1], end = s.id === 'suhoor' ? 5 : next ? next.from : Math.min(22, s.close + 0.5), at = time(s.from), until = time(end), first = true;
+        while (at <= Date.now()) { at += 15 * 60000; first = false; }
+        var tag = 'd-' + HD.ymd(d) + '-' + s.id, m = MOVE[d.getDay()], name = MEAL[s.id];
+        if (easy && m[2] === 'الركض') m = ['وقت المشي', 'مشي مريح 25 دقيقة، بدون ركض.', 'المشي'];
+        var a = name ? ['وقت ' + name, 'صوّر وجبتك وخذ نقطتك.'] : [m[0], m[1] + ' افتح التطبيق وابدأ.'];
+        var b = name ? ['لسا ما سجّلت ' + name, 'صوّر وجبتك من التطبيق وخذ نقطتك.'] : ['لسا ما عملت ' + m[2], 'افتح التطبيق وابدأ، والمؤقّت بيمشي معك.'];
+        if (at < until) out.push({ tag: tag, at: at, title: (first ? a : b)[0], body: (first ? a : b)[1], every: 15, until: until, title2: b[0], body2: b[1] });
+        // One last word about the workout in the evening.
+        var late = time(Math.min(22, s.from + (ram ? 2.5 : 3.75)));
+        if (s.id === 'move' && late > Date.now()) out.push({ tag: tag + '-3', at: late, title: 'آخر تذكير لليوم: ' + m[2], body: 'لو تعبان، مشي خفيف 10 دقائق أحسن من ولا شي.' });
       });
     }
     return out;
@@ -2770,7 +2768,7 @@ var HD = (function () {
     } else if (live) html = '';
     else if (st.later && Date.now() - st.later < 3 * 864e5) html = '';
     else if (denied) html = '<h2>الإشعارات ممنوعة</h2><p>افتح إعدادات الهاتف، بعدها الإشعارات، واختار «نمط حياة» واسمح فيها.</p>';
-    else if (can) html = '<h2>خلينا نذكّرك بوجباتك</h2><p>إشعار لما يجي وقت كل وجبة وتمرين، وتذكير ثاني إذا نسيت. وبعد 5 دقائق بيوصلك إشعار تجربة.</p><div class="act2"><button type="button" class="primary" data-b="on"' + (working ? ' disabled' : '') + '>' + (working ? 'لحظة...' : 'شغّل الإشعارات') + '</button><button type="button" data-b="later">مش الآن</button></div>';
+    else if (can) html = '<h2>خلينا نذكّرك بوجباتك</h2><p>إشعار لما يجي وقت كل وجبة وتمرين، وتذكير كل ربع ساعة لحد ما تخلصه. وبعد 5 دقائق بيوصلك إشعار تجربة.</p><div class="act2"><button type="button" class="primary" data-b="on"' + (working ? ' disabled' : '') + '>' + (working ? 'لحظة...' : 'شغّل الإشعارات') + '</button><button type="button" data-b="later">مش الآن</button></div>';
     else if (ios && !inside) html = '<h2>بدك إشعارات؟</h2><p>على الآيفون بتشتغل بس من التطبيق المثبّت على الشاشة.</p><div class="act2"><button type="button" class="primary" data-b="inst">كيف أثبّته؟</button><button type="button" data-b="later">مش الآن</button></div>';
     if (note) html = (html || '<h2>الإشعارات</h2>') + '<p role="status"><b>' + note + '</b></p>';
     c.hidden = !html; c.innerHTML = html;
