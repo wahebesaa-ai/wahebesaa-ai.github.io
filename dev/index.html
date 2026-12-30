@@ -2997,7 +2997,7 @@ var HD = (function () {
   }
   function handlePhoto(file) { downscale(file, function (src) { if (src) start('x' + Date.now(), src); }); }
   // state per photo: 'wait' while reading, or the reason it was not counted
-  var state = {}, WHY = { unsure: 'مش متأكدين شو هاد. اختار الصح:', none: 'ما قدرنا نميّز أكل في الصورة.', fail: 'ما قدرنا نقرأ الصورة هلأ. تأكد من الإنترنت وجرّب مرة ثانية.', minor: 'حساب السعرات من الصورة لعمر 18 وفوق.' };
+  var state = {}, WHY = { unsure: 'ما عرفت شو الأكل بالصورة. أدخله يدوي من تحت.', none: 'ما قدرنا نميّز أكل في الصورة.', fail: 'ما قدرنا نقرأ الصورة هلأ. تأكد من الإنترنت وجرّب مرة ثانية.', minor: 'حساب السعرات من الصورة لعمر 18 وفوق.' };
   function find(id) { return eaten().filter(function (x) { return x.id === id; })[0]; }
   function drop(id) { delete state[id]; if (find(id)) HD.set(eatKey(), eaten().filter(function (x) { return x.id !== id; })); }
   function redraw() { render(); window.dmNow(); }
@@ -3027,9 +3027,9 @@ var HD = (function () {
         var top = o.rank.slice(0, 7).map(function (x) { return item(F.FOODS[x.i]); });
         var fix = HD.get('hd-fix', {})[top[0].name], known = F.FOODS.filter(function (f) { return f[0] === fix; })[0];
         if (known) top = [top[0], item(known)].concat(top.slice(1).filter(function (x) { return x.name !== fix; }));
-        if (o.rank[0].s < 0.3) { state[id] = { why: 'unsure', src: src, alt: top }; return redraw(); }
+        if (o.rank[0].s < 0.55) { state[id] = { why: 'unsure', src: src, alt: [] }; return redraw(); }
         var its = o.rank.filter(function (x, k) { return !k || (k < 4 && x.s >= 0.5); }).map(function (x) { return item(F.FOODS[x.i]); });
-        delete state[id]; put(day, id, its, top.filter(function (x) { return !its.some(function (y) { return y.name === x.name; }); }).slice(0, 5));
+        delete state[id]; put(day, id, its, []);
       });
     }).catch(function (e) { console.error(e); done('fail'); });
   }
@@ -3039,7 +3039,7 @@ var HD = (function () {
   function pic(src) { var im = new Image(); im.src = src; return im.decode().then(function () { return im; }); }
   function put(day, id, its, alt) { var e = entry(id, its); e.alt = alt; HD.set(day, (HD.get(day, []) || []).filter(function (x) { return x.id !== id; }).concat([e])); redraw(); }
   function entry(id, its) { return { id: id, t: its.filter(function (x) { return x.q; }).map(function (x) { return x.name + (x.q === 1 ? '' : x.g ? ' ' + Math.round(x.g * x.q) + ' غم' : ' ×' + x.q); }).join('، '), kcal: Math.round(its.reduce(function (t, x) { return t + x.q * x.kcal; }, 0)), items: its, at: Date.now() }; }
-  function chips(k, alt, t) { return alt && alt.length ? '<p class="mut">' + t + '</p><div class="chips">' + alt.map(function (x, n) { return '<button type="button" data-dm="alt" data-n="' + n + '" data-id="' + k + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : ''; }
+  function chips(k, alt, t) { return false && alt && alt.length ? '<p class="mut">' + t + '</p><div class="chips">' + alt.map(function (x, n) { return '<button type="button" data-dm="alt" data-n="' + n + '" data-id="' + k + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : ''; }
   function status(id) {
     var s = state[id], e = find(id), k = esc(id);
     if (s && s.run) return '<p class="mut"><span class="spin"></span> <span data-prog="' + k + '">عم نحلل وجبتك...</span></p>';
