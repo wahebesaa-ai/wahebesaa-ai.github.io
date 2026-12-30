@@ -404,12 +404,51 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 #cam #cam-x { justify-self: start; background: none; color: #fff; border-color: #777; }
 #cam #cam-go { width: 76px; height: 76px; border-radius: 50%; background: #fff; border: 6px solid #9a9a9a; }
 body.out .hero, body.out .tabs { display: none !important; }
-#acc form, #acc-del-form { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
-#acc label { font-weight: 600; font-size: .95rem; }
-#acc input, #acc-del-form input { flex: none; min-height: 50px; }
-#acc form button:not(.swap) { min-height: 52px; }
-#acc-show { align-self: flex-start; }
-#acc-msg:not(:empty) { background: var(--warm-soft); border-radius: 14px; padding: 10px 14px; }
+#acc-del-form { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+#acc-del-form input { flex: none; min-height: 50px; }
+body.out { padding: 0; background: var(--surface); }
+body.out .wrap { position: relative; max-width: 520px; min-height: 100vh; min-height: 100dvh; }
+body.out .topbar { position: absolute; z-index: 2; inset: 0 0 auto; margin: 0; padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 0; }
+body.out .topbar button { background: rgba(255,255,255,.88); color: #12302a; border-color: transparent; }
+body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,255,.88); border-radius: 999px; padding: 7px 16px; }
+#acc { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.view-art { flex: none; overflow: hidden; height: 50vh; height: 50dvh; transition: height .35s ease; }
+#acc.form .view-art { height: 24vh; height: 24dvh; }
+.view-art svg { display: block; width: 100%; height: 100%; }
+.sheet { flex: 1; position: relative; margin-top: -28px; background: var(--surface); border-radius: 28px 28px 0 0; padding: 26px 22px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
+.view { display: flex; flex-direction: column; }
+.view h1 { font-size: 1.9rem; margin: 0 0 6px; outline: none; }
+.lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 22px; }
+.big { min-height: 56px; font-size: 1.1rem; margin-bottom: 10px; }
+.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--muted); padding: 0 0 0 12px; margin: -10px 0 4px; font-weight: 600; }
+.view label { font-weight: 700; margin-bottom: 6px; }
+.view input { box-sizing: border-box; flex: none; width: 100%; min-height: 56px; font-size: 1.05rem; border-radius: 16px; padding: 8px 16px; border: 1.5px solid var(--line); text-align: left; }
+.view input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.view input[aria-invalid="true"] { border-color: #c4472f; }
+.view input::placeholder { color: var(--muted); opacity: .7; }
+.pass { position: relative; }
+.pass input { padding-right: 60px; }
+.eye { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); display: grid; place-items: center; }
+.eye[aria-pressed="true"] .off { display: none; }
+.err { color: #b23a24; font-size: .95rem; font-weight: 600; margin: 6px 0 14px; min-height: 0; }
+.err:empty { margin: 0 0 16px; }
+:root[data-theme="dark"] .err { color: #ff9d87; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #ff9d87; } }
+.rule { display: flex; align-items: center; gap: 8px; color: var(--muted); margin: -6px 0 4px; font-size: .95rem; }
+.rule i { width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; font-style: normal; font-size: .7rem; }
+.rule.ok2 { color: var(--accent); }
+.rule.ok2 i { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.rule.ok2 i::before { content: '✓'; }
+.keep { color: var(--muted); font-size: .95rem; margin: 0 0 18px; }
+.state { color: var(--muted); text-align: center; margin: 0; }
+.state:not(:empty) { margin-bottom: 8px; }
+.state.bad { color: var(--ink); background: var(--warm-soft); border-radius: 14px; padding: 12px 14px; text-align: start; }
+.foot { text-align: center; margin: 6px 0 0; }
+.foot button { border: 0; background: none; color: var(--accent); padding: 0 6px; }
+.view .busy { opacity: .75; }
+.priv { margin-top: auto; padding-top: 14px; font-size: .92rem; color: var(--muted); }
+.priv summary { justify-content: center; color: var(--muted); font-weight: 600; }
+@media (max-height: 560px) { #acc .view-art { height: 110px !important; } }
 #acc-who { font-weight: 700; }
 </style>
 </head>
@@ -425,20 +464,47 @@ body.out .hero, body.out .tabs { display: none !important; }
   </div>
 
 
-  <section class="card" id="acc" aria-labelledby="h-acc" hidden>
-    <h2 id="h-acc">أهلاً فيك</h2>
-    <p class="muted">سجّل دخولك عشان خطتك وتقدمك يضلوا معك على أي جهاز.</p>
-    <form id="acc-form" novalidate>
-      <label for="acc-email">الإيميل</label>
-      <input type="email" id="acc-email" name="email" autocomplete="username" autocapitalize="off" inputmode="email" dir="ltr">
-      <label for="acc-pass">كلمة السر</label>
-      <input type="password" id="acc-pass" name="password" autocomplete="current-password" dir="ltr">
-      <button type="button" id="acc-show" class="swap">إظهار كلمة السر</button>
-      <button type="submit" class="primary" id="acc-login">دخول</button>
-      <button type="button" id="acc-signup">حساب جديد</button>
+  <section id="acc" aria-label="الدخول" hidden>
+    <div class="view-art" id="acc-art" aria-hidden="true"></div>
+    <div class="sheet">
+    <div class="view" id="welcome">
+      <h1 tabindex="-1">يومك الصحي، خطوة خطوة</h1>
+      <p class="lead">خطة أكل وحركة على قياسك. كل خطوة بتخلصها بتكبّر زيتونتك.</p>
+      <button type="button" class="primary big" data-go="signup">حساب جديد</button>
+      <button type="button" class="big" data-go="login">عندي حساب</button>
+    </div>
+    <form class="view" id="signup" novalidate hidden>
+      <button type="button" class="back" data-go=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>
+      <h1 tabindex="-1">حساب جديد</h1>
+      <p class="lead">دقيقة وحدة، وبعدها نبني خطتك.</p>
+      <label for="signup-email">الإيميل</label>
+      <input type="email" id="signup-email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="email" dir="ltr" placeholder="name@example.com" aria-describedby="signup-email-err">
+      <p class="err" id="signup-email-err" role="alert"></p>
+      <label for="signup-pass">كلمة السر</label>
+      <div class="pass"><input type="password" id="signup-pass" name="password" autocomplete="new-password" dir="ltr" aria-describedby="signup-pass-err"><button type="button" class="eye" aria-label="إظهار كلمة السر" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M4 4l16 16"/></svg></button></div>
+      <p class="err" id="signup-pass-err" role="alert"></p>
+      <p class="rule" id="signup-rule"><i aria-hidden="true"></i>8 أحرف أو أكثر</p>
+      <p class="keep">احفظ كلمة السر بمكان آمن. حالياً ما في طريقة لاسترجاعها.</p>
+      <button type="submit" class="primary big">أنشئ حسابي</button>
+      <p class="state" role="status"></p>
+      <p class="foot">عندك حساب؟ <button type="button" data-go="login">سجّل دخولك</button></p>
     </form>
-    <p id="acc-msg" role="status"></p>
-    <p class="muted">بنحفظ في حسابك إيميلك وبيانات خطتك: العمر والطول والوزن، وإذا عندك مرض أو دواء، وتقدمك اليومي. صور الوجبات بتضل على جهازك. وتقدر تحذف حسابك وكل بياناته من صفحة «خطتي».</p>
+    <form class="view" id="login" novalidate hidden>
+      <button type="button" class="back" data-go=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>
+      <h1 tabindex="-1">أهلاً برجعتك</h1>
+      <p class="lead">سجّل دخولك وكمّل من وين وقفت.</p>
+      <label for="login-email">الإيميل</label>
+      <input type="email" id="login-email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="email" dir="ltr" placeholder="name@example.com" aria-describedby="login-email-err">
+      <p class="err" id="login-email-err" role="alert"></p>
+      <label for="login-pass">كلمة السر</label>
+      <div class="pass"><input type="password" id="login-pass" name="password" autocomplete="current-password" dir="ltr" aria-describedby="login-pass-err"><button type="button" class="eye" aria-label="إظهار كلمة السر" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="off" d="M4 4l16 16"/></svg></button></div>
+      <p class="err" id="login-pass-err" role="alert"></p>
+      <button type="submit" class="primary big">دخول</button>
+      <p class="state" role="status"></p>
+      <p class="foot">ما عندك حساب؟ <button type="button" data-go="signup">أنشئ واحد</button></p>
+    </form>
+    <details class="priv"><summary>شو بنحفظ عنك؟</summary><p>في حسابك: إيميلك وبيانات خطتك (العمر والطول والوزن، وإذا عندك مرض أو دواء) وتقدمك اليومي. صور الوجبات بتضل على جهازك. وتقدر تحذف حسابك وكل بياناته بأي وقت من صفحة «خطتي».</p></details>
+    </div>
   </section>
   <div id="app" hidden>
   <section class="card" id="onb" aria-labelledby="onb-title" hidden>
@@ -1966,6 +2032,8 @@ var HD = (function () {
     return o + '</svg>';
   }
 
+  HD.tree = drawTree;
+
   // ---------- 2. Forgiving streak: one missed day a week does not break it ----------
   function streak() {
     var d = today(), n = 0, miss = -99, used = false;
@@ -2376,7 +2444,19 @@ var HD = (function () {
   function synced(k) { return k.indexOf('hd-') === 0 && LOCAL.indexOf(k) === -1; }
   function mine() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (synced(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
   function token() { return get('auth-token') || ''; }
-  function say(t) { $('acc-msg').textContent = t; }
+  // Welcome, sign-up and sign-in are separate views; the phone's back button moves between them.
+  var VIEWS = ['signup', 'login'], shown = null;
+  function go(v, quiet) {
+    if (VIEWS.indexOf(v) === -1) v = '';
+    ['welcome'].concat(VIEWS).forEach(function (id) { $(id).hidden = id !== (v || 'welcome'); });
+    $('acc').classList.toggle('form', !!v);
+    if (v && shown && shown !== v && !$(v + '-email').value) $(v + '-email').value = $(shown + '-email').value;
+    if (v !== shown) say('', false);
+    shown = v; window.scrollTo(0, 0);
+    if (!quiet) $(v || 'welcome').querySelector('h1').focus({ preventScroll: true });
+  }
+  function say(t, bad) { VIEWS.forEach(function (v) { var p = $(v).querySelector('.state'); p.textContent = t; p.classList.toggle('bad', !!bad); }); }
+  function wrong(v, field, t) { $(v + '-' + field + '-err').textContent = t; if (t) $(v + '-' + field).setAttribute('aria-invalid', 'true'); else $(v + '-' + field).removeAttribute('aria-invalid'); }
   function status(t) { $('acc-state').textContent = t; }
 
   function api(path, method, body) {
@@ -2391,8 +2471,14 @@ var HD = (function () {
     $('acc').hidden = inside; $('app').hidden = !inside;
     document.body.classList.toggle('out', !inside);
     $('acc-who').textContent = get('auth-email') || '';
+    if (!inside) {
+      var h = new Date();
+      $('acc-art').innerHTML = HD.tree(0.72, h, [1, 1, 1, 1, 1, 1]).replace('<svg ', '<svg preserveAspectRatio="xMidYMax slice" ');
+      go(location.hash.slice(1), true);
+      fetch(API + '/').catch(function () {}); // wakes the server while the person types
+    }
   }
-  function expired() { del('auth-token'); show(false); $('acc-email').value = get('auth-email') || ''; say('انتهت الجلسة. سجّل دخولك من جديد، وتغييراتك محفوظة على الجهاز.'); }
+  function expired() { del('auth-token'); show(false); go('login', true); $('login-email').value = get('auth-email') || ''; say('انتهت الجلسة. سجّل دخولك من جديد، وتغييراتك محفوظة على الجهاز.', true); }
 
   // Changes wait here until the server confirms them, so nothing is lost offline.
   function mark(k) { if (!synced(k)) return; var q = json('sync-queue'); q[k] = Date.now(); put('sync-queue', JSON.stringify(q)); }
@@ -2448,24 +2534,36 @@ var HD = (function () {
     }
     put('auth-email', email);
   }
-  function enter(path) {
-    var email = $('acc-email').value.trim(), pass = $('acc-pass').value;
-    if (path === '/api/signup' && pass.length < 8) { say(ERR.weak_password); return; }
-    var lock = function (on) { $('acc-login').disabled = $('acc-signup').disabled = on; };
-    lock(true); say('جاري الدخول. أول مرة ممكن تاخذ دقيقة لأن السيرفر بيكون نايم.');
-    api(path, 'POST', { email: email, password: pass }).then(function (j) {
-      $('acc-pass').value = ''; put('auth-token', j.token); switchTo(j.email);
-      say('جاري تحميل بياناتك...');
-      return sync(true).then(function () { location.reload(); });
-    }).catch(function (e) {
-      lock(false);
-      if (token() && e.status !== 401) { location.reload(); return; }
-      say(ERR[e.message] || 'ما قدرنا نوصل للسيرفر. تأكد من الاتصال وجرّب مرة ثانية.');
+  function enter(v) {
+    var email = $(v + '-email').value.trim(), pass = $(v + '-pass').value, btn = $(v).querySelector('[type=submit]'), label = btn.textContent;
+    var badMail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), badPass = v === 'signup' ? pass.length < 8 : !pass;
+    wrong(v, 'email', badMail ? (email ? ERR.invalid_email : 'اكتب إيميلك.') : ''); wrong(v, 'pass', badPass ? (pass ? ERR.weak_password : 'اكتب كلمة السر.') : '');
+    if (badMail || badPass) { $(v + (badMail ? '-email' : '-pass')).focus(); return; }
+    btn.disabled = true; btn.classList.add('busy'); btn.textContent = 'لحظة...'; say('');
+    var slow = setTimeout(function () { say('السيرفر عم يصحى. ممكن تاخذ لدقيقة.'); }, 4000);
+    api('/api/' + v, 'POST', { email: email, password: pass }).then(function (j) {
+      clearTimeout(slow); $(v + '-pass').value = ''; put('auth-token', j.token); switchTo(j.email);
+      say(v === 'signup' ? 'تم. عم نجهّز خطتك...' : 'أهلاً. عم نحمّل بياناتك...');
+      return sync(true);
+    }).then(home).catch(function (e) {
+      clearTimeout(slow); btn.disabled = false; btn.classList.remove('busy'); btn.textContent = label;
+      if (token() && e.status !== 401) { home(); return; }
+      say('');
+      if (e.message === 'email_taken') wrong(v, 'email', 'هذا الإيميل مسجل. اضغط «سجّل دخولك» تحت.');
+      else if (e.message === 'invalid_email') wrong(v, 'email', ERR.invalid_email);
+      else if (e.message === 'invalid_credentials') wrong(v, 'pass', ERR.invalid_credentials);
+      else say(ERR[e.message] || 'ما قدرنا نوصل للسيرفر. تأكد من الاتصال وجرّب مرة ثانية.', true);
     });
   }
-  $('acc-form').addEventListener('submit', function (e) { e.preventDefault(); enter('/api/login'); });
-  $('acc-signup').addEventListener('click', function () { enter('/api/signup'); });
-  $('acc-show').addEventListener('click', function () { var p = $('acc-pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; this.textContent = on ? 'إخفاء كلمة السر' : 'إظهار كلمة السر'; });
+  function home() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} location.reload(); }
+  VIEWS.forEach(function (v) {
+    $(v).addEventListener('submit', function (e) { e.preventDefault(); enter(v); });
+    ['email', 'pass'].forEach(function (f) { $(v + '-' + f).addEventListener('input', function () { wrong(v, f, ''); }); });
+    $(v).querySelector('.eye').addEventListener('click', function () { var p = $(v + '-pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; this.setAttribute('aria-pressed', String(on)); });
+  });
+  $('signup-pass').addEventListener('input', function () { $('signup-rule').classList.toggle('ok2', this.value.length >= 8); });
+  $('acc').querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { location.hash = b.dataset.go; }); });
+  window.addEventListener('hashchange', function () { if (!token()) go(location.hash.slice(1)); });
 
   function wipe() { Object.keys(mine()).forEach(del); ['sync-queue', 'auth-token', 'auth-email'].forEach(del); }
   $('acc-logout').addEventListener('click', function () {
