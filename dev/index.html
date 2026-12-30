@@ -563,7 +563,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <p class="state" role="status"></p>
       <p class="foot">ما وصلك؟ <button type="button" data-go="forgot">ابعت كود ثاني</button></p>
     </form>
-    <details class="priv"><summary>شو بنحفظ عنك؟</summary><p>في حسابك: إيميلك وبيانات خطتك (العمر والطول والوزن، وإذا عندك مرض أو دواء) وتقدمك اليومي. صور الوجبات بتضل على جهازك. وتقدر تحذف حسابك وكل بياناته بأي وقت من صفحة «خطتي».</p></details>
+    <details class="priv"><summary>شو بنحفظ عنك؟</summary><p>في حسابك: إيميلك وبيانات خطتك (العمر والطول والوزن، وإذا عندك مرض أو دواء) وتقدمك اليومي. صور الوجبات بتنحفظ على جهازك بس، وبتنبعت لخدمة ذكاء اصطناعي (Google Gemini) عشان تحسب السعرات، ونتيجة الحساب بتنحفظ في حسابك. وتقدر تحذف حسابك وكل بياناته بأي وقت من صفحة «خطتي».</p></details>
     </div>
   </section>
   <div id="app" hidden>
@@ -2167,7 +2167,7 @@ var HD = (function () {
   }
   function keep(id, src) {
     var k = shotKey(today(), id), v = { src: src, at: Date.now() };
-    return store('readwrite', function (o) { return o.put(v, k); }).then(function () { shots[k] = v; busy = false; finish(id, 1); });
+    return store('readwrite', function (o) { return o.put(v, k); }).then(function () { shots[k] = v; busy = false; finish(id, 1); dmMeal.read(id, src); });
   }
   // Live camera inside the page.
   var camOpen = false;
@@ -2259,7 +2259,7 @@ var HD = (function () {
   function finish(id, v) {
     var d = today(), k = HD.ids(d).indexOf(id), s = HD.times(d).filter(function (x) { return x[0] === id; })[0];
     if (k === -1 || (v && (early(s) || (isMeal(id) && !shots[shotKey(d, id)])))) { renderNow(); return; }
-    if (!v && isMeal(id)) dropShot(shotKey(d, id));
+    if (!v && isMeal(id)) { dropShot(shotKey(d, id)); dmMeal.drop(id); }
     shotMsg = '';
     var a = hdDay.read(d).slice(), was = a[k], poor = v === 'less';
     a[k] = !!v && !poor;
@@ -2268,6 +2268,7 @@ var HD = (function () {
     said = a[k] && !was ? '+1 نقطة: ' + NAME[id] + '. تسجلت في يومك.' : '';
     look = null; hdDay.write(d, a);
   }
+  window.dmNow = function () { renderNow(); }; window.dmShot = function (id) { var v = shots[shotKey(today(), id)]; return v && v.src; };
   function renderNow() {
     var d = today(), list = HD.times(d), idx = HD.ids(d), marks = hdDay.read(d), h = HD.hour(), box = $('now-card'), poor = HD.get('hd-step-' + HD.ymd(d), {}).poor;
     var got = function (s) { return marks[idx.indexOf(s[0])]; }, open = [], at = 0;
@@ -2291,7 +2292,7 @@ var HD = (function () {
       } else if (id === 'sleep') { body = '<p>كم ساعة نمت؟</p>'; main = '<button type="button" class="primary" data-a="good">7 ساعات أو أكثر</button>'; more = '<button type="button" data-a="less">أقل من 7</button>'; }
       else { body = '<p>وزّع الماء على دفعات من الإفطار للسحور، مش مرة وحدة.</p>'; main = '<button type="button" class="primary" data-a="done">شربت ماء كفاية</button>'; }
       if (shut) main = '<button type="button" class="primary" disabled>بيفتح ' + HD.clock(s[1]) + ' · بعد ' + wait(s[1]) + '</button>';
-      if (done) { var ph = shots[shotKey(d, id)]; main = (ph ? '<img class="shot" src="' + esc(ph.src) + '" alt="صورة ' + NAME[id] + '">' : '') + '<p class="ok">تم' + (ph ? ' الساعة ' + clockAt(ph.at) : '') + '، وتسجلت نقطة</p>'; more = '<button type="button" data-a="undo">تراجع</button>'; }
+      if (done) { var ph = shots[shotKey(d, id)]; main = (ph ? '<img class="shot" src="' + esc(ph.src) + '" alt="صورة ' + NAME[id] + '">' : '') + '<p class="ok">تم' + (ph ? ' الساعة ' + clockAt(ph.at) : '') + '، وتسجلت نقطة</p>' + (isMeal(id) && window.dmMeal ? dmMeal.html(id) : ''); more = '<button type="button" data-a="undo">تراجع</button>'; }
       box.innerHTML = '<p class="when">' + when + '</p><h2>' + NAME[id] + '</h2>' + body + '<div class="act1">' + main + '</div>' + (more ? '<div class="act2">' + more + '</div>' : '');
       on(box, '[data-a]', function (b) {
         var x = b.dataset.a;
@@ -2873,6 +2874,7 @@ var HD = (function () {
 #dm .spin{display:inline-block;width:16px;height:16px;border:2px solid #8886;border-top-color:#2e7d6b;border-radius:50%;animation:dmsp 1s linear infinite;vertical-align:-3px;margin-inline-end:6px}
 @keyframes dmsp{to{transform:rotate(360deg)}}
 #pl-burn{text-align:center;font-size:1.15rem;margin:4px 0 2px}#pl-burn b{font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums}#pl-burn small{display:block;color:var(--hero-muted);font-size:.95rem}
+#now-card .found{margin:10px 0}.found div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line,#eee)}.found .sum{font-weight:800;font-size:1.15rem}.spin{display:inline-block;width:16px;height:16px;border:2px solid #8886;border-top-color:#2e7d6b;border-radius:50%;animation:dmsp 1s linear infinite;vertical-align:-3px}
 </style>
 <script id="dm-js">
 (function () {
@@ -2925,6 +2927,7 @@ var HD = (function () {
         '<button class="ped" id="dm-go">ابدأ التمرين</button></div>' +
 
 
+      Object.keys(state).filter(function (k) { return k[0] === 'x'; }).map(status).join('') +
       (eaten().length ? '<ul class="list">' + eaten().map(function (x, n) {
         return '<li><span>🍽 ' + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-del-eat="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul>' : '') +
@@ -2951,8 +2954,8 @@ var HD = (function () {
 
   function pickerHTML() {
     var ai = pend.ai;
-    return '<div class="dm-card"><h3>' + (ai ? 'قدّرنا وجبتك من الصورة' : 'شو كان بالوجبة؟') + '</h3>' +
-      '<p class="mut" style="margin-top:0">' + (ai ? esc(ai.note || 'تقدير تقريبي — عدّله إذا بدك.') : 'اضغط + على كل صنف حسب الكمية.') + '</p>' +
+    return '<div class="dm-card"><h3>' + (ai ? 'عدّل الكمية' : 'شو كان بالوجبة؟') + '</h3>' +
+      '<p class="mut" style="margin-top:0">' + (ai ? esc(ai.note || '+ و − بتغيّر نص حصة كل مرة.') : 'اضغط + على كل صنف حسب الكمية.') + '</p>' +
       '<div class="pick">' + pend.rows.map(function (r, i) {
         return '<div class="it"><span>' + esc(r.name) + ' <i>' + r.kcal + ' سعرة</i></span>' +
           '<div class="stp"><button data-dec="' + i + '">−</button><b id="dm-q-' + i + '">' + r.q + '</b><button data-inc="' + i + '">+</button></div></div>';
@@ -2977,7 +2980,7 @@ var HD = (function () {
     var ak = $('dm-add-km'); if (ak) ak.onclick = function () { var km = +$('dm-km').value; if (km > 0) { var a = moves(); a.push({ km: km, kcal: kcalKm(km), at: Date.now() }); save(moveKey(), a); } };
     var am = $('dm-add-min'); if (am) am.onclick = function () { var m = +$('dm-min').value; if (m > 0) { var a = moves(); a.push({ km: +kmFromMin(m).toFixed(2), min: m, kcal: kcalMin(m), at: Date.now() }); save(moveKey(), a); } };
     $('dm-go').onclick = function () { window.dmOpen(); };
-    host().querySelectorAll('[data-del-eat]').forEach(function (b) { b.onclick = function () { var a = eaten(); a.splice(+b.getAttribute('data-del-eat'), 1); save(eatKey(), a); }; });
+    host().querySelectorAll('[data-del-eat]').forEach(function (b) { b.onclick = function () { var a = eaten(); a.splice(+b.getAttribute('data-del-eat'), 1); save(eatKey(), a); window.dmNow(); }; });
     host().querySelectorAll('[data-del-move]').forEach(function (b) { b.onclick = function () { var a = moves(); a.splice(+b.getAttribute('data-del-move'), 1); save(moveKey(), a); }; });
   }
 
@@ -2992,21 +2995,45 @@ var HD = (function () {
     }
     fileInput.click();
   }
-  function handlePhoto(file) {
-    reading = true; last = '';
-    var h = $('dm'); if (h) h.innerHTML = '<div class="dm-card"><h3>الصورة</h3><p class="mut" style="margin-top:0"><span class="spin"></span> عم نقرأ الوجبة من الصورة...</p></div>';
-    downscale(file, function (dataUrl) {
-      if (!dataUrl) { pend = { ai: null, rows: manualRows() }; render(); return; }
-      fetch(API + '/api/vision', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: dataUrl }) })
-        .then(function (r) { return r.json().catch(function () { return {}; }); })
-        .then(function (j) {
-          if (j && j.configured && j.items && j.items.length) pend = { ai: { note: j.note }, rows: j.items.map(function (it) { return { name: it.name || 'صنف', kcal: Math.max(0, Math.round(it.kcal || 0)), q: 1 }; }) };
-          else pend = { ai: null, rows: manualRows() };
-          render();
-        })
-        .catch(function () { pend = { ai: null, rows: manualRows() }; render(); });
-    });
+  function handlePhoto(file) { downscale(file, function (src) { if (src) read('x' + Date.now(), src); }); }
+  // state per photo: 'wait' while reading, or the reason it was not counted
+  var state = {}, WHY = { off: 'قراءة الصور لسا مش مفعّلة على السيرفر.', login: 'سجّل دخولك عشان نقرأ الصورة.', none: 'ما قدرنا نميّز أكل في الصورة.', busy: 'وصلنا حد القراءة المسموح حالياً. جرّب بعد شوي.', fail: 'ما قدرنا نقرأ الصورة هلأ.', minor: 'حساب السعرات من الصورة لعمر 18 وفوق.' };
+  function find(id) { return eaten().filter(function (x) { return x.id === id; })[0]; }
+  function drop(id) { delete state[id]; if (find(id)) HD.set(eatKey(), eaten().filter(function (x) { return x.id !== id; })); }
+  function redraw() { render(); window.dmNow(); }
+  function read(id, src) {
+    var day = eatKey(), run = Date.now(), done = function (w) { if (!state[id] || state[id].run !== run) return; state[id] = { why: w, src: src }; redraw(); };
+    state[id] = { run: run, src: src }; redraw();
+    if (+prof().age < 18) return done('minor');
+    var tok = localStorage.getItem('auth-token'); if (!tok) return done('login');
+    fetch(API + '/api/vision', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ image: src }), signal: AbortSignal.timeout(90000) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401) return done('login');
+        if (r.status === 429 || j.error === 'vision_busy') return done('busy');
+        if (!r.ok) return done(r.status === 404 ? 'off' : 'fail');
+        if (!j.configured) return done('off');
+        if (!j.items || !j.items.length) return done('none');
+        if (!state[id] || state[id].run !== run) return;
+        delete state[id];
+        var its = j.items.map(function (x) { return { name: x.name, kcal: x.kcal, g: x.grams, q: 1 }; });
+        HD.set(day, (HD.get(day, []) || []).filter(function (x) { return x.id !== id; }).concat([entry(id, its)])); redraw();
+      }); }).catch(function () { done('fail'); });
   }
+  function entry(id, its) { return { id: id, t: its.filter(function (x) { return x.q; }).map(function (x) { return x.name + (x.q === 1 ? '' : ' ×' + x.q); }).join('، '), kcal: Math.round(its.reduce(function (t, x) { return t + x.q * x.kcal; }, 0)), items: its, at: Date.now() }; }
+  function status(id) {
+    var s = state[id], e = find(id), k = esc(id);
+    if (s && s.run) return '<p class="mut"><span class="spin"></span> عم نحسب السعرات من الصورة...</p>';
+    if (e) return '<div class="found">' + (e.items || []).filter(function (x) { return x.q; }).map(function (x) { return '<div><span>' + esc(x.name) + (x.g ? ' · حوالي ' + Math.round(x.g * x.q) + ' غم' : '') + '</span><b>' + Math.round(x.kcal * x.q) + '</b></div>'; }).join('') + '<div class="sum"><span>المجموع</span><b>' + e.kcal + ' سعرة</b></div><button type="button" data-dm="edit" data-id="' + k + '">عدّل الكمية</button></div>';
+    return '<p class="mut">' + (s ? WHY[s.why] : 'السعرات لسا ما انحسبت.') + '</p><div class="row"><button type="button" data-dm="read" data-id="' + k + '">احسب من الصورة</button><button type="button" data-dm="hand" data-id="' + k + '">أدخلها يدوي</button></div>';
+  }
+  window.dmMeal = { read: read, drop: drop, html: status };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-dm]'); if (!b) return;
+    var id = b.getAttribute('data-id'), what = b.getAttribute('data-dm'), src = (state[id] && state[id].src) || window.dmShot(id);
+    if (what === 'read' && src) return read(id, src);
+    var e = find(id); pend = { id: id, ai: what === 'edit' ? {} : null, rows: what === 'edit' && e ? e.items.map(function (x) { return Object.assign({}, x); }) : manualRows() };
+    render(); $('dm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   function downscale(file, cb) {
     var img = new Image(), url = URL.createObjectURL(file);
     img.onload = function () {
@@ -3020,14 +3047,13 @@ var HD = (function () {
     img.src = url;
   }
   function bindPicker() {
-    host().querySelectorAll('[data-inc]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-inc'); pend.rows[i].q++; $('dm-q-' + i).textContent = pend.rows[i].q; $('dm-meal-tot').textContent = Math.round(mealTot()) + ' سعرة'; }; });
-    host().querySelectorAll('[data-dec]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-dec'); if (pend.rows[i].q > 0) pend.rows[i].q--; $('dm-q-' + i).textContent = pend.rows[i].q; $('dm-meal-tot').textContent = Math.round(mealTot()) + ' سعرة'; }; });
+    host().querySelectorAll('[data-inc]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-inc'); pend.rows[i].q += pend.ai ? 0.5 : 1; $('dm-q-' + i).textContent = pend.rows[i].q; $('dm-meal-tot').textContent = Math.round(mealTot()) + ' سعرة'; }; });
+    host().querySelectorAll('[data-dec]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-dec'); pend.rows[i].q = Math.max(0, pend.rows[i].q - (pend.ai ? 0.5 : 1)); $('dm-q-' + i).textContent = pend.rows[i].q; $('dm-meal-tot').textContent = Math.round(mealTot()) + ' سعرة'; }; });
     $('dm-cancel-meal').onclick = function () { pend = null; render(); };
     $('dm-save-meal').onclick = function () {
-      var tot = mealTot(); if (tot <= 0) { pend = null; render(); return; }
-      var names = []; pend.rows.forEach(function (r) { if (r.q > 0) names.push((r.q > 1 ? r.q + '×' : '') + r.name); });
-      var a = eaten(); a.push({ t: names.join('، ') || 'وجبة', kcal: Math.round(tot), at: Date.now() });
-      HD.set(eatKey(), a); pend = null; render();
+      var id = pend.id || 'x' + Date.now(), its = pend.rows.filter(function (x) { return pend.ai || x.q; });
+      if (mealTot() > 0) { delete state[id]; HD.set(eatKey(), eaten().filter(function (x) { return x.id !== id; }).concat([entry(id, its)])); }
+      pend = null; redraw();
     };
   }
 
