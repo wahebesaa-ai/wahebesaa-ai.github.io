@@ -2,12 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>برنامج نمط حياة صحي</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="نمط حياة">
-<meta name="theme-color" content="#14142b">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADVUlEQVR42u3d0W0cMQwEUBXhLtJTWnYXriMpIB8OvHeaIR8w/15QD3fnlUSej49fIv/MUQKBQ+AQOAQOgUPgEDgEDoFD4BCBQ+AQOAQOgUPgEDgEDoFD4BCBQ+AQOAQOgUPgEDiK8vvrUxGW4vi79j8PHECAMhTHS0HsgXKwQGQ4jusmRio5WCAyEEc4iwFEDhaIDMFRyqKUyCGDj24cY1h0ETlk8NGKY7CMfB8HC0TKcKySEevjkMFHDY61MgJ9HDL4KMCBRZqPQwYf0ThQyPRxyOAjFIflT/YBBxyROCx8uI9DBh9ZOCx2hQ844EjCYZlbfBwy+IADjmwclrbLBxx3VhcOMr61orE+4Ij4IliNg4xGH3AE/XjciIOMUh9wZP3DCQcZcJDx+nLBsev15RYcZLyhYnBs2fKAgww41uC4W7FKHGS8rWJwkAEHGXCQ8WChynCQ8eZCwUEGHF5pwEEGHGTAMR1HeHHg+Bww+bHoplMBjuufTxUfqBtxXP/+2jz++AwYDE7GOhyTfuKV3q4+A2SEv1PqvX0f+skxZp+iui/DKBxpO5ztTTum4cg5NTOgo0sijlt/vfoFsU+OjqtjY3pBjcXxX88wYFMJjpc8xoztRjief5IxG9HekD78MJOOKNhbefJ5hh1esSv72CPNO9a09N7K449ExqhLTVfmfhQdhdx+440MODp8LGmVX9afAw7NW6J97JmwUdnZhww44nxsm81T3IeUDE1qI3zsHOlV3/ucDDiu1WjzJMAhUxN29gowqelapZbLmDbGa1V/EdMha7rTj5w7PHB06IaeRCZSV96mNK585t1Rs+xv4kj2QcYuHAm9geDo9kFGEI4oH2Rsx5HQyRQOzdFHHW66hoOP/GORN3HwEX5gFg44UnHwkXwP4z4OPmJv6ETg4CPzbl8KDj4Cb30G4eAj7b54Fg4+otYiDsdmH2kLkYhjp4/AVQjFsc1H5hLk4lhCJLn46ThMPofDfGs4EClh0Ydjho+iapfhqCZSV+dKHM4Gw6FRAhw6QMKxRMmkYk7DMWw+Ixx6GcIxBcqecu3C8R09igCHwCFwCBwCh8AhcAgcAofAIQKHwCFwCBwCh8AhcAgcAofAIXCIwCFwCBwCh8AhcEhL/gA2VkljSKUxcwAAAABJRU5ErkJggg=="><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1412" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 /* Calm palette: warm off-white and sage ink, a deep teal accent, soft green for finished days. */
 :root {
@@ -80,7 +85,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   margin: 0;
-  padding-block: 16px calc(104px + env(safe-area-inset-bottom, 0px));
+  padding-block: calc(16px + env(safe-area-inset-top, 0px)) calc(104px + env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   -webkit-font-smoothing: antialiased;
@@ -452,9 +457,25 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 .priv summary { justify-content: center; color: var(--muted); font-weight: 600; }
 @media (max-height: 560px) { #acc .view-art { height: 110px !important; } }
 #acc-who { font-weight: 700; }
+.view input { background: var(--bg); color: var(--ink); font-family: inherit; }
+.inst { align-self: center; margin: 8px 0 0; }
+#inst { border: 0; padding: 0; background: none; color: var(--ink); width: 100%; max-width: min(440px, calc(100vw - 28px)); }
+#inst::backdrop { background: rgba(6, 16, 12, .72); }
+#inst > div { background: var(--surface); border-radius: 26px; padding: 22px 20px; }
+#inst h2 { font-size: 1.35rem; margin: 0 0 6px; }
+#inst ol { margin: 14px 0; padding-inline-start: 24px; font-size: 1.05rem; }
+#inst li { margin: 10px 0; }
+#inst svg { width: 24px; height: 24px; vertical-align: -6px; color: var(--accent); }
+#inst button { width: 100%; min-height: 50px; }
 </style>
 </head>
 <body>
+<dialog id="inst" aria-labelledby="inst-t"><div>
+  <h2 id="inst-t">ثبّته على هاتفك</h2>
+  <div id="inst-ios"><ol><li>افتح هاي الصفحة من <b>Safari</b>.</li><li>اضغط زر المشاركة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg></li><li>انزل واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>إضافة</b>، وافتحه من الأيقونة وسجّل دخولك.</li></ol></div>
+  <div id="inst-and"><ol><li>افتح هاي الصفحة من <b>Chrome</b>.</li><li>اضغط القائمة <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>افتحه من الأيقونة الجديدة.</li></ol></div>
+  <button type="button" class="primary" id="inst-x">فهمت</button>
+</div></dialog>
 
 <div class="wrap">
   <div class="topbar">
@@ -474,11 +495,17 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <p class="lead">خطة أكل وحركة على قياسك. كل خطوة بتخلصها بتكبّر زيتونتك.</p>
       <button type="button" class="primary big" data-go="signup">حساب جديد</button>
       <button type="button" class="big" data-go="login">عندي حساب</button>
+      <button type="button" class="link inst" data-inst hidden>ثبّته كتطبيق على هاتفك</button>
     </div>
     <form class="view" id="signup" novalidate hidden>
       <button type="button" class="back" data-go=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>
       <h1 tabindex="-1">حساب جديد</h1>
       <p class="lead">دقيقة وحدة، وبعدها نبني خطتك.</p>
+      <div id="inv-box" hidden>
+        <label for="signup-inv">كود الدعوة</label>
+        <input type="text" id="signup-inv" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="20" aria-describedby="signup-inv-err">
+        <p class="err" id="signup-inv-err" role="alert"></p>
+      </div>
       <label for="signup-email">الإيميل</label>
       <input type="email" id="signup-email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="email" dir="ltr" placeholder="name@example.com" aria-describedby="signup-email-err">
       <p class="err" id="signup-email-err" role="alert"></p>
@@ -609,6 +636,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <div class="scene-foot" id="sc-foot"></div>
     </div>
     <div class="card" id="now-card"></div>
+    <div class="card" id="inst-card" hidden><h2>خليه تطبيق على شاشتك</h2><p class="muted">بيفتح بملء الشاشة وبأيقونة، وبدون متجر.</p><div class="act2"><button type="button" class="primary" data-inst>ثبّته الآن</button><button type="button" id="inst-later">مش الآن</button></div></div>
     <div class="card" id="steps-card"></div>
     <div class="card" id="week-card"></div>
   </section>
@@ -2504,8 +2532,10 @@ var HD = (function () {
     if (!inside) {
       var h = new Date();
       $('acc-art').innerHTML = HD.tree(0.72, h, [1, 1, 1, 1, 1, 1]).replace('<svg ', '<svg preserveAspectRatio="xMidYMax slice" ');
+      var inv = (location.search.match(/[?&]invite=([\w-]{1,20})/) || [])[1];
+      if (inv && !$('signup-inv').value) $('signup-inv').value = inv;
       go(location.hash.slice(1), true);
-      fetch(API + '/').then(function (r) { return r.json(); }).then(function (j) { $('to-forgot').hidden = !j.mail; $('no-reset').hidden = !!j.mail; }).catch(function () {}); // wakes the server while the person types
+      fetch(API + '/').then(function (r) { return r.json(); }).then(function (j) { $('to-forgot').hidden = !j.mail; $('no-reset').hidden = !!j.mail; $('inv-box').hidden = !j.invite; }).catch(function () {}); // wakes the server while the person types
     }
   }
   function expired() { del('auth-token'); show(false); go('login', true); $('login-email').value = get('auth-email') || ''; say('انتهت الجلسة. سجّل دخولك من جديد، وتغييراتك محفوظة على الجهاز.', true); }
@@ -2569,9 +2599,10 @@ var HD = (function () {
     var email = v === 'reset' ? resetFor : val('email').trim(), pass = val('pass'), code = val('code').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/\D/g, '');
     var btn = $(v).querySelector('[type=submit]'), label = btn.textContent, bad = {};
     if (has('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.email = email ? ERR.invalid_email : 'اكتب إيميلك.';
+    if (has('inv') && !$('inv-box').hidden && !val('inv').trim()) bad.inv = 'اكتب كود الدعوة اللي وصلك.';
     if (has('code') && code.length !== 6) bad.code = 'اكتب الكود كامل، 6 أرقام.';
     if (has('pass') && (v === 'login' ? !pass : pass.length < 8)) bad.pass = pass ? ERR.weak_password : 'اكتب كلمة السر.';
-    var first = ['email', 'code', 'pass'].filter(function (f) { if (has(f)) wrong(v, f, bad[f] || ''); return bad[f]; })[0];
+    var first = ['inv', 'email', 'code', 'pass'].filter(function (f) { if (has(f)) wrong(v, f, bad[f] || ''); return bad[f]; })[0];
     if (first) { has(first).focus(); return; }
     btn.disabled = true; btn.classList.add('busy'); btn.textContent = 'لحظة...'; say('');
     var slow = setTimeout(function () { say('السيرفر عم يصحى. ممكن تاخذ لدقيقة.'); }, 4000);
@@ -2581,7 +2612,7 @@ var HD = (function () {
         function (e) { idle(); say(ERR[e.message] || 'ما قدرنا نوصل للسيرفر. تأكد من الاتصال وجرّب مرة ثانية.', true); });
       return;
     }
-    api('/api/' + v, 'POST', { email: email, password: pass, code: code || undefined }).then(function (j) {
+    api('/api/' + v, 'POST', { email: email, password: pass, code: code || undefined, invite: v === 'signup' ? val('inv').trim() : undefined }).then(function (j) {
       clearTimeout(slow); $(v + '-pass').value = ''; put('auth-token', j.token); switchTo(j.email);
       say(v === 'signup' ? 'تم. عم نجهّز خطتك...' : 'أهلاً. عم نحمّل بياناتك...');
       return sync(true);
@@ -2589,7 +2620,8 @@ var HD = (function () {
       idle();
       if (token() && e.status !== 401) { home(); return; }
       say('');
-      if (e.message === 'email_taken') wrong(v, 'email', 'هذا الإيميل مسجل. اضغط «سجّل دخولك» تحت.');
+      if (e.message === 'bad_invite') { $('inv-box').hidden = false; wrong(v, 'inv', 'كود الدعوة غلط.'); $('signup-inv').focus(); }
+      else if (e.message === 'email_taken') wrong(v, 'email', 'هذا الإيميل مسجل. اضغط «سجّل دخولك» تحت.');
       else if (e.message === 'invalid_email') wrong(v, 'email', ERR.invalid_email);
       else if (e.message === 'bad_code') wrong(v, 'code', ERR.bad_code);
       else if (e.message === 'invalid_credentials') wrong(v, 'pass', ERR.invalid_credentials);
@@ -2599,7 +2631,7 @@ var HD = (function () {
   function home() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} location.reload(); }
   VIEWS.forEach(function (v) {
     $(v).addEventListener('submit', function (e) { e.preventDefault(); enter(v); });
-    ['email', 'code', 'pass'].forEach(function (f) { if ($(v + '-' + f)) $(v + '-' + f).addEventListener('input', function () { wrong(v, f, ''); }); });
+    ['inv', 'email', 'code', 'pass'].forEach(function (f) { if ($(v + '-' + f)) $(v + '-' + f).addEventListener('input', function () { wrong(v, f, ''); }); });
     if ($(v).querySelector('.eye')) $(v).querySelector('.eye').addEventListener('click', function () { var p = $(v + '-pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; this.setAttribute('aria-pressed', String(on)); });
   });
   ['signup', 'reset'].forEach(function (v) { $(v + '-pass').addEventListener('input', function () { $(v + '-rule').classList.toggle('ok2', this.value.length >= 8); }); });
@@ -2626,6 +2658,33 @@ var HD = (function () {
   if (token()) sync(!get('hd-profile') || undefined).catch(function () {});
   window.addEventListener('online', function () { sync(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') sync(); });
+})();
+
+(function () {
+  // Installing on the phone's home screen, and opening without a connection.
+  var $ = function (id) { return document.getElementById(id); }, offer = null, ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  var inside = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  if (inside && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  function draw() {
+    var can = !inside && (ios || android || !!offer), later = false;
+    try { later = Date.now() - Number(localStorage.getItem('inst-later') || 0) < 7 * 864e5; } catch (e) {}
+    document.querySelector('.inst').hidden = !can;
+    $('inst-card').hidden = !can || later;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offer = e; draw(); });
+  window.addEventListener('appinstalled', function () { offer = null; inside = true; draw(); if ($('inst').open) $('inst').close(); });
+  $('inst-later').addEventListener('click', function () { try { localStorage.setItem('inst-later', String(Date.now())); } catch (e) {} draw(); });
+  document.querySelectorAll('[data-inst]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (offer) { offer.prompt(); offer = null; return; }
+      $('inst-ios').hidden = !ios; $('inst-and').hidden = ios; $('inst').showModal();
+    });
+  });
+  $('inst-x').addEventListener('click', function () { $('inst').close(); });
+  $('inst').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+  draw();
 })();
 </script>
 
