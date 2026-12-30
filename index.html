@@ -458,6 +458,10 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 @media (max-height: 560px) { #acc .view-art { height: 110px !important; } }
 #acc-who { font-weight: 700; }
 .view input { background: var(--bg); color: var(--ink); font-family: inherit; }
+#bell-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 4px; }
+#bell-row small { display: block; }
+#bell-card { background: var(--accent-soft); }
+#bell-card p { margin: 4px 0 0; }
 .inst { align-self: center; margin: 8px 0 0; }
 #inst { border: 0; padding: 0; background: none; color: var(--ink); width: 100%; max-width: min(440px, calc(100vw - 28px)); }
 #inst::backdrop { background: rgba(6, 16, 12, .72); }
@@ -635,6 +639,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <div class="over"><div><b id="sc-hi"></b><span id="sc-date"></span></div><div class="streak"><strong id="sc-n">0</strong><span>أيام متتالية</span></div></div>
       <div class="scene-foot" id="sc-foot"></div>
     </div>
+    <div class="card" id="bell-card" hidden></div>
     <div class="card" id="now-card"></div>
     <div class="card" id="inst-card" hidden><h2>خليه تطبيق على شاشتك</h2><p class="muted">بيفتح بملء الشاشة وبأيقونة، وبدون متجر.</p><div class="act2"><button type="button" class="primary" data-inst>ثبّته الآن</button><button type="button" id="inst-later">مش الآن</button></div></div>
     <div class="card" id="steps-card"></div>
@@ -809,6 +814,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
     <h2 id="h-me">حسابي</h2>
     <p style="margin:0"><bdi id="acc-who"></bdi></p>
     <p class="muted" id="acc-state" role="status"></p>
+    <div id="bell-row"><span><b>الإشعارات</b><small id="bell-state" class="muted"></small></span><button type="button" id="bell-btn"></button></div>
     <div class="act2"><button type="button" id="acc-logout">خروج</button><button type="button" id="acc-del">حذف الحساب</button></div>
     <form id="acc-del-form" hidden>
       <p class="tip">رح ينحذف حسابك وكل بياناتك من السيرفر، وما بنقدر نرجّعهم. اكتب كلمة السر للتأكيد.</p>
@@ -2638,10 +2644,12 @@ var HD = (function () {
   $('acc').querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { location.hash = b.dataset.go; }); });
   window.addEventListener('hashchange', function () { if (!token()) go(location.hash.slice(1)); });
 
+  HD.api = api; HD.signedIn = token;
+
   function wipe() { Object.keys(mine()).forEach(del); ['sync-queue', 'auth-token', 'auth-email'].forEach(del); }
   $('acc-logout').addEventListener('click', function () {
     var b = this; b.disabled = true; status('جاري حفظ آخر التغييرات...');
-    push().then(function () { return api('/api/logout', 'POST').catch(function () {}); }).then(function () { wipe(); location.reload(); }, function (e) {
+    push().then(function () { return HD.bellOff(); }).then(function () { return api('/api/logout', 'POST').catch(function () {}); }).then(function () { wipe(); location.reload(); }, function (e) {
       b.disabled = false;
       if (e.status === 401) expired(); else status('ما قدرنا نحفظ آخر التغييرات، فما طلعناك عشان ما تضيع. جرّب لما يرجع الاتصال.');
     });
@@ -2658,6 +2666,104 @@ var HD = (function () {
   if (token()) sync(!get('hd-profile') || undefined).catch(function () {});
   window.addEventListener('online', function () { sync(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') sync(); });
+})();
+
+(function () {
+  // Notifications: a trial one five minutes after turning them on, then one when each step opens.
+  var $ = function (id) { return document.getElementById(id); }, ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var inside = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  var st = HDbell('get'), working = false, note = '';
+  function HDbell(op, v) { try { if (op === 'get') return JSON.parse(localStorage.getItem('bell')) || {}; localStorage.setItem('bell', JSON.stringify(v)); } catch (e) {} return v || {}; }
+  function save(o) { st = Object.assign({}, st, o); HDbell('set', st); draw(); }
+  function on() { return can && Notification.permission === 'granted' && !!st.on; }
+  function timeOf(t) { var d = new Date(t); return HD.clock(d.getHours() + d.getMinutes() / 60); }
+  function key(k) { var s = atob(k.replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+
+  function subscribe(test) {
+    return Promise.all([navigator.serviceWorker.ready, HD.api('/')]).then(function (r) {
+      var pm = r[0].pushManager;
+      return pm.getSubscription().then(function (s) {
+        // A subscription made for another server key cannot be used.
+        if (s && s.options.applicationServerKey && btoa(String.fromCharCode.apply(null, new Uint8Array(s.options.applicationServerKey))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') !== r[1].push) return s.unsubscribe().then(function () { return null; });
+        return s;
+      }).then(function (s) { return s || pm.subscribe({ userVisibleOnly: true, applicationServerKey: key(r[1].push) }); });
+    }).then(function (s) { return HD.api('/api/push', 'POST', { sub: s.toJSON(), test: !!test }); });
+  }
+  function start() {
+    if (working) return;
+    working = true; note = ''; draw();
+    // The question must come straight from the tap.
+    Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') { working = false; draw(); return; }
+      return subscribe(true).then(function (j) { working = false; save({ on: true, test: j.at, ok: false }); plan(true); });
+    }).catch(function () { working = false; note = 'ما قدرنا نشغّل الإشعارات. تأكد من الاتصال وجرّب مرة ثانية.'; draw(); });
+  }
+  HD.bellOff = function () {
+    if (!can) return Promise.resolve();
+    return navigator.serviceWorker.getRegistration().then(function (r) { return r && r.pushManager.getSubscription(); }).then(function (s) {
+      if (!s) return;
+      return HD.api('/api/push/off', 'POST', { endpoint: s.endpoint }).catch(function () {}).then(function () { return s.unsubscribe(); });
+    }).catch(function () {}).then(function () { try { localStorage.removeItem('bell'); localStorage.removeItem('bell-plan'); } catch (e) {} st = {}; });
+  };
+
+  // The next seven days of reminders. Steps already done are left out.
+  var SAY = { suhoor: 'وقت السحور', breakfast: 'وقت الفطور', snack: 'وقت السناك', lunch: 'وقت الغداء', iftar: 'وقت الإفطار', dinner: 'وقت العشاء', move: 'وقت الحركة' };
+  function coming() {
+    var out = [], t = new Date();
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i), ids = HD.ids(d), marks = hdDay.read(d);
+      HD.times(d).forEach(function (s) {
+        var at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(s[1]), Math.round(s[1] % 1 * 60)).getTime();
+        if (!SAY[s[0]] || marks[ids.indexOf(s[0])] || at <= Date.now()) return;
+        out.push({ tag: 'd-' + HD.ymd(d) + '-' + s[0], at: at, title: SAY[s[0]], body: s[0] === 'move' ? 'افتح التطبيق وابدأ تمرين اليوم.' : 'صوّر وجبتك وخذ نقطتك. الوقت لحد ' + HD.clock(s[2]) + '.' });
+      });
+    }
+    return out;
+  }
+  var timer = 0;
+  function plan(now) {
+    if (!on() || !HD.signedIn()) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var list = coming(), v = (localStorage.getItem('auth-email') || '') + JSON.stringify(list), old = null;
+      try { old = localStorage.getItem('bell-plan'); } catch (e) {}
+      if (v === old) return;
+      HD.api('/api/reminders', 'PUT', { list: list }).then(function () { try { localStorage.setItem('bell-plan', v); } catch (e) {} }).catch(function () {});
+    }, now ? 0 : 2500);
+  }
+
+  function draw() {
+    var c = $('bell-card'), html = '', live = on(), denied = can && Notification.permission === 'denied';
+    var row = $('bell-state'), b = $('bell-btn');
+    b.hidden = !can || denied; b.textContent = live ? 'إيقاف' : 'تشغيل'; b.disabled = working;
+    row.textContent = live ? 'شغالة' : denied ? 'ممنوعة من إعدادات الهاتف' : can ? 'مطفية' : 'بدها التطبيق مثبّت على الشاشة';
+    if (live && st.test && !st.ok) {
+      html = Date.now() < st.test ? '<h2>استنى إشعار التجربة</h2><p>بيوصلك حوالي الساعة <b>' + timeOf(st.test) + '</b>. سكّر التطبيق وخلي النت شغّال.</p>'
+        : '<h2>وصلك إشعار التجربة؟</h2><div class="act2"><button type="button" class="primary" data-b="yes">وصل</button><button type="button" data-b="no">ما وصل</button></div>';
+    } else if (live) html = '';
+    else if (st.later && Date.now() - st.later < 3 * 864e5) html = '';
+    else if (denied) html = '<h2>الإشعارات ممنوعة</h2><p>افتح إعدادات الهاتف، بعدها الإشعارات، واختار «نمط حياة» واسمح فيها.</p>';
+    else if (can) html = '<h2>خلينا نذكّرك بوجباتك</h2><p>إشعار لما يجي وقت كل خطوة. وبعد 5 دقائق بيوصلك إشعار تجربة.</p><div class="act2"><button type="button" class="primary" data-b="on"' + (working ? ' disabled' : '') + '>' + (working ? 'لحظة...' : 'شغّل الإشعارات') + '</button><button type="button" data-b="later">مش الآن</button></div>';
+    else if (ios && !inside) html = '<h2>بدك إشعارات؟</h2><p>على الآيفون بتشتغل بس من التطبيق المثبّت على الشاشة.</p><div class="act2"><button type="button" class="primary" data-b="inst">كيف أثبّته؟</button><button type="button" data-b="later">مش الآن</button></div>';
+    if (note) html = (html || '<h2>الإشعارات</h2>') + '<p role="status"><b>' + note + '</b></p>';
+    c.hidden = !html; c.innerHTML = html;
+    c.querySelectorAll('[data-b]').forEach(function (x) { x.addEventListener('click', function () {
+      var a = x.dataset.b;
+      if (a === 'on') start();
+      else if (a === 'later') save({ later: Date.now() });
+      else if (a === 'yes') { note = ''; save({ ok: true }); }
+      else if (a === 'inst') document.querySelector('.inst').click();
+      else { note = 'بنجرّب مرة ثانية. تأكد إن «عدم الإزعاج» مطفي، وإن إشعارات «نمط حياة» مسموحة بإعدادات الهاتف.'; working = true; subscribe(true).then(function (j) { working = false; save({ on: true, test: j.at, ok: false }); }, function () { working = false; note = 'ما قدرنا نوصل للسيرفر. جرّب بعد شوي.'; draw(); }); }
+    }); });
+  }
+  $('bell-btn').addEventListener('click', function () { if (on()) { working = true; draw(); HD.bellOff().then(function () { working = false; save({ on: false, later: Date.now() }); }); } else start(); });
+  document.addEventListener('hd:drawn', function () { plan(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { draw(); plan(); } });
+  setInterval(function () { if (st.test && !st.ok && document.visibilityState === 'visible') draw(); }, 20000);
+  draw();
+  if (on() && HD.signedIn()) subscribe(false).then(function () { plan(); }, function () {});
 })();
 
 (function () {

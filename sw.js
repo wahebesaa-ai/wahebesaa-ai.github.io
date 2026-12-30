@@ -1,5 +1,5 @@
 // Opens the app without a connection. The newest page always wins when there is one.
-const CACHE = 'app-v1';
+const CACHE = 'app-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-180.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -27,4 +27,17 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   if (e.request.mode === 'navigate' && u.origin === location.origin && (u.pathname === '/' || u.pathname === '/index.html')) e.respondWith(page(e.request));
   else if ((u.origin === location.origin && SHELL.includes(u.pathname)) || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(kept(e));
+});
+
+self.addEventListener('push', (e) => {
+  let n = {};
+  try { n = e.data.json(); } catch (err) {}
+  e.waitUntil(self.registration.showNotification(n.title || 'نمط حياة', { body: n.body || 'افتح التطبيق وشوف خطوتك الجاي.', tag: n.tag || 'app', icon: '/icon-192.png', badge: '/badge.png', lang: 'ar', dir: 'rtl' }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ws) => {
+    const w = ws.find((x) => new URL(x.url).origin === location.origin);
+    return w ? w.focus() : self.clients.openWindow('/#now');
+  }));
 });
