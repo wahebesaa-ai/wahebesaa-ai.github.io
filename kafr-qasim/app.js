@@ -2,7 +2,7 @@
 let view='home',state='loading',posts=[],places=[],secs=[],cfg={},dayOff=0,cat='all',sunUp=false,q='';
 let rep=mem.get('report',{kind:'pothole',where:'',details:''}),mapsQ=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s+' כפר קאסם');
 const VIEWS=['home','news','plumbers','directory','prayer','qibla','report','emergency','history','about'];
-const bar=(k,sub,cls='')=>`<header class="bar ${cls}"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${t(k)}</h1><p>${t(sub)}</p></div></header>`;
+const bar=(k,sub,cls='')=>`<header class="bar ${cls}"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><div class="ttl"><div><h1>${t(k)}</h1><p>${t(sub)}</p></div>${img(secIcon(k))}</div></div></header>`;
 const head=(k,to)=>`<div class="head"><h2>${t(k)}</h2><a href="#${to}">${t('all')}</a></div>`;
 
 const https=s=>/^https:\/\//i.test(s||'')?s:'';
@@ -15,6 +15,16 @@ function feed(type,n){
  if(state==='off')return `<p class="empty">${t('offline')}</p>`;
  return posts.filter(p=>p.type===type).slice(0,n||200).map(post).join('')||`<p class="empty">${t('nothing')}</p>`}
 const links=l=>l.map(s=>`<p><a style="display:inline-block;padding:9px 0" href="${s[2]}">${s[lang==='he'?1:0]}</a></p>`).join('');
+// ساعة 24: الظهر فوق ونص الليل تحت، ولون الحلقة حسب ضو النهار
+const DOT={fajr:'#8f7bea',sunrise:'#ffb35c',dhuhr:'#ffd052',asr:'#ffc02e',maghrib:'#ff7d5a',isha:'#4f74d9'};
+const mins=d=>{const[h,m]=hm(d).split(':');return h*60+ +m},ang=m=>(m-720)/4,polar=(m,R)=>{const x=ang(m)*Math.PI/180;return[(195+R*Math.sin(x)).toFixed(1),(172-R*Math.cos(x)).toFixed(1)]};
+const arc=(m1,m2,R)=>`M${polar(m1,R)}A${R} ${R} 0 ${(m2-m1+1440)%1440>720?1:0} 1 ${polar(m2,R)}`;
+function dial(pt,now,on){const m=Object.fromEntries(NAMES.map(k=>[k,mins(pt[k])])),seg=(a,b,c)=>`<path d="${arc(m[a],m[b],R)}" stroke="${c}"/>`,R=104;
+ return `<svg viewBox="0 0 390 344" aria-hidden="true"><g fill="none" stroke-width="13">${seg('isha','fajr','#3a55a8')+seg('fajr','sunrise','#8f7bea')+seg('sunrise','maghrib','#ffd052')+seg('maghrib','isha','#ff7d5a')}</g>
+ <g stroke="#fff" stroke-linecap="round" opacity=".55">${Array.from({length:24},(_,i)=>`<path d="M${polar(i*60,93)}L${polar(i*60,i%6?90:86)}" stroke-width="${i%6?1.2:2.4}"/>`).join('')}</g>
+ ${now?'<path id="togo" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>':''}
+ ${NAMES.map(k=>{const[x,y]=polar(m[k],R),[u,v]=polar(m[k],150);return `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/><g class="pill${now&&on(k)?' on':''}" transform="translate(${u} ${v})"><rect x="-35" y="-21" width="70" height="42" rx="13"/><text y="-4">${pname(k,ymd(pt[k]))}</text><text class="tm" y="14">${hm(pt[k])}</text></g>`}).join('')}
+ ${now?`<g id="hand"><circle cx="195" cy="68" r="13" fill="#fff"/>${now>pt.sunrise&&now<pt.maghrib?'<circle cx="195" cy="68" r="7.500" fill="#ffb300"/>':'<path d="M197 60a8.500 8.500 0 1 0 6.500 11.500 7 7 0 0 1-6.500-11.500z" fill="#24408f"/>'}</g>`:''}</svg>`}
 const V={
 home(){const now=new Date(),day=ymd(now),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now),nd=ymd(n.at);
  return `<header class="hero">${scene(pt,now)}<div class="in"><div class="top">${LOGO}<b>${t('app')}</b>${langBtn()}</div><div class="next"><p>${t('nextp')}: ${pname(n.k,nd)}</p><strong class="num">${hm(n.at)}</strong><p id="left" role="timer"></p></div></div></header>
@@ -23,10 +33,13 @@ home(){const now=new Date(),day=ymd(now),pt=prayerTimes(day,cfg),n=nextPrayer(cf
  ${cfg.hide?.includes('news')?'':`<section>${head('lastnews','news')}${feed('news',3)}</section>`}<p style="margin-top:26px"><a href="#about" style="display:inline-block;padding:10px 0">${t('about')}</a></p></div>`},
 news:()=>bar('news','newsSub')+`<div class="wrap"><section>${feed('news')}</section><section><h2>${t('sites')}</h2>${links(SITES)}</section></div>`,
 plumbers:()=>bar('plumbers','plumbersSub')+`<div class="wrap"><section>${feed('plumbers')}</section></div>`,
-custom(){const s=secs.find(x=>x.id===view);return `<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${esc(tx(s,'title'))}</h1>${tx(s,'body')?`<p>${esc(tx(s,'body'))}</p>`:''}</div></header><div class="wrap"><section>${feed(s.id)}</section></div>`},
-directory:()=>bar('directory','dirSub')+`<div class="wrap" style="padding-top:18px"><input class="search" id="q" type="search" value="${esc(q)}" placeholder="${t('search')}" aria-label="${t('search')}"><div class="chips">${['all',...KINDS].map(k=>`<button data-cat="${k}" aria-pressed="${cat===k}">${k==='all'?t('everything'):t(k)}</button>`).join('')}</div><div id="list">${dir()}</div><p class="note">${t('verify')}</p></div>`,
-prayer(){const now=new Date(),day=addDays(ymd(now),dayOff),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now);
- return bar('prayer','prayerSub')+`<div class="wrap" style="padding-top:18px"><div class="day"><button class="btn" data-day="-1">${t('prev')}</button><div><h2>${dayOff?longDay(day):t('today')}</h2><small>${dayOff?'':longDay(day)+'<br>'}${hijri(day,+cfg.hijri||0)}</small></div><button class="btn" data-day="1">${t('nextd')}</button></div>${dayOff?'':`<div class="now"><span>${t('nowt')}</span><b class="num" id="clock"></b><span id="left"></span></div>`}<dl class="ptimes">${NAMES.map(k=>`<div class="${k==='sunrise'?'sun':k===n.k&&+pt[k]===+n.at?'on':''}"><dt>${pname(k,day)}</dt><dd><b class="num">${hm(pt[k])}</b></dd></div>`).join('')}</dl><p class="note">${t(cfg.method==='calc'?'calcnote':'pnote')}</p><p style="margin-top:18px"><a class="btn main" style="width:100%" href="#qibla">${ico('qibla')}${t('qibla')}</a></p></div>`},
+custom(){const s=secs.find(x=>x.id===view);return `<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><div class="ttl"><div><h1>${esc(tx(s,'title'))}</h1>${tx(s,'body')?`<p>${esc(tx(s,'body'))}</p>`:''}</div>${img(s.icon)}</div></div></header><div class="wrap"><section>${feed(s.id)}</section></div>`},
+directory:()=>bar('directory','dirSub')+`<div class="wrap" style="padding-top:18px"><input class="search" id="q" type="search" value="${esc(q)}" placeholder="${t('search')}" aria-label="${t('search')}"><div class="chips" id="cats">${['all',...KINDS].map(k=>`<button data-cat="${k}" aria-pressed="${cat===k}">${k==='all'?t('everything'):t(k)}</button>`).join('')}</div><div id="list">${dir()}</div><p class="note">${t('verify')}</p></div>`,
+prayer(){const now=new Date(),day=addDays(ymd(now),dayOff),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now),on=k=>k===n.k&&+pt[k]===+n.at;if(!dayOff&&n.at>pt.isha)pt.fajr=n.at; // بعد العشاء منعرض فجر بكرا
+ return `<header class="sky ${phase(prayerTimes(ymd(now),cfg),now)}"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1 class="vh">${t('prayer')}</h1>
+ <div class="day"><button data-day="-1" aria-label="${t('prev')}">${ico('back')}</button><div><b>${dayOff?'':t('today')+'، '}${longDay(day)}</b><small>${hijri(day,+cfg.hijri||0)}</small></div><button data-day="1" aria-label="${t('nextd')}">${ico('back')}</button></div>
+ <div class="clock24">${dial(pt,dayOff?null:now,on)}<div class="mid">${dayOff?`<strong class="num">${hm(pt.dhuhr)}</strong><span>${pname('dhuhr',day)}</span>`:`<span>${pname(n.k,ymd(n.at))} ${t('after')}</span><strong class="num" id="cd" role="timer"></strong><span>${t('nowt')} <b class="num" id="clock"></b></span>`}</div></div></div></header>
+ <div class="wrap"><dl class="ptimes">${NAMES.map(k=>`<div class="${k==='sunrise'?'sun':on(k)?'on':''}"><dt><i style="background:${DOT[k]}"></i>${pname(k,day)}</dt><dd><b class="num">${hm(pt[k])}</b></dd></div>`).join('')}</dl><p class="note">${t(cfg.method==='calc'?'calcnote':'pnote')}</p><p style="margin-top:18px"><a class="btn main" style="width:100%" href="#qibla">${ico('qibla')}${t('qibla')}</a></p></div>`},
 qibla(){const s=sunPos(),up=s.alt>4,rot=sunUp&&up?-s.az:0,pt=(deg,R)=>{const x=(deg+rot)*Math.PI/180;return[(150+R*Math.sin(x)).toFixed(1),(150-R*Math.cos(x)).toFixed(1)]},df=((QIBLA-s.az+540)%360)-180;
  const lbl=(k,deg)=>{const[x,y]=pt(deg,112);return `<text x="${x}" y="${y}" dy="7" text-anchor="middle">${t(k)}</text>`},[sx,sy]=pt(s.az,86);
  return bar('qibla','qiblaSub')+`<div class="wrap" style="padding-top:20px"><div class="dialbox"><i class="tip"></i><svg class="dial" viewBox="0 0 300 300" role="img" aria-label="${t('qibla')} 157° ${t('qdir')}"><g id="dial"><circle cx="150" cy="150" r="142" class="d0"/><g class="d1">${Array.from({length:36},(_,i)=>{const A=pt(i*10,136),B=pt(i*10,i%9?129:124);return `<path d="M${A}L${B}"/>`}).join('')}</g>${lbl('N',0)+lbl('E',90)+lbl('S',180)+lbl('W',270)}<g transform="rotate(${QIBLA+rot} 150 150)"><path class="d2" d="M150 40l17 118q-17-10-34 0z"/><rect x="137" y="12" width="26" height="26" rx="3" class="d3"/><path d="M137 20h26" stroke="#ffd36b" stroke-width="3.5"/></g>${up?`<circle cx="${sx}" cy="${sy}" r="11" class="d4"/><text class="sm" x="${sx}" y="${sy}" dy="27" text-anchor="middle">${t('sun')}</text>`:''}<circle cx="150" cy="150" r="7" class="d5"/></g></svg></div>
@@ -40,7 +53,7 @@ about:()=>`<header class="bar"><div class="wrap"><div class="top"><a class="back
 };
 const own=p=>({k:p.kind,ar:p.title||p.titleHe,he:p.titleHe||p.title,addr:tx(p,'addr'),map:p.addrHe||p.addr,tel:p.phone,ext:p.ext,note:tx(p,'body'),check:p.check,ad:p.ad,link:https(p.link),info:p.info,pic:pic(p)});
 function row(p){
- return `<div class="row">${p.pic||''}<div><b>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(nm(p))}</a>`:esc(nm(p))}</b>${p.note?`<small>${esc(p.note)}</small>`:''}${p.addr?`<small>${/^(كفر قاسم|כפר קאסם)$/.test(p.addr)?esc(p.addr):`<a href="${esc(mapsQ(p.map))}">${esc(p.addr)}</a>`}</small>`:''}${p.ext?`<small>${t('ext')} <span class="num">${esc(p.ext)}</span></small>`:''}${p.tel||p.info?'':`<small>${t('nophone')}</small>`}${p.ad||p.check?`<small>${p.ad?`<span class="tag">${t('ad')}</span> `:''}${p.check?`<span class="tag chk">${t('check')}</span>`:''}</small>`:''}</div>${p.tel?callBtn(p.tel):''}</div>`}
+ return `<div class="row">${p.pic||''}<div><b>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(nm(p))}</a>`:esc(nm(p))}</b>${p.tel?`<small><span class="num tel">${esc(p.tel)}</span></small>`:''}${p.note?`<small>${esc(p.note)}</small>`:''}${p.addr?`<small>${/^(كفر قاسم|כפר קאסם)$/.test(p.addr)?esc(p.addr):`<a href="${esc(mapsQ(p.map))}">${esc(p.addr)}</a>`}</small>`:''}${p.ext?`<small>${t('ext')} <span class="num">${esc(p.ext)}</span></small>`:''}${p.tel||p.info?'':`<small>${t('nophone')}</small>`}${p.ad||p.check?`<small>${p.ad?`<span class="tag">${t('ad')}</span> `:''}${p.check?`<span class="tag chk">${t('check')}</span>`:''}</small>`:''}</div>${p.tel?`<a class="rcall" href="${esc(telHref(p.tel))}" aria-label="${t('call')} ${esc(nm(p))}">${ico('phone')}</a>`:''}</div>`}
 const norm=s=>String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[-\s]+/g,' ').trim();
 function dir(){
  const s=norm(q),w=s?s.split(' '):[];
@@ -71,11 +84,13 @@ async function startLive(){
  stopLive();listening=true;for(const n of['deviceorientation','deviceorientationabsolute'])addEventListener(n,onTurn);wait=setTimeout(noLive,2500)}
 
 const clock=()=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
-function left(){const c=$('#clock');if(c)c.textContent=clock();const e=$('#left');if(!e)return;const n=nextPrayer(cfg),x=Math.max(0,Math.ceil((n.at-Date.now())/1e3)),h=x/3600|0,m=(x%3600)/60|0;e.innerHTML=`${pname(n.k,ymd(n.at))} ${t('after')} <span class="num">${h?h+':'+String(m).padStart(2,'0'):m}:${String(x%60).padStart(2,'0')}</span>`}
+function left(){const c=$('#clock'),z=$('#cd');if(c)c.textContent=clock();const e=$('#left');if(!e&&!z)return;const n=nextPrayer(cfg),x=Math.max(0,Math.ceil((n.at-Date.now())/1e3)),h=x/3600|0,m=(x%3600)/60|0;
+ if(z){z.textContent=`${h}:${String(m).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`;const w=mins(new Date());$('#hand').setAttribute('transform',`rotate(${ang(w)} 195 172)`);$('#togo').setAttribute('d',arc(w,mins(n.at),117));return}
+ e.innerHTML=`${pname(n.k,ymd(n.at))} ${t('after')} <span class="num">${h?h+':'+String(m).padStart(2,'0'):m}:${String(x%60).padStart(2,'0')}</span>`}
 function draw(){
  document.documentElement.lang=lang;document.documentElement.dir='rtl';
  $('#view').innerHTML=(V[view]||V.custom)();
- $('#tabs').innerHTML=['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}>${ico(k)}${t(k)}</a>`).join('');left()}
+ $('#tabs').innerHTML=['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}><span>${ico(k)}</span>${t(k)}</a>`).join('');left()}
 function route(){const h=location.hash.slice(1);const n=(VIEWS.includes(h)&&!cfg.hide?.includes(h))||secs.some(s=>s.id===h&&!s.hidden)?h:'home',ch=n!==view;view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,0)}
 // بيانات جديدة وصلت: ما منلمس فورم حدا عم يكتب فيه
 function refresh(){if(view==='directory'){if($('#list'))$('#list').innerHTML=dir()}else if(view!=='report')draw()}
