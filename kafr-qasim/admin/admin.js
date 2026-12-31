@@ -267,12 +267,13 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  const b=$('button.main',f);if(b.disabled)return;
  if(f.id==='cf'){const o={};for(const k of['fajr','dhuhr','asr','maghrib','isha','hijri'])o[k]=Math.trunc(+$('#c-'+k).value)||0;const m=$('#c-method').value;
   save(b,c=>{c.config={...c.config,...o};if(m)c.config.method=m;else delete c.config.method},'ضبط أوقات الصلاة',t('saved')+'. '+t('soon'));return}
- if(f.id==='jf'){const v=$('#j-phone').value.trim();save(b,c=>{if(v)c.config.joinPhone=v;else delete c.config.joinPhone},'رقم الانضمام',t('saved')+'. '+t('soon'));return}
+ if(f.id==='jf'){const v=dig($('#j-phone').value.trim());save(b,c=>{if(v)c.config.joinPhone=v;else delete c.config.joinPhone},'رقم الانضمام',t('saved')+'. '+t('soon'));return}
  if(f.id==='sf'){const s=sdraft||grab(),ar=(s.title||'').trim(),he=(s.titleHe||'').trim();if(!ar&&!he){toast(t('need'));$('#s-title').focus();return}
   if(await save(b,c=>{if(s.builtin){c.config.titles={...c.config.titles,[s.builtin]:{...(ar?{ar}:{}),...(he?{he}:{})}};return}
    const old=c.sections.find(x=>x.id===s.id),o={...old,id:s.id||(s.id='x'+newId()),icon:s.icon||'star',...(ar?{title:ar}:{}),...(he?{titleHe:he}:{}),...(s.body?.trim()?{body:s.body.trim()}:{})};if(!ar)delete o.title;if(!he)delete o.titleHe;if(!s.body?.trim())delete o.body;const i=c.sections.findIndex(x=>x.id===o.id);i<0?c.sections.push(o):c.sections[i]=o},'قسم: '+(ar||he),t('saved')+'. '+t('soon'))){sdraft=null;if(atab==='secs')draw()}return}
  const d=draft,was=editing,old=was?find(was):null,o={...old,id:was||newId(),type:d.type,at:old?.at||Date.now()};
  for(const k of['title','titleHe','body','bodyHe','phone','addr','addrHe','price','link','until','photo','icon','services','servicesHe','years','from','to','trade','cover']){const v=typeof d[k]==='string'?d[k].trim():'';if(v)o[k]=v;else delete o[k]}
+ for(const k of['phone','years'])if(o[k])o[k]=dig(o[k]);
  if(!o.title&&!o.titleHe){toast(t('need'));$('#d-title').focus();return}
  if(o.link&&!/^https?:\/\//i.test(o.link))o.link='https://'+o.link;if(o.link)o.link=o.link.replace(/^http:/i,'https:');
  for(const k of['urgent','ad']){if(d[k])o[k]=true;else delete o[k]}
