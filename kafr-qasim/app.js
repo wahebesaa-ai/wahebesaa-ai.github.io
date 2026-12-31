@@ -1,4 +1,3 @@
-{
 let view='home',state='loading',posts=[],places=[],secs=[],cfg={},dayOff=0,cat='all',sunUp=false,q='';
 let rep=mem.get('report',{kind:'pothole',where:'',details:''}),mapsQ=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s+' כפר קאסם');
 const VIEWS=['home','news','plumbers','directory','prayer','qibla','report','emergency','history','about'];
@@ -32,7 +31,7 @@ home(){const now=new Date(),day=ymd(now),pt=prayerTimes(day,cfg),n=nextPrayer(cf
  <div class="wrap"><section style="margin-top:20px"><div class="tiles">${shown().map(s=>`<a href="#${esc(s.id)}"${s.id==='emergency'?' class="sos"':''}>${img(secIcon(s.id))}${esc(s.name)}</a>`).join('')}</div></section>
  ${cfg.hide?.includes('news')?'':`<section>${head('lastnews','news')}${feed('news',3)}</section>`}<p style="margin-top:26px"><a href="#about" style="display:inline-block;padding:10px 0">${t('about')}</a></p></div>`},
 news:()=>bar('news','newsSub')+`<div class="wrap"><section>${feed('news')}</section><section><h2>${t('sites')}</h2>${links(SITES)}</section></div>`,
-plumbers:()=>bar('plumbers','plumbersSub')+`<div class="wrap"><section>${feed('plumbers')}</section></div>`,
+plumbers:()=>prosView(),
 custom(){const s=secs.find(x=>x.id===view);return `<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><div class="ttl"><div><h1>${esc(tx(s,'title'))}</h1>${tx(s,'body')?`<p>${esc(tx(s,'body'))}</p>`:''}</div>${img(s.icon)}</div></div></header><div class="wrap"><section>${feed(s.id)}</section></div>`},
 directory:()=>bar('directory','dirSub')+`<div class="wrap" style="padding-top:18px"><input class="search" id="q" type="search" value="${esc(q)}" placeholder="${t('search')}" aria-label="${t('search')}"><div class="chips" id="cats">${['all',...KINDS].map(k=>`<button data-cat="${k}" aria-pressed="${cat===k}">${k==='all'?t('everything'):t(k)}</button>`).join('')}</div><div id="list">${dir()}</div><p class="note">${t('verify')}</p></div>`,
 prayer(){const now=new Date(),day=addDays(ymd(now),dayOff),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now),on=k=>k===n.k&&+pt[k]===+n.at;if(!dayOff&&n.at>pt.isha)pt.fajr=n.at; // بعد العشاء منعرض فجر بكرا
@@ -90,10 +89,12 @@ function left(){const c=$('#clock'),z=$('#cd');if(c)c.textContent=clock();const 
 function draw(){
  document.documentElement.lang=lang;document.documentElement.dir='rtl';
  $('#view').innerHTML=(V[view]||V.custom)();
- $('#tabs').innerHTML=['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}><span>${ico(k)}</span>${t(k)}</a>`).join('');left()}
-function route(){const h=location.hash.slice(1);const n=(VIEWS.includes(h)&&!cfg.hide?.includes(h))||secs.some(s=>s.id===h&&!s.hidden)?h:'home',ch=n!==view;view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,0)}
+ document.body.classList.toggle('pros',view==='plumbers');$('#tabs').innerHTML=view==='plumbers'?prosTabs():['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}><span>${ico(k)}</span>${t(k)}</a>`).join('');left()}
+function route(){let h=location.hash.slice(1);const prev=view+'/'+psub.join('/'),parts=h.split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}});psub=[];
+ if(parts[0]==='plumbers'||parts[0]==='demo'){const k=parts[1]||'';if(pbase!==parts[0]){pq='';ponly=false}pbase=parts[0];psub=k?parts.slice(1):[];if(k!=='all'&&k!=='')ponly=ponly&&k==='t';h='plumbers'}
+ const n=(VIEWS.includes(h)&&!cfg.hide?.includes(h))||secs.some(s=>s.id===h&&!s.hidden)?h:'home',ch=n+'/'+psub.join('/')!==prev;if(n!==view)pq='';view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,0)}
 // بيانات جديدة وصلت: ما منلمس فورم حدا عم يكتب فيه
-function refresh(){if(view==='directory'){if($('#list'))$('#list').innerHTML=dir()}else if(view!=='report')draw()}
+function refresh(){if(document.activeElement?.id==='pq')prosUpdate();else if(view==='directory'){if($('#list'))$('#list').innerHTML=dir()}else if(view!=='report')draw()}
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('lang'in d){lang=lang==='ar'?'he':'ar';mem.set('lang',lang);draw()}
@@ -123,4 +124,3 @@ async function load(){try{const x=await fetch('data/content.json?t='+Math.floor(
 try{const c=mem.get('content');if(c)use(c)}catch{}
 load();setInterval(load,3e5);document.addEventListener('visibilitychange',()=>document.hidden||load());
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-}

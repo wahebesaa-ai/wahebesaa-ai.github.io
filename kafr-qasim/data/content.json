@@ -25,11 +25,10 @@
    "title": "كهرباء الكوكب",
    "titleHe": "חשמל הכוכב",
    "phone": "072-2645708",
-   "body": "كهربائي",
    "check": true,
    "at": 0,
-   "icon": "electric",
-   "hidden": true
+   "hidden": true,
+   "trade": "electric"
   },
   {
    "id": "s39",
@@ -37,11 +36,10 @@
    "title": "ليف هآرتس",
    "titleHe": "לב הארץ",
    "phone": "072-2596490",
-   "body": "كهربائي",
    "check": true,
    "at": 0,
-   "icon": "electric",
-   "hidden": true
+   "hidden": true,
+   "trade": "electric"
   }
  ],
  "places": [
