@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.3.6</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.3.8</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -3217,6 +3217,33 @@ input,select,textarea{background:rgba(255,255,255,.06)!important;color:var(--ink
 #dm .gtop .num b{color:#5eead4!important}
 .move,.tip{color:var(--ink)!important;background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;opacity:1!important}
 .rain{display:none!important}
+nav.tabs button{font-size:.8rem!important}
+.streak{background:rgba(6,11,24,.78)!important;color:#eef6f4!important;border:1px solid rgba(255,255,255,.14)!important}
+.streak *{color:#eef6f4!important}
 </style>
+<script>
+(function () {
+  // Dev rule: no light surfaces. Any box that is light gets the dark glass look, and its text goes light.
+  function lum(c) { var m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(',').map(Number); if ((p[3] === undefined ? 1 : p[3]) < 0.5) return null; return (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255; }
+  var raf = 0;
+  function fix() {
+    raf = 0;
+    var els = document.querySelectorAll('#app *, #dm *, nav.tabs *');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest('#scene') || el.closest('svg')) continue;
+      var L = lum(getComputedStyle(el).backgroundColor);
+      if (L !== null && L > 0.6) {
+        el.style.setProperty('background-color', 'rgba(255,255,255,.07)', 'important');
+        el.style.setProperty('color', '#eef6f4', 'important');
+        el.style.setProperty('border-color', 'rgba(255,255,255,.14)', 'important');
+      }
+    }
+  }
+  function go() { if (!raf) raf = requestAnimationFrame(fix); }
+  new MutationObserver(go).observe(document.body, { childList: true, subtree: true });
+  go();
+})();
+</script>
 </body>
 </html>
