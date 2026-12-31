@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.3.2</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.3.4</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -3198,16 +3198,23 @@ var HD = (function () {
 :root:root:root{--bg:#060b18;--surface:rgba(255,255,255,.06);--ink:#eef6f4;--muted:#94a3b8;--line:rgba(255,255,255,.10);--accent:#2dd4bf;--accent-ink:#06121f;--accent-soft:rgba(45,212,191,.14)}
 body{background:radial-gradient(circle at 85% -5%,#0e4f5788,transparent 55%),radial-gradient(circle at 0% 100%,#7c2d1233,transparent 50%),#060b18!important;color:var(--ink)}
 .card,#app .card,#dm .dm-card{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:24px!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 40px -24px #000!important}
-.num,.big,#pl-time{background:linear-gradient(180deg,#ffffff,#7ff0e0);-webkit-background-clip:text;background-clip:text;color:transparent}
 button.primary,.primary{background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important;color:#fff!important;border:0!important;box-shadow:0 12px 24px -12px #14b8a6}
 nav.tabs{background:rgba(10,18,34,.85)!important;border:1px solid rgba(255,255,255,.12)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -14px #000!important}
 nav.tabs button[aria-current=page]{background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important;color:#fff!important}
 input,select,textarea{background:rgba(255,255,255,.06)!important;color:var(--ink)!important;border-color:rgba(255,255,255,.12)!important}
-.hero{--hero-muted:#173238;color:#0b1f23}
-.hero p,.hero small,.hero .mut,.hero .sub{color:#173238!important;opacity:1!important;font-weight:600}
-.scene-foot{color:#0b2a2e!important;opacity:1!important;font-weight:700;background:transparent}
-.scene-foot *{color:#0b2a2e!important;opacity:1!important}
-#now-card p,#now-card small,#now-card .mut{color:var(--ink);opacity:1}
+#pl-time{background:linear-gradient(180deg,#ffffff,#7ff0e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero,.hero *{color:#fff!important;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.scene-foot{background:rgba(6,11,24,.82)!important;color:#fff!important;text-shadow:none!important;border-radius:0 0 24px 24px}
+#now-card .slots button,.slots button{background:rgba(255,255,255,.07)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.14)!important}
+#now-card .slots [aria-pressed=true]{background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important;color:#fff!important}
+#dm .gtop,#dm .gtop *,.stat,#now-card .stat,#dm .net{background-color:rgba(255,255,255,.06)!important}
+#dm .gtop,#dm .gtop *{color:var(--ink)!important}
+#dm .gtop .num s,#dm .gsub,#dm .mut,#dm small{color:var(--muted)!important}
+#dm .fold,#dm .mut{color:var(--muted)!important}
+#dm .gtop .num{color:#fff!important;text-shadow:0 0 18px #2dd4bf66}
+#dm .pbar,#dm .bar,.bar,#dm .gtop .bar{background:rgba(255,255,255,.10)!important}
+#dm .gtop .num s,#dm .gtop .num em,#dm .gtop .num span{background:transparent!important}
+#dm .gtop .num b{color:#5eead4!important}
 </style>
 </body>
 </html>
