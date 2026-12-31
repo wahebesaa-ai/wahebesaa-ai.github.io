@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.2</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.3</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2930,6 +2930,7 @@ var HD = (function () {
 
 
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
+      '<div class="quickadd"><input id="qa-name" placeholder="اسم أي مشروب أو أكل" maxlength="40"><input id="qa-kcal" type="number" inputmode="numeric" placeholder="سعرات" min="1"><button type="button" id="qa-go">أضف</button></div>' +
       (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
         return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-del-eat="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul></details>' : '') +
@@ -3195,6 +3196,7 @@ var HD = (function () {
 #dm ul.list li button:active{transform:scale(.9)}
 #dm .found{display:none!important}
 #dm .slots{display:none!important}
+#dm .quickadd{display:flex;gap:8px;align-items:center;margin:12px 0}#dm .quickadd input{flex:1;min-width:0;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#eef6f4;font-size:1rem}#dm .quickadd input#qa-kcal{flex:0 0 96px}#dm .quickadd button{border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;border:0;font-weight:800}
 #app .card{border-radius:24px;border:1px solid #ffffff12;box-shadow:0 18px 40px -24px #000}
 
 :root:root:root{--bg:#060b18;--surface:rgba(255,255,255,.06);--ink:#eef6f4;--muted:#94a3b8;--line:rgba(255,255,255,.10);--accent:#2dd4bf;--accent-ink:#06121f;--accent-soft:rgba(45,212,191,.14)}
@@ -3257,6 +3259,15 @@ button[data-dm="edit"]{display:none!important}
     });
     go();
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#qa-go'); if (!b) return;
+    var n = (document.getElementById('qa-name').value || '').trim(), k = +document.getElementById('qa-kcal').value;
+    if (!n || !(k > 0)) return;
+    var key = 'hd-eat-' + HD.ymd(new Date()), a = HD.get(key, []) || [], h = new Date().getHours();
+    var slot = h < 11 ? 'breakfast' : h < 16 ? 'lunch' : h < 21 ? 'dinner' : 'snack';
+    a.push({ id: 'x' + Date.now(), slot: slot, t: n, kcal: Math.round(k), items: [{ name: n, kcal: Math.round(k), q: 1 }], at: Date.now() });
+    HD.set(key, a); setTimeout(function () { location.reload(); }, 150);
+  });
   new MutationObserver(go).observe(document.body, { childList: true, subtree: true });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   if (mq.addEventListener) mq.addEventListener('change', sync);
