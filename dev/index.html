@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.3</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.4</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2727,19 +2727,19 @@ var HD = (function () {
     for (var i = 0; i < 7; i++) {
       var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i), ids = HD.ids(d), marks = hdDay.read(d), ram = HD.ramadan(d);
       var time = function (h) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(h), Math.round(h % 1 * 60)).getTime(); };
-      // One entry per step. The server repeats it every 15 minutes until the next step begins.
+      // One entry per step. The server repeats it every hour until the next step begins.
       var steps = HD.times(d).filter(function (s) { return MEAL[s[0]] || s[0] === 'move'; }).map(function (s) {
         return { id: s[0], from: s[0] === 'iftar' ? 17.75 : s[0] === 'suhoor' ? 4 : s[1], close: s[2] };
       });
       steps.forEach(function (s, k) {
         if (marks[ids.indexOf(s.id)]) return;
         var next = steps[k + 1], end = s.id === 'suhoor' ? 5 : next ? next.from : Math.min(22, s.close + 0.5), at = time(s.from), until = time(end), first = true;
-        while (at <= Date.now()) { at += 15 * 60000; first = false; }
+        while (at <= Date.now()) { at += 60 * 60000; first = false; }
         var tag = 'd-' + HD.ymd(d) + '-' + s.id, m = MOVE[d.getDay()], name = MEAL[s.id];
         if (easy && m[2] === 'الركض') m = ['وقت المشي', 'مشي مريح 25 دقيقة، بدون ركض.', 'المشي'];
         var a = name ? ['وقت ' + name, 'صوّر وجبتك وخذ نقطتك.'] : [m[0], m[1] + ' افتح التطبيق وابدأ.'];
         var b = name ? ['لسا ما سجّلت ' + name, 'صوّر وجبتك من التطبيق وخذ نقطتك.'] : ['لسا ما عملت ' + m[2], 'افتح التطبيق وابدأ، والمؤقّت بيمشي معك.'];
-        if (at < until) out.push({ tag: tag, at: at, title: (first ? a : b)[0], body: (first ? a : b)[1], every: 15, until: until, title2: b[0], body2: b[1] });
+        if (at < until) out.push({ tag: tag, at: at, title: (first ? a : b)[0], body: (first ? a : b)[1], every: 60, until: until, title2: b[0], body2: b[1] });
         // One last word about the workout in the evening.
         var late = time(Math.min(22, s.from + (ram ? 2.5 : 3.75)));
         if (s.id === 'move' && late > Date.now()) out.push({ tag: tag + '-3', at: late, title: 'آخر تذكير لليوم: ' + m[2], body: 'لو تعبان، مشي خفيف 10 دقائق أحسن من ولا شي.' });
