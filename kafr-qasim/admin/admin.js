@@ -1,6 +1,5 @@
 // تطبيق الأدمن: بيقرأ وبيكتب kafr-qasim/data/content.json مباشرة على GitHub بمفتاح صاحب التطبيق.
 Object.assign(T.ar,{
- "addr": "المكان",
  "okd": "تأكيد",
  "confirmed": "تأكدت",
  "tocheck": "بدها تأكيد منك",
@@ -18,7 +17,7 @@ Object.assign(T.ar,{
  "body": "التفاصيل",
  "heb": "بالعبري (اختياري)",
  "phone": "رقم تلفون",
- "addr": "العنوان",
+ "addr": "المكان",
  "kind": "النوع",
  "markurgent": "خبر عاجل",
  "publish": "انشر",
@@ -83,7 +82,6 @@ Object.assign(T.ar,{
  "mcalc": "حساب فلكي، رابطة العالم الإسلامي"
 });
 Object.assign(T.he,{
- "addr": "כתובת",
  "okd": "אישור",
  "confirmed": "אושר",
  "tocheck": "ממתין לאימות שלך",
