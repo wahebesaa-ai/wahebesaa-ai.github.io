@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.0.1</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.0.2</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -3105,7 +3105,7 @@ var HD = (function () {
   function show(list) {
     var b = $('pl-burn'); if (!b) return;
     var all = Math.round(list.reduce(function (t, s) { return t + window.dmBurn(s, s.s); }, 0));
-    b.innerHTML = '<b>🔥 ' + (w ? w.kcal : 0).toFixed(1) + '</b> سعرة حرقتها<small>الخطة كاملة لو تتحرك طول الوقت: حوالي ' + all + ' سعرة' +
+    b.innerHTML = '<b>🔥 ' + Math.round(w ? w.kcal : 0) + '</b> سعرة حرقتها<small>الخطة كاملة لو تتحرك طول الوقت: حوالي ' + all + ' سعرة' +
       (w && w.steps ? '<br>👟 ' + w.steps + ' خطوة · ' + kmFromSteps(w.steps).toFixed(2) + ' كم' : '') + '</small>';
   }
   window.dmPlayer = {
@@ -3123,7 +3123,7 @@ var HD = (function () {
     tick: function (list, i, left, dt) {
       if (!w) return;
       w.foot = !!list[i] && (list[i].f === 'walk' || list[i].f === 'run');
-      var moving = !!w.moveAt && Date.now() - w.moveAt < 3000; // no movement, no calories
+      var moving = !!w.moveAt && Date.now() - w.moveAt < 1500; // no movement, no calories
       while (dt > 0 && i < list.length) { var u = Math.min(dt, left); if (moving) w.kcal += window.dmBurn(list[i], u); w.sec += u; dt -= u; i++; left = list[i] ? list[i].s : 0; }
       if (w.sec - w.saved >= 5) store();
     },
