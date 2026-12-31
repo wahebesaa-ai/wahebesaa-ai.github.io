@@ -12,15 +12,12 @@ const pname=(k,day)=>k==='dhuhr'&&new Date(day+'T12:00:00Z').getUTCDay()===5?t('
 let tm;const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)};
 const LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#c9e7d3" d="M24 1l6.7 6.800H40V17l7 7-7 7v9.200h-9.300L24 47l-6.7-6.800H8V31l-7-7 7-7V7.800h9.300z"/><path fill="#2f6f4c" d="M11 36V26h4v-3c0-4 5-5 6.5-8.500C23 18 28 19 28 23v3h1.500V14l2-3.5 2 3.500v12H37v10z"/><path fill="#ffffff" d="M19 36v-5a2.7 2.7 0 0 1 5.4 0v5z"/></svg>';
 const li=k=>`<span class="li"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||LI.star}</svg></span>`;
-const langBtn=()=>`<button class="lang" data-look aria-label="${t('look')}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${LI.auto}</svg></button><button class="lang" data-lang lang="${lang==='ar'?'he':'ar'}">${t('other')}</button>`;
-// المظهر: فاتح أو داكن، محفوظ على تلفون كل واحد
-Object.assign(T.ar,{look:'المظهر',m_:'تلقائي',m_light:'فاتح',m_dark:'داكن',okclose:'تمام'});
-Object.assign(T.he,{look:'מראה',m_:'אוטומטי',m_light:'בהיר',m_dark:'כהה',okclose:'סיום'});
-const lookNow=()=>({mode:'',...mem.get('look',{})});
-function applyLook(){const l=lookNow(),e=document.documentElement;e.dataset.theme=l.mode;const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
-function lookSheet(){let d=$('#look');if(!d){d=document.createElement('dialog');d.id='look';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;if('close'in b.dataset){d.close();return}const l=lookNow();if('mode'in b.dataset)l.mode=b.dataset.mode;mem.set('look',l);applyLook();fill()})}
- const fill=()=>{const l=lookNow();d.innerHTML=`<h2>${t('look')}</h2><div class="modes">${[['','auto'],['light','sun'],['dark','moon']].map(([m,i])=>`<button data-mode="${m}" aria-pressed="${l.mode===m}">${li(i)}${t('m_'+m)}</button>`).join('')}</div><button class="btn main" data-close>${t('okclose')}</button>`};fill();d.showModal()}
-document.addEventListener('click',e=>{if(e.target.closest('[data-look]'))lookSheet()});
+const langBtn=()=>`<button class="lang" data-look aria-label="${t('look')}"><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true">${LI.sun}</svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true">${LI.moon}</svg></button><button class="lang" data-lang lang="${lang==='ar'?'he':'ar'}">${t('other')}</button>`;
+// فاتح أو داكن بكبسة. لحد أول كبسة منمشي مع إعداد التلفون.
+T.ar.look='فاتح أو داكن';T.he.look='בהיר או כהה';
+const isDark=()=>{const m=mem.get('look',{}).mode;return m?m==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+function applyLook(){document.documentElement.dataset.theme=isDark()?'dark':'light';const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
+document.addEventListener('click',e=>{if(e.target.closest('[data-look]')){mem.set('look',{mode:isDark()?'light':'dark'});applyLook()}});
 applyLook();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyLook);
 const KINDS=['food','shop','garage','health','pharmacy','school','service','transport','city'];
 const KICON={food:'plate',shop:'shop',garage:'car',health:'hospital',pharmacy:'pill',school:'school',service:'bank',transport:'bus',city:'city'};

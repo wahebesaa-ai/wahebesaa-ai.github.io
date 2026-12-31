@@ -810,6 +810,8 @@
    "at": 0
   }
  ],
- "config": {},
+ "config": {
+  "samples": true
+ },
  "sections": []
 }

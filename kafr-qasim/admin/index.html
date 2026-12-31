@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../style.css">
-<script>try{const l=JSON.parse(localStorage.getItem('kq.look'))||{},e=document.documentElement;e.dataset.theme=l.mode||''}catch{}</script>
+<script>try{const l=JSON.parse(localStorage.getItem('kq.look'))||{},e=document.documentElement;e.dataset.theme=l.mode||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
 </head>
 <body>
 <main id="view" tabindex="-1"><h1 class="boot">أدمن كفر قاسم</h1></main>
