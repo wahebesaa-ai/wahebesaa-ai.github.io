@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقويم 2027</title>
+<meta name="claude:search" content="تقويم عربي لسنة 2027 كاملة في صفحة واحدة، لمتابعة العادات اليومية (صلاة الفجر، صدقة، شغل، قرآن، رياض الصالحين) وتسجيل المصاريف الشخصية ومصاريف الشغل بالشيكل. يعرض الأشهر الاثني عشر معًا، وكل شهر يفتح على أيامه مع ملخص أسبوعي وشهري وسنوي. تصميم بسيط بالأبيض والأسود يشبه متتبع العادات.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="تقويم 2027">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f2,#121212);--card:light-dark(#fff,#1e1e1e);--fg:light-dark(#111,#eee);--mut:light-dark(#444,#bbb);--line:light-dark(#333,#8a8a8a);--soft:light-dark(#999,#666);--ink:light-dark(#222,#e6e6e6);--inv:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Noto Naskh Arabic","Traditional Arabic",serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1.5px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.bar{display:flex;align-items:center;gap:8px;max-width:1100px;margin:auto}
+h1{flex:1;margin:0;text-align:center;font-size:22px;line-height:1.3}
+.bar button,.tabs button,.tools button{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:8px auto 0;scrollbar-width:none}
+.tabs button{flex:none;border-radius:22px}.tabs .on{background:var(--ink);color:var(--inv)}
+#st{margin:0;text-align:center;font-size:13px;color:var(--mut)}
+main{padding:12px;max-width:1100px;margin:auto}
+.sum{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.sum.big{background:var(--ink);color:var(--inv)}
+h2{margin:0 0 6px;font-size:18px}
+.row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed rgba(128,128,128,.5)}.row:last-child{border:0}
+.year{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.mon{display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.mon.now{border-width:2.5px}.mon b{font-size:18px}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:4px 0;text-align:center;font-size:13px;line-height:1}
+.mini i{font-style:normal;color:var(--mut);padding:3px 0}
+.mini span{padding:5px 0;border-radius:4px}
+.mini .s1{background:color-mix(in srgb,var(--ink) 14%,var(--card))}.mini .s2{background:color-mix(in srgb,var(--ink) 28%,var(--card))}
+.mini .s3{background:color-mix(in srgb,var(--ink) 72%,var(--card));color:var(--inv)}.mini .s4{background:color-mix(in srgb,var(--ink) 86%,var(--card));color:var(--inv)}.mini .s5{background:var(--ink);color:var(--inv)}
+.mini .today{outline:2px solid var(--fg);font-weight:700}
+.mon small{display:block;font-size:13px;color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-bottom:10px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.day.today{border-width:2.5px}
+.dh{display:flex;align-items:baseline;gap:10px}.dh b{font-size:28px;line-height:1}.dh span{color:var(--mut)}.dh span:last-child{margin-inline-start:auto}
+.chk{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;background:none;border:0;font-size:17px;padding:4px 0;text-align:start}
+.box{width:24px;height:24px;border:1.5px solid var(--line);border-radius:5px;display:grid;place-items:center;flex:none}
+[aria-pressed=true] .box{background:var(--ink);color:var(--inv)}[aria-pressed=true] .box::after{content:"✓"}
+.exp{display:flex;align-items:center;gap:10px;padding:4px 0}.exp label{flex:1;color:var(--mut)}
+.exp input{width:110px;min-height:44px;font-size:17px;border:1px solid var(--soft);border-radius:6px;text-align:center;direction:ltr;background:var(--card)}
+textarea{width:100%;margin-top:8px;min-height:64px;border:1px solid var(--soft);border-radius:6px;padding:6px;background:var(--card)}
+#due{background:#b3261e;color:#fff;border-radius:12px;padding:12px;margin:0 0 12px;text-align:center;font-size:17px}#due button{display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid #fff;border-radius:10px;background:none}#due[hidden]{display:none}
+.tools{margin:4px 0 30px}.tools button{width:100%}.tools .arm{background:#b3261e;color:#fff}
+@media print{header,.tools{display:none}.days{grid-template-columns:repeat(4,1fr);gap:4px}.chk,.exp input{min-height:0;font-size:10pt}.exp input{width:60px}.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar" id="bar"></div>
+ <p id="st" role="status">جارٍ التحميل…</p>
+ <nav class="tabs" id="tabs" aria-label="الأسابيع"></nav>
+</header>
+<main><div id="due" hidden></div><div id="app"></div>
+<p style="text-align:center"><a href="reminder.ics" style="color:inherit;display:inline-block;padding:10px">أضف تذكيرًا يوميًا الساعة 8 مساءً إلى تقويم جوالك</a></p></main>
+<script>
+{
+const Y=2027,MN=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const ITEMS=["صلاة الفجر","صدقة","شغل","قرآن","رياض الصالحين"],EXP=["مصاريف شخصية","مصاريف الشغل"];
+const WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],W1=["ح","ن","ث","ر","خ","ج","س"];
+const $=i=>document.getElementById(i),dim=m=>new Date(Y,m,0).getDate(),dow=(m,n)=>new Date(Y,m-1,n).getDay();
+const weeks=m=>{const w=[];let a=1;for(let n=1;n<=dim(m);n++)if(dow(m,n)===6||n===dim(m)){w.push([a,n]);a=n+1}return w};
+let TM=0,TD=0;
+const today=()=>{const d=new Date(),o=TM*100+TD,y=d.getFullYear()===Y;TM=y?d.getMonth()+1:0;TD=y?d.getDate():0;return o!==TM*100+TD};today();
+const REMIND=[3,4],FROM=17; // قرآن ورياض الصالحين: the banner shows from 17:00 while either is not ticked
+const id=m=>"2027-"+String(m).padStart(2,"0");
+
+// remote: what the account holds. pend: edits not yet confirmed there, kept on the device meanwhile.
+let remote={},pend={},col=null,ready=false,mode="load",failed=false;
+try{pend=JSON.parse(localStorage.getItem("cal2027-pending"))||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem("cal2027-pending",JSON.stringify(pend));return true}catch(e){return false}};
+const val=(m,k)=>{const p=pend[id(m)];return p&&k in p?p[k]:(remote[id(m)]||{})[k]};
+const num=v=>{const x=parseFloat(String(v??"").replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[,٫]/g,"."));return isNaN(x)?0:x};
+const fmt=x=>(Math.round(x*100)/100).toLocaleString("en")+" ₪";
+let timer=0,busy=false,kept=true;
+function put(m,k,v){(pend[id(m)]??={})[k]=v;kept=keep();sync();clearTimeout(timer);timer=setTimeout(flush,600)}
+async function flush(){
+  if(!ready||busy)return status();
+  busy=true;failed=false;status();
+  try{for(const d of Object.keys(pend)){
+    const sent={...pend[d]};if(!Object.keys(sent).length)continue;
+    if(remote[d])await col.doc(d).update(sent);else await col.doc(d).set(sent);
+    remote[d]={...remote[d],...sent};
+    for(const k in sent)if(pend[d][k]===sent[k])delete pend[d][k];
+    if(!Object.keys(pend[d]).length)delete pend[d];
+    keep();
+  }}catch(e){failed=true}
+  busy=false;status();
+  if(Object.keys(pend).length){clearTimeout(timer);timer=setTimeout(flush,failed?8000:600)}
+}
+function status(){
+  const p=Object.keys(pend).length;
+  $("st").textContent=!kept?"تعذّر الحفظ على هذا الجهاز":mode==="load"?"جارٍ التحميل…":mode==="local"?"محفوظ على هذا الجهاز فقط":failed?"لم يُحفظ في حسابك بعد، نحاول مرة ثانية":p||busy?"جارٍ الحفظ…":"محفوظ في حسابك";
+  due();
+}
+function stats(m,a,b){
+  const s={c:[0,0,0,0,0],e:[0,0],days:b-a+1};
+  for(let n=a;n<=b;n++){ITEMS.forEach((_,i)=>s.c[i]+=val(m,`c${n}_${i}`)?1:0);EXP.forEach((_,i)=>s.e[i]+=num(val(m,`e${n}_${i}`)))}
+  return s;
+}
+const rows=s=>ITEMS.map((t,i)=>`<div class="row"><span>${t}</span><b>${s.c[i]} / ${s.days}</b></div>`).join("")+EXP.map((t,i)=>`<div class="row"><span>${t}</span><b>${fmt(s.e[i])}</b></div>`).join("");
+const score=(m,n)=>ITEMS.filter((_,i)=>val(m,`c${n}_${i}`)).length;
+
+let view=0,cur=-1,armed=false; // view 0 = whole year, 1..12 = month; cur = week, -1 = whole month
+function yearHTML(){
+  return `<div class="year">`+MN.map((t,x)=>{
+    const m=x+1;return `<button class="mon ${m===TM?"now":""}" data-go="${m}" aria-label="افتح ${t}"><b>${m} ${t}</b><div class="mini">${W1.map(w=>`<i>${w}</i>`).join("")}${
+      Array.from({length:dim(m)},(_,k)=>`<span id="d${m}_${k+1}"${k?"":` style="grid-column-start:${dow(m,1)+1}"`}>${k+1}</span>`).join("")}</div><small id="t${m}"></small></button>`}).join("")+`</div><section class="sum big" style="margin-top:14px"><h2>ملخص السنة</h2><div id="ysum"></div></section>`;
+}
+function monthHTML(m){
+  return `<section class="sum big"><h2>ملخص ${MN[m-1]}</h2><div id="msum"></div></section>`+weeks(m).map(([a,b],w)=>cur!==-1&&cur!==w?"":`<div class="days">${
+    Array.from({length:b-a+1},(_,k)=>{const n=a+k;return `<section class="day ${m===TM&&n===TD?"today":""}" id="day${n}"><div class="dh"><b>${n}</b><span>${WD[dow(m,n)]} ${n}/${m}</span><span id="s${n}"></span></div>${
+      ITEMS.map((t,i)=>`<button class="chk" id="c${n}_${i}" data-k="c${n}_${i}"><span class="box"></span>${t}</button>`).join("")}${
+      EXP.map((t,i)=>`<div class="exp"><label for="e${n}_${i}">${t}</label><input id="e${n}_${i}" data-f="e${n}_${i}" inputmode="decimal" autocomplete="off" placeholder="0"></div>`).join("")}</section>`}).join("")
+    }</div><section class="sum"><h2>ملخص الأسبوع (${a}–${b} ${MN[m-1]})</h2><div id="w${w}"></div><textarea id="n${w}" data-f="n${w}" aria-label="ملاحظات الأسبوع" placeholder="ملاحظات الأسبوع..."></textarea></section>`).join("")+
+    `<div class="tools"><button id="reset">مسح بيانات ${MN[m-1]}</button></div>`;
+}
+function render(){
+  $("bar").innerHTML=view?`<button data-go="${view-1||12}" aria-label="الشهر السابق">→</button><h1>${MN[view-1]} ${Y}</h1><button data-go="${view%12+1}" aria-label="الشهر التالي">←</button><button data-go="0">كل السنة</button>`
+    :`<h1>تقويم ${Y}</h1>${TM?'<button id="today">اليوم</button>':""}`;
+  $("tabs").hidden=!view;$("tabs").style.display=view?"":"none";
+  $("tabs").innerHTML=view?`<button data-w="-1" class="${cur<0?"on":""}">الشهر كامل</button>`+weeks(view).map(([a,b],i)=>`<button data-w="${i}" class="${i===cur?"on":""}">${a===b?a:a+"–"+b}</button>`).join(""):"";
+  $("app").innerHTML=view?monthHTML(view):yearHTML();
+  armed=false;sync();
+}
+function sync(){ // fills values in place, so a tap or the keyboard is never interrupted
+  if(!view){
+    const t={c:[0,0,0,0,0],e:[0,0],days:365};
+    MN.forEach((_,x)=>{const m=x+1,s=stats(m,1,dim(m));s.c.forEach((v,i)=>t.c[i]+=v);s.e.forEach((v,i)=>t.e[i]+=v);
+      for(let n=1;n<=dim(m);n++)$(`d${m}_${n}`).className="s"+score(m,n)+(m===TM&&n===TD?" today":"");
+      $("t"+m).textContent="المصاريف: "+fmt(s.e[0]+s.e[1])});
+    $("ysum").innerHTML=rows(t);
+  }else{
+    $("msum").innerHTML=rows(stats(view,1,dim(view)));
+    weeks(view).forEach(([a,b],w)=>{if($("w"+w))$("w"+w).innerHTML=rows(stats(view,a,b))});
+    document.querySelectorAll("[data-k]").forEach(e=>e.setAttribute("aria-pressed",!!val(view,e.dataset.k)));
+    document.querySelectorAll("[data-f]").forEach(e=>{if(e!==document.activeElement)e.value=val(view,e.dataset.f)??""});
+    for(let n=1;n<=dim(view);n++)if($("s"+n))$("s"+n).textContent=score(view,n)+"/5";
+  }
+  status();
+}
+function due(){
+  const left=TM&&new Date().getHours()>=FROM?REMIND.filter(i=>!val(TM,`c${TD}_${i}`)):[];
+  $("due").hidden=!left.length||mode==="load";
+  const h=left.length?`<b>باقي عليك اليوم: ${left.map(i=>ITEMS[i]).join(" و")}</b>`+left.map(i=>`<button data-done="${i}">خلّصت ${ITEMS[i]} ✓</button>`).join(""):"";
+  if($("due").innerHTML!==h)$("due").innerHTML=h;
+}
+const tick=()=>{if(today())render();else due()};
+setInterval(tick,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+function route(){const h=/^#m(\d+)$/.exec(location.hash);view=h&&h[1]>=1&&h[1]<=12?+h[1]:0;cur=-1;render();scrollTo(0,0)}
+function go(m){const h=m?"#m"+m:"#year";if(location.hash===h)route();else location.hash=h}
+let jump=false;
+addEventListener("hashchange",()=>{route();if(jump){jump=false;$("day"+TD)?.scrollIntoView({block:"center"})}});
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("button");if(!t)return;const s=t.dataset;
+  if(s.go!==undefined)go(+s.go);
+  else if(t.id==="today"){jump=true;go(TM)}
+  else if(s.w!==undefined){cur=+s.w;render();scrollTo(0,0)}
+  else if(s.done)put(TM,`c${TD}_${s.done}`,1);
+  else if(s.k)put(view,s.k,val(view,s.k)?0:1);
+  else if(t.id==="reset"){
+    const name=MN[view-1],off=()=>{armed=false;if(t.isConnected){t.className="";t.textContent="مسح بيانات "+name}};
+    if(!armed){armed=true;t.className="arm";t.textContent=`اضغط مرة ثانية لمسح ${name}`;setTimeout(off,4000)}
+    else{const d=id(view),p={};for(const k of Object.keys({...remote[d],...pend[d]}))p[k]=k[0]==="c"?0:"";pend[d]=p;kept=keep();off();sync();flush()}
+  }
+});
+document.addEventListener("input",ev=>{const k=ev.target.dataset.f;if(k)put(view,k,ev.target.value)});
+route();
+const wait=setTimeout(()=>{if(mode==="load"){mode="local";status()}},10000);
+(async()=>{
+  try{
+    const [db,user]=await Promise.all([window.claude?.use("db"),window.claude?.use("user")]);
+    const uid=await user?.id();
+    if(!db||!uid)throw 0;
+    col=db.collection("data/users/"+uid);
+    col.onSnapshot(q=>{
+      const r={};q.docs.forEach(d=>r[d.id]={...d.data()});
+      remote=r;
+      if(!q.metadata.fromCache){clearTimeout(wait);mode="cloud";const first=!ready;ready=true;if(first&&Object.keys(pend).length)flush()}
+      sync();
+    },()=>{clearTimeout(wait);ready=false;mode="local";status()});
+  }catch(e){clearTimeout(wait);mode="local";status()}
+})();
+}
+</script>
+</body>
+</html>
