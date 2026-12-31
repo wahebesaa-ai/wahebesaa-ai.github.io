@@ -562,7 +562,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <p class="state" role="status"></p>
       <p class="foot">ما وصلك؟ <button type="button" data-go="forgot">ابعت كود ثاني</button></p>
     </form>
-    <details class="priv"><summary>شو بنحفظ عنك؟</summary><p>في حسابك: إيميلك وبيانات خطتك (العمر والطول والوزن، وإذا عندك مرض أو دواء) وتقدمك اليومي. صور الوجبات بتضل على جهازك. وتقدر تحذف حسابك وكل بياناته بأي وقت من صفحة «خطتي».</p></details>
+    <details class="priv"><summary>شو بنحفظ عنك؟</summary><p>في حسابك: إيميلك وبيانات خطتك (العمر والطول والوزن، وإذا عندك مرض أو دواء) وتقدمك اليومي. صور الوجبات بتنحفظ على جهازك. وبتنبعت لسيرفرنا، وممكن لخدمة ذكاء اصطناعي، عشان تتحلل وبدون ما نخزّنها على السيرفر. ونتيجة السعرات بتنحفظ في حسابك. وتقدر تحذف حسابك وكل بياناته بأي وقت من صفحة «خطتي».</p></details>
     </div>
   </section>
   <div id="app" hidden>
@@ -641,6 +641,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
     </div>
     <div class="card" id="bell-card" hidden></div>
     <div class="card" id="now-card"></div>
+    <div id="dm"></div>
     <div class="card" id="inst-card" hidden><h2>خليه تطبيق على شاشتك</h2><p class="muted">بيفتح بملء الشاشة وبأيقونة، وبدون متجر.</p><div class="act2"><button type="button" class="primary" data-inst>ثبّته الآن</button><button type="button" id="inst-later">مش الآن</button></div></div>
     <div class="card" id="steps-card"></div>
     <div class="card" id="week-card"></div>
@@ -2165,7 +2166,7 @@ var HD = (function () {
   }
   function keep(id, src) {
     var k = shotKey(today(), id), v = { src: src, at: Date.now() };
-    return store('readwrite', function (o) { return o.put(v, k); }).then(function () { shots[k] = v; busy = false; finish(id, 1); });
+    return store('readwrite', function (o) { return o.put(v, k); }).then(function () { shots[k] = v; busy = false; finish(id, 1); dmMeal.read(id, src); });
   }
   // Live camera inside the page.
   var camOpen = false;
@@ -2240,7 +2241,7 @@ var HD = (function () {
     var fail = function (t) { busy = false; shotMsg = t; look = HD.times(today()).map(function (x) { return x[0]; }).indexOf(id); renderNow(); };
     if (day !== HD.ymd(today())) return fail('بدأ يوم جديد، فما قدرنا نسجل صورة أمس.');
     busy = true; shotMsg = ''; renderNow();
-    takenAt(f).then(function (t) { if (Math.abs(Date.now() - t) > 10 * 60000) throw new Error('old'); return shrink(f); }).then(function (src) { return keep(id, src);
+    takenAt(f).then(function (t) { return shrink(f); }).then(function (src) { return keep(id, src);
     }).catch(function (e) { fail(e && e.message === 'old' ? 'هاي صورة قديمة. صوّر وجبتك الآن واختارها خلال 10 دقائق.' : e && e.message === 'dark' ? 'الصورة طلعت سودا. جرّب تصوّر مرة ثانية.' : e && e.message === 'decode' ? 'ما قدرنا نفتح الصورة. جرّب تصوّر مرة ثانية.' : 'ما قدرنا نحفظ الصورة على هذا الجهاز، فالوجبة ما تسجلت.'); });
   }
   $('shot').addEventListener('change', taken); $('shot-pick').addEventListener('change', taken);
@@ -2257,7 +2258,7 @@ var HD = (function () {
   function finish(id, v) {
     var d = today(), k = HD.ids(d).indexOf(id), s = HD.times(d).filter(function (x) { return x[0] === id; })[0];
     if (k === -1 || (v && (early(s) || (isMeal(id) && !shots[shotKey(d, id)])))) { renderNow(); return; }
-    if (!v && isMeal(id)) dropShot(shotKey(d, id));
+    if (!v && isMeal(id)) { dropShot(shotKey(d, id)); dmMeal.drop(id); }
     shotMsg = '';
     var a = hdDay.read(d).slice(), was = a[k], poor = v === 'less';
     a[k] = !!v && !poor;
@@ -2266,6 +2267,7 @@ var HD = (function () {
     said = a[k] && !was ? '+1 نقطة: ' + NAME[id] + '. تسجلت في يومك.' : '';
     look = null; hdDay.write(d, a);
   }
+  window.dmNow = function () { renderNow(); }; window.dmShot = function (id) { var v = shots[shotKey(today(), id)]; return v && v.src; };
   function renderNow() {
     var d = today(), list = HD.times(d), idx = HD.ids(d), marks = hdDay.read(d), h = HD.hour(), box = $('now-card'), poor = HD.get('hd-step-' + HD.ymd(d), {}).poor;
     var got = function (s) { return marks[idx.indexOf(s[0])]; }, open = [], at = 0;
@@ -2285,11 +2287,11 @@ var HD = (function () {
         main = '<button type="button" class="primary" data-a="photo"' + (busy ? ' disabled' : '') + '><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>' + (busy ? 'جاري الحفظ' : late ? 'صوّر وسجّلها متأخر' : 'صوّر وجبتك') + '</button><button type="button" class="pick" data-a="pick"' + (busy ? ' disabled' : '') + '>اختار صورة صوّرتها الآن</button><p class="muted hint" role="status">' + (shotMsg ? '<b>' + shotMsg + '</b>' : 'الوجبة تتسجل بعد الصورة.') + '</p>';
         if (!done) more = '<button type="button" data-a="swap">غيّر الوجبة</button><button type="button" data-a="have">من اللي عندي</button>';
       } else if (id === 'move') {
-        body = '<p>' + esc($('p-move-now').textContent) + '</p>'; main = '<button type="button" class="primary" data-a="play">ابدأ التمرين</button>'; more = '<button type="button" data-a="done">عملتها بدون مؤقّت</button>';
+        body = '<p>' + esc($('p-move-now').textContent) + '</p><p class="muted">🔥 بيحرق حوالي ' + Math.round(plansFor(d)[DEF[d.getDay()]][1].reduce(function (t, x) { return t + burn(x, x.s); }, 0)) + ' سعرة</p>'; main = '<button type="button" class="primary" data-a="play">ابدأ التمرين</button>'; more = '<button type="button" data-a="done">عملتها بدون مؤقّت</button>';
       } else if (id === 'sleep') { body = '<p>كم ساعة نمت؟</p>'; main = '<button type="button" class="primary" data-a="good">7 ساعات أو أكثر</button>'; more = '<button type="button" data-a="less">أقل من 7</button>'; }
       else { body = '<p>وزّع الماء على دفعات من الإفطار للسحور، مش مرة وحدة.</p>'; main = '<button type="button" class="primary" data-a="done">شربت ماء كفاية</button>'; }
       if (shut) main = '<button type="button" class="primary" disabled>بيفتح ' + HD.clock(s[1]) + ' · بعد ' + wait(s[1]) + '</button>';
-      if (done) { var ph = shots[shotKey(d, id)]; main = (ph ? '<img class="shot" src="' + esc(ph.src) + '" alt="صورة ' + NAME[id] + '">' : '') + '<p class="ok">تم' + (ph ? ' الساعة ' + clockAt(ph.at) : '') + '، وتسجلت نقطة</p>'; more = '<button type="button" data-a="undo">تراجع</button>'; }
+      if (done) { var ph = shots[shotKey(d, id)]; main = (ph ? '<img class="shot" src="' + esc(ph.src) + '" alt="صورة ' + NAME[id] + '">' : '') + '<p class="ok">تم' + (ph ? ' الساعة ' + clockAt(ph.at) : '') + '، وتسجلت نقطة</p>' + (isMeal(id) && window.dmMeal ? dmMeal.html(id) : ''); more = '<button type="button" data-a="undo">تراجع</button>'; }
       box.innerHTML = '<p class="when">' + when + '</p><h2>' + NAME[id] + '</h2>' + body + '<div class="act1">' + main + '</div>' + (more ? '<div class="act2">' + more + '</div>' : '');
       on(box, '[data-a]', function (b) {
         var x = b.dataset.a;
@@ -2429,17 +2431,23 @@ var HD = (function () {
     return '<ellipse cx="100" cy="150" rx="62" ry="4" fill="#000" opacity=".25" stroke="none"/><g stroke="#5d7f74">' + (PROP[f] || '') + (f === 'row' ? '<path d="M172 76L' + q[8] + ' ' + q[9] + '" stroke="#f0a46a" stroke-width="3"/>' : '') + '</g>' +
       L([2, 10, 12], '#5fa389', 9) + L([4, 18, 20], '#47776a', 11) + L([2, 4], '#9fdcc4', 17) + L([4, 14, 16], '#6f9f90', 11) + L([2, 6, 8], '#c8efdf', 9) + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="11" fill="#f2d3b3" stroke="none"/>';
   }
+  var DEF = { 0: 'walk', 1: 'run', 2: 'power', 3: 'walk', 4: 'run', 5: 'power', 6: 'stretch' };
+  // Calories above rest, per kg per hour, by movement.
+  var NET = { walk: 3.3, run: 6, push: 2.8, squat: 2.8, row: 2.5, reach: 1.3, fold: 1.3, rest: 0.3 };
+  function burn(s, sec) { var kg = +prof().w; return (s.n === 'مشي هادي' || s.n.indexOf('تهدئة') === 0 ? 2 : NET[s.f] || 0) * (kg > 20 && kg < 400 ? kg : 70) * sec / 3600; }
+  window.dmBurn = burn; window.dmOpen = function () { openPlayer(today()); };
   function openPlayer(d) {
-    var all = plansFor(d), def = { 0: 'walk', 1: 'run', 2: 'power', 3: 'walk', 4: 'run', 5: 'power', 6: 'stretch' }[d.getDay()], back = document.activeElement;
+    var all = plansFor(d), def = DEF[d.getDay()], back = document.activeElement;
     var el = document.createElement('div'); el.id = 'player'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'التمرين');
     el.innerHTML = '<div class="in"><div class="top"><span id="pl-step"></span><button type="button" id="pl-x">إغلاق</button></div><div class="chips" id="pl-kind">' + Object.keys(all).map(function (k) { return '<button type="button" data-p="' + k + '">' + all[k][0] + '</button>'; }).join('') +
-      '</div><svg class="fig" viewBox="20 0 165 158" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><h2 id="pl-name"></h2><div id="pl-time" role="timer"></div><p id="pl-cue"></p><div class="bar"><span></span></div><div class="acts"><button type="button" class="primary" id="pl-go">ابدأ</button><button type="button" id="pl-next">التالي</button></div><p class="muted" style="color:var(--hero-muted);margin-top:14px">أوقف فوراً إذا حسيت بألم في الصدر أو دوخة أو ضيق نفس.</p></div>';
+      '</div><svg class="fig" viewBox="20 0 165 158" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><h2 id="pl-name"></h2><div id="pl-time" role="timer"></div><div id="pl-burn"></div><p id="pl-cue"></p><div class="bar"><span></span></div><div class="acts"><button type="button" class="primary" id="pl-go">ابدأ</button><button type="button" id="pl-next">التالي</button></div><p class="muted" style="color:var(--hero-muted);margin-top:14px">أوقف فوراً إذا حسيت بألم في الصدر أو دوخة أو ضيق نفس.</p></div>';
     document.body.appendChild(el); document.body.style.overflow = 'hidden';
     var fig = el.querySelector('.fig'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
-    function load(k) { pl = { list: all[k][1], i: 0, left: all[k][1][0].s, run: false, last: 0 }; el.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === k)); }); paint(); }
+    function load(k) { dmPlayer.pause(); pl = { name: all[k][0], list: all[k][1], i: 0, left: all[k][1][0].s, run: false, last: 0 }; el.querySelectorAll('[data-p]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === k)); }); paint(); }
     function paint() {
       var end = pl.i >= pl.list.length, s = end ? { n: 'خلصت التمرين', s: 1, f: 'rest', c: 'ممتاز. تسجلت حركة اليوم.' } : pl.list[pl.i], sec = Math.max(0, Math.ceil(pl.left));
       $('pl-name').textContent = s.n; $('pl-cue').textContent = s.c; $('pl-time').textContent = end ? '✓' : Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+      dmPlayer.show(pl.list);
       $('pl-step').textContent = end ? '' : 'خطوة ' + (pl.i + 1) + ' من ' + pl.list.length;
       $('pl-go').textContent = end ? 'رجوع' : pl.run ? 'وقفة' : pl.left < s.s || pl.i ? 'كمّل' : 'ابدأ'; $('pl-next').hidden = end;
       el.querySelector('.bar span').style.width = (end ? 100 : (1 - pl.left / s.s) * 100) + '%';
@@ -2451,17 +2459,17 @@ var HD = (function () {
     }
     function loop(n) {
       if (!pl) return;
-      if (pl.run) { pl.left -= (n - pl.last) / 1000; pl.last = n; pl.moved = true; while (pl.run && pl.left <= 0) step(); paint(); }
+      if (pl.run) { dmPlayer.tick(pl.list, pl.i, pl.left, (n - pl.last) / 1000); pl.left -= (n - pl.last) / 1000; pl.last = n; pl.moved = true; while (pl.run && pl.left <= 0) step(); paint(); }
       fig.innerHTML = figure(pl.i < pl.list.length ? pl.list[pl.i].f : 'rest', still ? 0 : (n - t0) / 1000);
       raf = requestAnimationFrame(loop);
     }
-    function close() { pl = null; cancelAnimationFrame(raf); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (back && back.isConnected) back.focus(); }
+    function close() { dmPlayer.end(); pl = null; cancelAnimationFrame(raf); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (back && back.isConnected) back.focus(); }
     function key(e) { if (e.key === 'Escape') close(); }
     document.addEventListener('keydown', key);
     on(el, '[data-p]', function (b) { load(b.dataset.p); });
     $('pl-x').addEventListener('click', close);
     $('pl-next').addEventListener('click', function () { pl.left = 0; step(true); paint(); });
-    $('pl-go').addEventListener('click', function () { if (pl.i >= pl.list.length) { close(); return; } if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } pl.run = !pl.run; pl.last = performance.now(); paint(); });
+    $('pl-go').addEventListener('click', function () { if (pl.i >= pl.list.length) { close(); return; } if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } pl.run = !pl.run; if (pl.run) dmPlayer.go(pl.name); else dmPlayer.pause(); pl.last = performance.now(); paint(); });
     load(def); $('pl-go').focus(); raf = requestAnimationFrame(loop);
   }
   $('day-play').addEventListener('click', function () { openPlayer(hdDay.selected()); });
@@ -2817,5 +2825,325 @@ var HD = (function () {
 })();
 </script>
 
+<style id="dm-style">
+#dm{margin-bottom:12px}
+#dm .dm-card{background:var(--card,#fff);border:1px solid var(--line,#e7e4da);border-radius:18px;padding:16px;margin-bottom:12px}
+#dm h3{margin:0 0 12px;font-size:1.1rem}
+#dm .goal{margin:0 0 14px}
+#dm .goal:last-of-type{margin-bottom:4px}
+#dm .gtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+#dm .gtop .lab{font-weight:700;font-size:1rem}
+#dm .gtop .num{font-variant-numeric:tabular-nums}
+#dm .gtop .num b{font-size:1.3rem}
+#dm .gtop .num s{color:var(--muted,#7c8a82);text-decoration:none;font-size:.9rem}
+#dm .pbar{height:12px;border-radius:7px;background:var(--soft,#eef0ea);overflow:hidden}
+#dm .pbar i{display:block;height:100%;border-radius:7px;transition:width .3s}
+#dm .pbar i.eat{background:#4caf7d}
+#dm .pbar i.eat.over{background:#d0463b}
+#dm .pbar i.burn{background:#f0932b}
+#dm .gsub{display:flex;justify-content:space-between;color:var(--muted,#7c8a82);font-size:.84rem;margin-top:5px}
+#dm .gsub b{color:var(--ink,#1c2a26)}
+#dm .net{text-align:center;background:var(--soft,#f4f2ea);border-radius:14px;padding:10px;margin:4px 0 12px}
+#dm .net b{font-size:1.9rem;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+#dm .net b.over{color:#d0463b}
+#dm .net small{color:var(--muted,#7c8a82)}
+#dm .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#dm button{border:0;border-radius:13px;padding:13px;font-size:.98rem;font-weight:700;cursor:pointer;background:var(--soft,#eef0ea);color:inherit}
+#dm button.cam{background:#163a2e;color:#eef6f0}
+#dm button.ped{background:#2e7d6b;color:#fff}
+#dm button.ped.on{background:#d0463b}
+#dm .ped-live{text-align:center;margin:12px 0 2px;background:var(--soft,#f4f2ea);border-radius:14px;padding:12px}
+#dm .ped-live b{font-size:2.3rem;font-variant-numeric:tabular-nums;display:block;line-height:1}
+#dm .ped-live span{color:var(--muted,#7c8a82);font-size:.9rem}
+#dm .list{margin:10px 0 0;padding:0;list-style:none}
+#dm .list li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line,#eee);font-size:.92rem}
+#dm .list li button{padding:2px 9px;margin-inline-start:6px;font-size:.82rem;background:transparent;color:var(--muted,#7c8a82)}
+#dm .mut{color:var(--muted,#7c8a82);font-size:.85rem;margin:8px 0 0}
+#dm .fold{color:var(--muted,#7c8a82);font-size:.86rem;background:transparent;padding:6px 0;margin-top:4px;text-align:start;width:100%}
+#dm .row{display:flex;gap:8px;align-items:center;margin:8px 0}
+#dm input[type=number]{flex:1;min-width:80px;padding:11px;border:1px solid var(--line,#e7e4da);border-radius:12px;font-size:1rem;background:var(--bg,#fff);color:inherit}
+#dm .pick{max-height:250px;overflow:auto;margin:10px 0}
+#dm .pick .it{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid var(--line,#eee)}
+#dm .pick .it span{flex:1}
+#dm .pick .it i{color:var(--muted,#7c8a82);font-style:normal;font-size:.82rem}
+#dm .stp{display:flex;align-items:center;gap:6px}
+#dm .stp button{width:36px;height:36px;padding:0;font-size:1.2rem}
+#dm .stp b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+#dm .tot{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+#dm .spin{display:inline-block;width:16px;height:16px;border:2px solid #8886;border-top-color:#2e7d6b;border-radius:50%;animation:dmsp 1s linear infinite;vertical-align:-3px;margin-inline-end:6px}
+@keyframes dmsp{to{transform:rotate(360deg)}}
+#pl-burn{text-align:center;font-size:1.15rem;margin:4px 0 2px}#pl-burn b{font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums}#pl-burn small{display:block;color:var(--hero-muted);font-size:.95rem}
+#app .found .chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;border:0}#app .found .chips button{width:auto;flex:0 1 auto;min-height:44px;padding:6px 14px;font-size:.92rem}#now-card .slots{display:flex;gap:6px;margin:10px 0}#now-card .slots button{flex:1;min-height:40px;padding:6px 4px;font-size:.92rem;border-radius:12px}#now-card .slots [aria-pressed=true]{background:#2e7d6b;color:#fff}#now-card .found{margin:10px 0}.found div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line,#eee)}.found .sum{font-weight:800;font-size:1.15rem}.spin{display:inline-block;width:16px;height:16px;border:2px solid #8886;border-top-color:#2e7d6b;border-radius:50%;animation:dmsp 1s linear infinite;vertical-align:-3px}
+</style>
+<script id="dm-js">
+(function () {
+  "use strict";
+  if (!window.HD) return;
+  var API = window.HD_API || 'https://healthy-api-nkcn.onrender.com';
+  var $ = function (id) { return document.getElementById(id); };
+  function prof() { return HD.get('hd-profile', {}) || {}; }
+  function ymd(d) { return HD.ymd(d); }
+  function wkg() { var w = +prof().w; return w > 20 && w < 400 ? w : 70; }
+  function target() { try { var t = HD.plan(prof()).target; return t ? Math.round(t) : 0; } catch (e) { return 0; } }
+  function burnGoal() { return Math.round(Math.min(400, Math.max(150, wkg() * 3.5))); }
+  function eatKey() { return 'hd-eat-' + ymd(new Date()); }
+  function moveKey() { return 'hd-move-' + ymd(new Date()); }
+  function eaten() { return HD.get(eatKey(), []) || []; }
+  function moves() { return HD.get(moveKey(), []) || []; }
+  function sum(a, f) { return a.reduce(function (s, x) { return s + (f(x) || 0); }, 0); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function kcalKm(km) { return Math.round(0.5 * wkg() * km); }
+  function kcalMin(min) { return Math.round(3.3 * wkg() * min / 60); }
+  function kmFromMin(min) { return min / 12; }
+  function kmFromSteps(st) { return st * 0.72 / 1000; }
+  function inK() { return Math.round(sum(eaten(), function (x) { return x.kcal; })); }
+  function outK() { return Math.round(sum(moves(), function (x) { return x.kcal; })); }
+  function kmTot() { return sum(moves(), function (x) { return x.km; }); }
+
+  var pend = null, showManual = false, reading = false, last = '';
+
+  function card() {
+    var t = target(), i = inK(), o = outK(), z = burnGoal(),
+        leftEat = t ? t - i + o : 0,
+        eatPct = t ? Math.min(145, Math.round(i / t * 100)) : 0,
+        burnPct = z ? Math.min(100, Math.round(o / z * 100)) : 0,
+        overEat = t && i > t + o, km = kmTot();
+    return '<div class="dm-card"><h3>ميزان اليوم</h3>' +
+      (t ? '' : '<p class="mut" style="margin-top:-6px;margin-bottom:12px">أكمل حاسبة السعرات عشان يطلع هدفك اليومي.</p>') +
+
+      '<div class="net"><b class="' + (leftEat < 0 ? 'over' : '') + '">' + (t ? leftEat : '—') + '</b>' +
+        '<small>' + (t ? (leftEat < 0 ? 'تجاوزت هدفك اليوم' : 'باقي تقدر تاكل (سعرة)') : 'الباقي') + '</small></div>' +
+
+      '<div class="goal"><div class="gtop"><span class="lab">🍽 لازم تاكل</span><span class="num"><b>' + i + '</b> <s>/ ' + (t || '—') + ' سعرة</s></span></div>' +
+        '<div class="pbar"><i class="eat' + (overEat ? ' over' : '') + '" style="width:' + eatPct + '%"></i></div>' +
+        '<div class="gsub"><span>دخل اليوم</span><span>باقي: <b>' + (t ? Math.max(0, t - i) : '—') + '</b></span></div></div>' +
+
+      '<div class="goal"><div class="gtop"><span class="lab">🔥 لازم تحرق</span><span class="num"><b>' + o + '</b> <s>/ ' + z + ' سعرة</s></span></div>' +
+        '<div class="pbar"><i class="burn" style="width:' + burnPct + '%"></i></div>' +
+        '<div class="gsub"><span>مشيت ' + km.toFixed(2) + ' كم</span><span>باقي تحرق: <b>' + Math.max(0, z - o) + '</b></span></div></div>' +
+
+      '<div class="slots">' + SLOT_LIST.map(function (s) { return '<button type="button" data-slot="' + s[0] + '" aria-pressed="' + (slot === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="row2" style="margin-top:14px"><button class="cam" id="dm-cam">📷 صوّر ' + SLOT_NAME[slot] + '</button>' +
+        '<button class="ped" id="dm-go">ابدأ التمرين</button></div>' +
+
+
+      Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
+      (eaten().length ? '<ul class="list">' + eaten().map(function (x, n) {
+        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-del-eat="' + n + '">حذف</button></span></li>';
+      }).join('') + '</ul>' : '') +
+      (moves().length ? '<ul class="list">' + moves().map(function (x, n) {
+        return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
+      }).join('') + '</ul>' : '') +
+
+      '<button class="fold" id="dm-man-t">' + (showManual ? '▾ إخفاء التسجيل اليدوي' : '▸ سجّل مشي يدوي (كم أو دقائق)') + '</button>' +
+      (showManual ? '<div class="row"><input type="number" id="dm-km" min="0" step="0.1" inputmode="decimal" placeholder="كيلومتر"><button id="dm-add-km">سجّل</button></div>' +
+                    '<div class="row"><input type="number" id="dm-min" min="0" step="1" inputmode="numeric" placeholder="دقائق مشي"><button id="dm-add-min">سجّل</button></div>' : '') +
+      '</div>';
+  }
+
+  var QUICK = [
+    ['بيضة مسلوقة', 72], ['بيضة مقلية', 90], ['ربع رغيف خبز', 75], ['كوب أرز مطبوخ', 205],
+    ['دجاج مشوي 100غ', 165], ['سمك مشوي 100غ', 150], ['لحمة 100غ', 200], ['كوب بطاطا', 135],
+    ['كوب فول', 190], ['كوب شوربة عدس', 160], ['ملعقة حمص', 27], ['ملعقة لبنة', 22],
+    ['جبنة 30غ', 69], ['كوب زبادي', 150], ['كوب شوفان', 158], ['كف مكسرات 30غ', 174],
+    ['تفاحة', 95], ['موزة', 90], ['تمرة', 23], ['صحن سلطة', 50], ['كوب خضار مطبوخة', 70],
+    ['ملعقة زيت زيتون', 40], ['كوب مقلوبة', 320], ['كوب مجدرة', 300]
+  ];
+  function manualRows() { return QUICK.map(function (q) { return { name: q[0], kcal: q[1], q: 0 }; }); }
+  function mealTot() { return pend ? pend.rows.reduce(function (s, r) { return s + r.q * r.kcal; }, 0) : 0; }
+
+  function pickerHTML() {
+    var ai = pend.ai;
+    return '<div class="dm-card"><h3>' + (ai ? 'عدّل الكمية' : 'شو كان بالوجبة؟') + '</h3>' +
+      '<p class="mut" style="margin-top:0">' + (ai ? esc(ai.note || '+ و − بتغيّر نص حصة كل مرة.') : 'اضغط + على كل صنف حسب الكمية.') + '</p>' +
+      '<div class="pick">' + pend.rows.map(function (r, i) {
+        return '<div class="it"><span>' + esc(r.name) + ' <i>' + r.kcal + ' سعرة</i></span>' +
+          '<div class="stp"><button data-dec="' + i + '">−</button><b id="dm-q-' + i + '">' + r.q + '</b><button data-inc="' + i + '">+</button></div></div>';
+      }).join('') + '</div>' +
+      '<div class="tot"><span>مجموع الوجبة</span><span id="dm-meal-tot">' + Math.round(mealTot()) + ' سعرة</span></div>' +
+      '<div class="row"><button class="cam" id="dm-save-meal" style="flex:1">احفظ الوجبة</button><button id="dm-cancel-meal">إلغاء</button></div></div>';
+  }
+
+  function render() {
+    var host = $('dm'); if (!host) return;
+    if (pend) { reading = false; last = ''; host.innerHTML = pickerHTML(); bindPicker(); return; }
+    if (reading) return;
+    var h = card(); if (h === last && host.children.length) return;
+    last = h; host.innerHTML = h; bind();
+  }
+  function host() { return $('dm'); }
+  function save(k, arr) { HD.set(k, arr); render(); }
+
+  function bind() {
+    var c = $('dm-cam'); if (c) c.onclick = openCam;
+    $('dm').querySelectorAll('[data-slot]').forEach(function (b) { b.onclick = function () { slot = b.getAttribute('data-slot'); render(); }; });
+    var mt = $('dm-man-t'); if (mt) mt.onclick = function () { showManual = !showManual; render(); };
+    var ak = $('dm-add-km'); if (ak) ak.onclick = function () { var km = +$('dm-km').value; if (km > 0) { var a = moves(); a.push({ km: km, kcal: kcalKm(km), at: Date.now() }); save(moveKey(), a); } };
+    var am = $('dm-add-min'); if (am) am.onclick = function () { var m = +$('dm-min').value; if (m > 0) { var a = moves(); a.push({ km: +kmFromMin(m).toFixed(2), min: m, kcal: kcalMin(m), at: Date.now() }); save(moveKey(), a); } };
+    $('dm-go').onclick = function () { window.dmOpen(); };
+    host().querySelectorAll('[data-del-eat]').forEach(function (b) { b.onclick = function () { var a = eaten(); a.splice(+b.getAttribute('data-del-eat'), 1); save(eatKey(), a); window.dmNow(); }; });
+    host().querySelectorAll('[data-del-move]').forEach(function (b) { b.onclick = function () { var a = moves(); a.splice(+b.getAttribute('data-del-move'), 1); save(moveKey(), a); }; });
+  }
+
+  // ---- meal photo: AI via server, fallback to manual ----
+  var fileInput;
+  var SLOT_LIST = [['breakfast', 'فطور'], ['lunch', 'غداء'], ['dinner', 'عشاء'], ['snack', 'سناك']];
+  var SLOT_NAME = { breakfast: 'الفطور', lunch: 'الغداء', dinner: 'العشاء', snack: 'السناك' };
+  var slot = (function () { var h = new Date().getHours(); return h < 11 ? 'breakfast' : h < 16 ? 'lunch' : h < 21 ? 'dinner' : 'snack'; })();
+  window.dmSlot = function () { return slot; };
+  function openCam() {
+    if (!fileInput) {
+      fileInput = document.createElement('input');
+      fileInput.type = 'file'; fileInput.accept = 'image/*';
+      fileInput.style.display = 'none'; document.body.appendChild(fileInput);
+      fileInput.addEventListener('change', function () { var f = fileInput.files && fileInput.files[0]; fileInput.value = ''; if (f) handlePhoto(f); });
+    }
+    fileInput.click();
+  }
+  function handlePhoto(file) { downscale(file, function (src) { if (src) start('x' + Date.now(), src); }); }
+  // state per photo: 'wait' while reading, or the reason it was not counted
+  var state = {}, WHY = { unsure: 'ما عرفت شو الأكل بالصورة. أدخله يدوي من تحت.', none: 'ما قدرنا نميّز أكل في الصورة.', fail: 'ما قدرنا نقرأ الصورة هلأ. تأكد من الإنترنت وجرّب مرة ثانية.', minor: 'حساب السعرات من الصورة لعمر 18 وفوق.' };
+  function find(id) { return eaten().filter(function (x) { return x.id === id; })[0]; }
+  function drop(id) { delete state[id]; if (find(id)) HD.set(eatKey(), eaten().filter(function (x) { return x.id !== id; })); }
+  function redraw() { render(); window.dmNow(); }
+  // Our own server analyses the photo when its AI is on; otherwise the phone recognises it. Everything stays inside the app.
+  function start(id, src) {
+    if (+prof().age < 18) { state[id] = { why: 'minor', src: src }; return redraw(); }
+    var tok = localStorage.getItem('auth-token'); if (!tok) return read(id, src);
+    var day = eatKey(), run = Date.now(), live = function () { return state[id] && state[id].run === run; };
+    state[id] = { run: run, src: src }; redraw();
+    fetch(API + '/api/vision', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ image: src }), signal: AbortSignal.timeout(60000) })
+      .then(function (x) { if (!x.ok) throw new Error('vision ' + x.status); return x.json(); })
+      .then(function (j) {
+        if (!live()) return;
+        if (!j.configured || !j.items.length) return read(id, src);
+        delete state[id]; put(day, id, j.items.map(function (x) { return { name: x.name, g: x.grams, kcal: x.kcal, q: 1 }; }), []);
+      }).catch(function (e) { console.error(e); if (live()) read(id, src); });
+  }
+  function read(id, src) {
+    var day = eatKey(), run = Date.now(), done = function (w) { if (!state[id] || state[id].run !== run) return; state[id] = { why: w, src: src }; redraw(); };
+    state[id] = { run: run, src: src }; redraw();
+    if (+prof().age < 18) return done('minor');
+    foods().then(function (F) {
+      var bar = function (p) { state[id] && (state[id].p = p); var x = document.querySelectorAll('[data-prog="' + id + '"]'); x.forEach(function (n) { n.textContent = p < 100 ? 'عم ننزّل قارئ الصور لأول مرة: ' + p + '٪' : 'عم نتعرّف على الأكل...'; }); };
+      return F.load(bar).then(function () { bar(100); return pic(src); }).then(F.look).then(function (o) {
+        if (!state[id] || state[id].run !== run) return;
+        if (o.bad > 0.5) return done('none');
+        var top = o.rank.slice(0, 7).map(function (x) { return item(F.FOODS[x.i]); });
+        var fix = HD.get('hd-fix', {})[top[0].name], known = F.FOODS.filter(function (f) { return f[0] === fix; })[0];
+        if (known) top = [top[0], item(known)].concat(top.slice(1).filter(function (x) { return x.name !== fix; }));
+        if (o.rank[0].s < 0.55) { state[id] = { why: 'unsure', src: src, alt: [] }; return redraw(); }
+        var its = o.rank.filter(function (x, k) { return !k || (k < 4 && x.s >= 0.5); }).map(function (x) { return item(F.FOODS[x.i]); });
+        delete state[id]; put(day, id, its, []);
+      });
+    }).catch(function (e) { console.error(e); done('fail'); });
+  }
+  var mod;
+  function foods() { return mod || (mod = import(new URL('food.js?v=2', location.href)).catch(function (e) { mod = null; throw e; })); }
+  function item(f) { return { name: f[0], kcal: Math.round(f[2] * f[3] / 100), g: f[3], q: 1 }; }
+  function pic(src) { var im = new Image(); im.src = src; return im.decode().then(function () { return im; }); }
+  function put(day, id, its, alt) { var e = entry(id, its); e.alt = alt; e.slot = /^(breakfast|lunch|dinner|snack|suhoor|iftar)$/.test(id) ? id : (window.dmSlot ? dmSlot() : '');  HD.set(day, (HD.get(day, []) || []).filter(function (x) { return x.id !== id; }).concat([e])); redraw(); }
+  function entry(id, its) { return { id: id, t: its.filter(function (x) { return x.q; }).map(function (x) { return x.name + (x.q === 1 ? '' : x.g ? ' ' + Math.round(x.g * x.q) + ' غم' : ' ×' + x.q); }).join('، '), kcal: Math.round(its.reduce(function (t, x) { return t + x.q * x.kcal; }, 0)), items: its, at: Date.now() }; }
+  function chips(k, alt, t) { return false && alt && alt.length ? '<p class="mut">' + t + '</p><div class="chips">' + alt.map(function (x, n) { return '<button type="button" data-dm="alt" data-n="' + n + '" data-id="' + k + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : ''; }
+  function status(id) {
+    var s = state[id], e = find(id), k = esc(id);
+    if (s && s.run) return '<p class="mut"><span class="spin"></span> <span data-prog="' + k + '">عم نحلل وجبتك...</span></p>';
+    if (e) return '<div class="found">' + (e.items || []).filter(function (x) { return x.q; }).map(function (x) { return '<div><span>' + esc(x.name) + (x.g ? ' · حوالي ' + Math.round(x.g * x.q) + ' غم' : '') + '</span><b>' + Math.round(x.kcal * x.q) + '</b></div>'; }).join('') + '<div class="sum"><span>المجموع</span><b>' + e.kcal + ' سعرة</b></div><button type="button" data-dm="edit" data-id="' + k + '">عدّل الكمية</button>' + chips(k, e.alt, 'مش هيك؟ اختار الصح:') + '</div>';
+    return '<p class="mut">' + (s ? WHY[s.why] : 'السعرات لسا ما انحسبت.') + '</p>' + (s ? chips(k, s.alt, '') : '') + '<div class="row"><button type="button" data-dm="read" data-id="' + k + '">احسب من الصورة</button><button type="button" data-dm="hand" data-id="' + k + '">أدخلها يدوي</button></div>';
+  }
+  window.dmMeal = { read: start, drop: drop, html: status };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-dm]'); if (!b) return;
+    var id = b.getAttribute('data-id'), what = b.getAttribute('data-dm'), src = (state[id] && state[id].src) || window.dmShot(id);
+    if (what === 'read' && src) return start(id, src);
+    var e = find(id);
+    if (what === 'alt') { var from = e || state[id], n = +b.getAttribute('data-n'), pick = from.alt[n], rest = from.alt.filter(function (x, i) { return i !== n; }); if (e) { var fx = HD.get('hd-fix', {}); fx[e.items[0].name] = pick.name; HD.set('hd-fix', fx); rest = [Object.assign({}, e.items[0], { q: 1 })].concat(rest); pick = [pick].concat(e.items.slice(1)); } else pick = [pick]; delete state[id]; return put(eatKey(), id, pick, rest.slice(0, 5)); }
+    if (what === 'hand') return foods().then(function (F) { pend = { id: id, ai: null, rows: F.FOODS.map(function (f) { return Object.assign(item(f), { q: 0 }); }) }; render(); $('dm').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    pend = { id: id, ai: what === 'edit' ? {} : null, rows: (e ? e.items : []).map(function (x) { return Object.assign({}, x); }) };
+    render(); $('dm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  function downscale(file, cb) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var m = 1024, s = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      try { cb(c.toDataURL('image/jpeg', 0.8)); } catch (e) { cb(''); }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); cb(''); };
+    img.src = url;
+  }
+  function bindPicker() {
+    host().querySelectorAll('[data-inc]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-inc'); pend.rows[i].q += pend.ai ? 0.5 : 1; $('dm-q-' + i).textContent = pend.rows[i].q; $('dm-meal-tot').textContent = Math.round(mealTot()) + ' سعرة'; }; });
+    host().querySelectorAll('[data-dec]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-dec'); pend.rows[i].q = Math.max(0, pend.rows[i].q - (pend.ai ? 0.5 : 1)); $('dm-q-' + i).textContent = pend.rows[i].q; $('dm-meal-tot').textContent = Math.round(mealTot()) + ' سعرة'; }; });
+    $('dm-cancel-meal').onclick = function () { pend = null; render(); };
+    $('dm-save-meal').onclick = function () {
+      var id = pend.id || 'x' + Date.now(), its = pend.rows.filter(function (x) { return pend.ai || x.q; }), alt = (find(id) || {}).alt;
+      if (mealTot() > 0) { delete state[id]; HD.set(eatKey(), eaten().filter(function (x) { return x.id !== id; }).concat([Object.assign(entry(id, its), { alt: alt, slot: /^(breakfast|lunch|dinner|snack|suhoor|iftar)$/.test(id) ? id : (window.dmSlot ? dmSlot() : '') })])); }
+      pend = null; redraw();
+    };
+  }
+
+  // ---- workout player: live calories, steps and km, saved as it runs ----
+  var w = null, lock = null;
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity; if (!a || !w || !w.foot) return;
+    var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z), now = Date.now();
+    if (mag > 12 && w.mag <= 12 && now - w.at > 300) { w.steps++; w.at = now; }
+    w.mag = mag;
+  }
+  function store() {
+    if (!w || w.kcal < 0.5) return;
+    var a = moves(), i = a.map(function (x) { return x.sid; }).indexOf(w.sid);
+    var rec = { sid: w.sid, t: w.name, km: +kmFromSteps(w.steps).toFixed(2), steps: w.steps, min: Math.round(w.sec / 6) / 10, kcal: Math.round(w.kcal), at: Date.now() };
+    if (i < 0) a.push(rec); else a[i] = rec;
+    HD.set(moveKey(), a); w.saved = w.sec; render();
+  }
+  function show(list) {
+    var b = $('pl-burn'); if (!b) return;
+    var all = Math.round(list.reduce(function (t, s) { return t + window.dmBurn(s, s.s); }, 0));
+    b.innerHTML = '<b>🔥 ' + (w ? w.kcal : 0).toFixed(1) + '</b> سعرة حرقتها<small>التمرين كامل بيحرق حوالي ' + all + ' سعرة' +
+      (w && w.steps ? '<br>👟 ' + w.steps + ' خطوة · ' + kmFromSteps(w.steps).toFixed(2) + ' كم' : '') + '</small>';
+  }
+  window.dmPlayer = {
+    show: show,
+    go: function (name) {            // called from the button tap, as iPhone requires for motion access
+      if (!w) w = { sid: Date.now(), kcal: 0, sec: 0, steps: 0, mag: 0, at: 0, saved: 0, foot: false };
+      w.name = name;
+      if (!w.asked && typeof DeviceMotionEvent !== 'undefined') {
+        w.asked = true;
+        var add = function () { window.removeEventListener('devicemotion', onMotion); window.addEventListener('devicemotion', onMotion); };
+        if (DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(function (x) { if (x === 'granted') add(); }).catch(function () {}); else add();
+      }
+      try { if (!lock) navigator.wakeLock.request('screen').then(function (l) { lock = l; l.addEventListener('release', function () { lock = null; }); if (!w) l.release(); }).catch(function () {}); } catch (e) {}
+    },
+    tick: function (list, i, left, dt) {
+      if (!w) return;
+      w.foot = !!list[i] && (list[i].f === 'walk' || list[i].f === 'run');
+      while (dt > 0 && i < list.length) { var u = Math.min(dt, left); w.kcal += window.dmBurn(list[i], u); w.sec += u; dt -= u; i++; left = list[i] ? list[i].s : 0; }
+      if (w.sec - w.saved >= 5) store();
+    },
+    pause: function () { if (w) w.foot = false; store(); },
+    end: function () { store(); w = null; window.removeEventListener('devicemotion', onMotion); if (lock) { lock.release(); lock = null; } }
+  };
+
+  // Records saved earlier under names the server refuses: move them once.
+  function migrate() {
+    ['hd-eat-', 'hd-move-'].forEach(function (p) {
+      ['me|', (localStorage.getItem('auth-email') || 'me') + '|'].forEach(function (o) {
+        Object.keys(localStorage).filter(function (k) { return k.indexOf(p + o) === 0; }).forEach(function (k) {
+          try { JSON.parse(localStorage.getItem(k)).forEach(function (x) { var n = p + ymd(new Date(x.at || Date.now())); HD.set(n, (HD.get(n, []) || []).concat([x])); }); localStorage.removeItem(k); } catch (e) {}
+        });
+      });
+    });
+  }
+  try { migrate(); } catch (e) {}
+
+  document.addEventListener('visibilitychange', function () { if (document.hidden) store(); else render(); });
+  render();
+  setInterval(function () { if (!pend && !showManual && !reading && !document.hidden) render(); }, 3000);
+})();
+</script>
 </body>
 </html>
