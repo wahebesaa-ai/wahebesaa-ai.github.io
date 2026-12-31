@@ -11,4 +11,11 @@ const callBtn=n=>`<a class="call" href="${esc(telHref(n))}" aria-label="${t('cal
 const pname=(k,day)=>k==='dhuhr'&&new Date(day+'T12:00:00Z').getUTCDay()===5?t('jumua'):t(k);
 let tm;const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)};
 const langBtn=()=>`<button class="lang" data-lang lang="${lang==='ar'?'he':'ar'}">${t('other')}</button>`;
-const KINDS=['food','shop','pro','health','pharmacy','school','service','transport','city'];
+const KINDS=['food','shop','garage','health','pharmacy','school','service','transport','city'];
+const KICON={food:'plate',shop:'shop',garage:'car',health:'hospital',pharmacy:'pill',school:'school',service:'bank',transport:'bus',city:'city'};
+const BUILTIN={news:'news',plumbers:'wrench',directory:'directory',prayer:'mosque',qibla:'kaaba',report:'megaphone',emergency:'siren',history:'scroll'};
+const ICONS='burger wrap burrito pizza falafel sushi coffee chicken steak icecream bread pasta pot cooking drink salad cake plate grapes books cart shop shirt dress shoe mobile laptop gem barber beauty flowers gift sofa car wheel fuel electric plug light wrench tools toolbox water brick paint house key tooth hospital doctor pill school backpack bank money post bus city phone mosque kaaba ball paw broom megaphone news calendar camera heart baby siren scroll directory briefcase star info'.split(' ');
+const BASE=location.pathname.includes('/admin/')?'../':'',img=(k,c='')=>`<img class="i3 ${c}" src="${BASE}icons/i/${ICONS.includes(k)?k:'star'}.webp" alt="" width="56" height="56">`;
+const photo=p=>/^data\/img\/[\w.-]+$/.test(p.photo||'')?BASE+p.photo:'';
+const pic=p=>photo(p)?`<img class="i3 ph" src="${photo(p)}" alt="" loading="lazy">`:img(p.icon||KICON[p.kind]||'star');
+const live=p=>!p.hidden&&(!p.until||p.until>=ymd());

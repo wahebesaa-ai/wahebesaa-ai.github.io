@@ -1,13 +1,15 @@
 {
-let view='home',state='loading',posts=[],places=[],cfg={},dayOff=0,cat='all',sunUp=false,q='';
+let view='home',state='loading',posts=[],places=[],secs=[],cfg={},dayOff=0,cat='all',sunUp=false,q='';
 let rep=mem.get('report',{kind:'pothole',where:'',details:''}),mapsQ=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s+' כפר קאסם');
-const VIEWS=['home','news','jobs','directory','prayer','qibla','report','emergency','history','about'];
+const VIEWS=['home','news','plumbers','directory','prayer','qibla','report','emergency','history','about'];
 const bar=(k,sub,cls='')=>`<header class="bar ${cls}"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${t(k)}</h1><p>${t(sub)}</p></div></header>`;
 const head=(k,to)=>`<div class="head"><h2>${t(k)}</h2><a href="#${to}">${t('all')}</a></div>`;
 
+const https=s=>/^https:\/\//i.test(s||'')?s:'';
 function post(p){
- const ttl=tx(p,'title'),body=tx(p,'body'),msg=[ttl,p.addr,body,p.phone].filter(Boolean).join('\n');
- return `<article class="post"><div class="meta">${p.urgent?`<span class="tag urgent">${t('urgent')}</span>`:''}<span>${stamp(p.at)}</span></div><h3>${esc(ttl)}</h3>${body?`<p>${esc(body)}</p>`:''}${p.addr?`<p>${esc(p.addr)}</p>`:''}<div class="acts">${p.phone?callBtn(p.phone):''}${p.phone&&p.type==='jobs'&&/^0?5|^9725/.test(p.phone.replace(/\D/g,''))?`<a class="btn" href="${esc(wa(p.phone))}">${ico('chat')}${t('wa')}</a>`:''}${p.addr?`<a class="btn" href="${esc(mapsQ(p.addr))}">${ico('map')}${t('map')}</a>`:''}<a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}">${ico('chat')}${t('share')}</a></div></article>`}
+ const ttl=tx(p,'title'),body=tx(p,'body'),msg=[ttl,p.price,p.addr,body,p.phone,https(p.link)].filter(Boolean).join('\n'),news=p.type==='news';
+ return `<article class="post">${photo(p)?`<img class="big" src="${photo(p)}" alt="" loading="lazy">`:''}<div class="ph-h">${!news&&!photo(p)?img(p.icon||secIcon(p.type)):''}<div><div class="meta">${p.urgent?`<span class="tag urgent">${t('urgent')}</span>`:''}${p.ad?`<span class="tag">${t('ad')}</span>`:''}${news?`<span>${stamp(p.at)}</span>`:''}</div><h3>${esc(ttl)}</h3>${p.price?`<b class="price">${esc(p.price)}</b>`:''}</div></div>${body?`<p>${esc(body)}</p>`:''}${p.addr?`<p>${esc(p.addr)}</p>`:''}<div class="acts">${p.phone?callBtn(p.phone):''}${p.phone&&/^0?5|^9725/.test(p.phone.replace(/\D/g,''))?`<a class="btn" href="${esc(wa(p.phone))}">${ico('chat')}${t('wa')}</a>`:''}${https(p.link)?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">${t('link')}</a>`:''}${p.addr?`<a class="btn" href="${esc(mapsQ(p.addr))}">${ico('map')}${t('map')}</a>`:''}<a class="btn" href="https://wa.me/?text=${encodeURIComponent(msg)}">${ico('chat')}${t('share')}</a></div></article>`}
+const secIcon=k=>BUILTIN[k]||secs.find(s=>s.id===k)?.icon||'star',shown=()=>[...Object.keys(BUILTIN).filter(k=>!cfg.hide?.includes(k)).map(k=>({id:k,name:t(k)})),...secs.filter(s=>!s.hidden).map(s=>({id:s.id,name:tx(s,'title')}))];
 function feed(type,n){
  if(state==='loading')return `<p class="empty">${t('loading')}</p>`;
  if(state==='off')return `<p class="empty">${t('offline')}</p>`;
@@ -15,15 +17,16 @@ function feed(type,n){
 const links=l=>l.map(s=>`<p><a style="display:inline-block;padding:9px 0" href="${s[2]}">${s[lang==='he'?1:0]}</a></p>`).join('');
 const V={
 home(){const now=new Date(),day=ymd(now),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now),nd=ymd(n.at);
- return `<header class="hero">${scene(pt,now)}<div class="in"><div class="top">${LOGO}<b>${t('app')}</b>${langBtn()}</div><div class="next"><p>${t('nextp')}: ${pname(n.k,nd)}</p><strong class="num">${hm(n.at)}</strong><p id="left"></p></div></div></header>
+ return `<header class="hero">${scene(pt,now)}<div class="in"><div class="top">${LOGO}<b>${t('app')}</b>${langBtn()}</div><div class="next"><p>${t('nextp')}: ${pname(n.k,nd)}</p><strong class="num">${hm(n.at)}</strong><p id="left" role="timer"></p></div></div></header>
  <div class="prayers"><ol>${NAMES.filter(k=>k!=='sunrise').map(k=>`<li${k===n.k?' class="on"':''}>${pname(k,nd)}<b class="num">${hm(prayerTimes(nd,cfg)[k])}</b></li>`).join('')}</ol></div>
- <div class="wrap"><section style="margin-top:20px"><div class="tiles">${['news','jobs','directory','prayer','qibla','report','emergency','history'].map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}>${ico(k)}${t(k)}</a>`).join('')}</div></section>
- <section>${head('lastnews','news')}${feed('news',3)}</section>${posts.some(p=>p.type==='jobs')?`<section>${head('jobs','jobs')}${feed('jobs',3)}</section>`:''}<p style="margin-top:26px"><a href="#about" style="display:inline-block;padding:10px 0">${t('about')}</a></p></div>`},
+ <div class="wrap"><section style="margin-top:20px"><div class="tiles">${shown().map(s=>`<a href="#${esc(s.id)}"${s.id==='emergency'?' class="sos"':''}>${img(secIcon(s.id))}${esc(s.name)}</a>`).join('')}</div></section>
+ ${cfg.hide?.includes('news')?'':`<section>${head('lastnews','news')}${feed('news',3)}</section>`}<p style="margin-top:26px"><a href="#about" style="display:inline-block;padding:10px 0">${t('about')}</a></p></div>`},
 news:()=>bar('news','newsSub')+`<div class="wrap"><section>${feed('news')}</section><section><h2>${t('sites')}</h2>${links(SITES)}</section></div>`,
-jobs:()=>bar('jobs','jobsSub')+`<div class="wrap"><section>${feed('jobs')}</section></div>`,
+plumbers:()=>bar('plumbers','plumbersSub')+`<div class="wrap"><section>${feed('plumbers')}</section></div>`,
+custom(){const s=secs.find(x=>x.id===view);return `<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${esc(tx(s,'title'))}</h1>${tx(s,'body')?`<p>${esc(tx(s,'body'))}</p>`:''}</div></header><div class="wrap"><section>${feed(s.id)}</section></div>`},
 directory:()=>bar('directory','dirSub')+`<div class="wrap" style="padding-top:18px"><input class="search" id="q" type="search" value="${esc(q)}" placeholder="${t('search')}" aria-label="${t('search')}"><div class="chips">${['all',...KINDS].map(k=>`<button data-cat="${k}" aria-pressed="${cat===k}">${k==='all'?t('everything'):t(k)}</button>`).join('')}</div><div id="list">${dir()}</div><p class="note">${t('verify')}</p></div>`,
 prayer(){const now=new Date(),day=addDays(ymd(now),dayOff),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now);
- return bar('prayer','prayerSub')+`<div class="wrap" style="padding-top:18px"><div class="day"><button class="btn" data-day="-1">${t('prev')}</button><div><h2>${dayOff?longDay(day):t('today')}</h2><small>${dayOff?'':longDay(day)+'<br>'}${hijri(day,+cfg.hijri||0)}</small></div><button class="btn" data-day="1">${t('nextd')}</button></div><dl class="ptimes">${NAMES.map(k=>`<div class="${k==='sunrise'?'sun':k===n.k&&+pt[k]===+n.at?'on':''}"><dt>${pname(k,day)}</dt><dd><b class="num">${hm(pt[k])}</b></dd></div>`).join('')}</dl><p class="note">${t('pnote')}</p><p style="margin-top:18px"><a class="btn main" style="width:100%" href="#qibla">${ico('qibla')}${t('qibla')}</a></p></div>`},
+ return bar('prayer','prayerSub')+`<div class="wrap" style="padding-top:18px"><div class="day"><button class="btn" data-day="-1">${t('prev')}</button><div><h2>${dayOff?longDay(day):t('today')}</h2><small>${dayOff?'':longDay(day)+'<br>'}${hijri(day,+cfg.hijri||0)}</small></div><button class="btn" data-day="1">${t('nextd')}</button></div>${dayOff?'':`<div class="now"><span>${t('nowt')}</span><b class="num" id="clock"></b><span id="left"></span></div>`}<dl class="ptimes">${NAMES.map(k=>`<div class="${k==='sunrise'?'sun':k===n.k&&+pt[k]===+n.at?'on':''}"><dt>${pname(k,day)}</dt><dd><b class="num">${hm(pt[k])}</b></dd></div>`).join('')}</dl><p class="note">${t(cfg.method==='calc'?'calcnote':'pnote')}</p><p style="margin-top:18px"><a class="btn main" style="width:100%" href="#qibla">${ico('qibla')}${t('qibla')}</a></p></div>`},
 qibla(){const s=sunPos(),up=s.alt>4,rot=sunUp&&up?-s.az:0,pt=(deg,R)=>{const x=(deg+rot)*Math.PI/180;return[(150+R*Math.sin(x)).toFixed(1),(150-R*Math.cos(x)).toFixed(1)]},df=((QIBLA-s.az+540)%360)-180;
  const lbl=(k,deg)=>{const[x,y]=pt(deg,112);return `<text x="${x}" y="${y}" dy="7" text-anchor="middle">${t(k)}</text>`},[sx,sy]=pt(s.az,86);
  return bar('qibla','qiblaSub')+`<div class="wrap" style="padding-top:20px"><div class="dialbox"><i class="tip"></i><svg class="dial" viewBox="0 0 300 300" role="img" aria-label="${t('qibla')} 157° ${t('qdir')}"><g id="dial"><circle cx="150" cy="150" r="142" class="d0"/><g class="d1">${Array.from({length:36},(_,i)=>{const A=pt(i*10,136),B=pt(i*10,i%9?129:124);return `<path d="M${A}L${B}"/>`}).join('')}</g>${lbl('N',0)+lbl('E',90)+lbl('S',180)+lbl('W',270)}<g transform="rotate(${QIBLA+rot} 150 150)"><path class="d2" d="M150 40l17 118q-17-10-34 0z"/><rect x="137" y="12" width="26" height="26" rx="3" class="d3"/><path d="M137 20h26" stroke="#ffd36b" stroke-width="3.5"/></g>${up?`<circle cx="${sx}" cy="${sy}" r="11" class="d4"/><text class="sm" x="${sx}" y="${sy}" dy="27" text-anchor="middle">${t('sun')}</text>`:''}<circle cx="150" cy="150" r="7" class="d5"/></g></svg></div>
@@ -32,15 +35,16 @@ qibla(){const s=sunPos(),up=s.alt>4,rot=sunUp&&up?-s.az:0,pt=(deg,R)=>{const x=(
  <section><h2>${t('byphone')}</h2><p style="margin-top:6px">${t('byphoneB')}</p></section><section><h2>${t('bysun')}</h2>${up?`<p style="margin-top:6px">${t(df<0?'sunL':'sunR')}<b class="num">${Math.round(Math.abs(df))}°</b></p><p class="note" style="margin:6px 0 12px">${t('sunon')}</p><button class="btn main" data-sun>${t(sunUp?'northbtn':'sunbtn')}</button>`:`<p style="margin-top:6px">${t('nosun')}</p>`}</section></div>`},
 report:()=>bar('report','reportSub')+`<div class="wrap" style="padding-top:20px"><form id="rf"><fieldset><legend>${t('what')}</legend><div class="chips" style="margin:0">${['pothole','light','trash','sewage','animal','otherp'].map(k=>`<button type="button" data-rk="${k}" aria-pressed="${rep.kind===k}">${t(k)}</button>`).join('')}</div></fieldset><label>${t('where')}<input id="r-where" value="${esc(rep.where)}" placeholder="${t('whereph')}"></label><label>${t('details')}<textarea id="r-details" rows="3" placeholder="${t('detailsph')}">${esc(rep.details)}</textarea></label></form><section style="margin-top:24px"><h2 style="margin-bottom:10px">${t('preview')}</h2><div class="msg" id="msg">${esc(repText())}</div><div class="acts"><a class="btn main" href="tel:*3595">${ico('phone')}${t('callcity')} <span class="num">*3595</span></a><button class="btn" data-copy>${ico('copy')}${t('copy')}</button></div><p class="note">${t('rnote')}</p><p class="note" style="color:var(--redtext);font-weight:500">${t('danger')}</p></section></div>`,
 history:()=>bar('history','historySub')+`<div class="wrap"><ol class="tl">${HISTORY.map(h=>`<li${h[4]?' class="mark"':''}><b class="num">${h[lang==='he'?1:0]}</b><p>${h[lang==='he'?3:2]}</p></li>`).join('')}</ol><section><h2>${t('srcs')}</h2>${links(HSRC)}</section></div>`,
-emergency:()=>bar('emergency','sosSub','red')+`<div class="wrap"><section style="margin-top:20px"><div class="sosgrid">${SOS.map(s=>`<a href="tel:${s[0]}"><b class="num">${s[0]}</b>${s[lang==='he'?2:1]}</a>`).join('')}</div></section><section><h2>${t('more')}</h2>${LINES.map(row).join('')}</section><section><h2>${t('near')}</h2>${PLACES.filter(p=>p.k==='health'||p.k==='pharmacy'||p.tel==='*3595').filter(p=>p.tel).map(row).join('')}</section></div>`,
+emergency:()=>bar('emergency','sosSub','red')+`<div class="wrap"><section style="margin-top:20px"><div class="sosgrid">${SOS.map(s=>`<a href="tel:${s[0]}"><b class="num">${s[0]}</b>${s[lang==='he'?2:1]}</a>`).join('')}</div></section><section><h2>${t('more')}</h2>${LINES.map(row).join('')}</section><section><h2>${t('near')}</h2>${places.filter(p=>p.em&&p.phone).map(own).map(row).join('')}</section></div>`,
 about:()=>`<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${t('app')}</h1><p>${t('aboutT')}</p></div></header><div class="wrap"><section><p>${t('aboutB')}</p></section><section><h2>${t('homeT')}</h2><p style="margin-top:6px">${t('homeB')}</p></section><section><h2>${t('srcT')}</h2><p class="note" style="margin-top:6px">${t('verify')}</p>${links(SOURCES)}<p class="note">${t('pnote')}</p></section></div>`,
 };
-function row(p){const a=p.addr&&(Array.isArray(p.addr)?p.addr[lang==='he'?1:0]:p.addr);
- return `<div class="row"><div><b>${esc(nm(p))}</b>${p.note||p.noteL?`<small>${esc(p.note||p.noteL[lang==='he'?1:0])}</small>`:''}${p.check?`<small><span class="tag chk">${t('check')}</span></small>`:''}${a?`<small>${/^(كفر قاسم|כפר קאסם)$/.test(a)?esc(a):`<a href="${esc(mapsQ(Array.isArray(p.addr)?p.addr[1]:a))}">${esc(a)}</a>`}</small>`:''}${p.ext?`<small>${t('ext')} <span class="num">${p.ext}</span></small>`:''}${p.tel||p.nocall?'':`<small>${t('nophone')}</small>`}</div>${p.tel?callBtn(p.tel):''}</div>`}
+const own=p=>({k:p.kind,ar:p.title||p.titleHe,he:p.titleHe||p.title,addr:tx(p,'addr'),map:p.addrHe||p.addr,tel:p.phone,ext:p.ext,note:tx(p,'body'),check:p.check,ad:p.ad,link:https(p.link),info:p.info,pic:pic(p)});
+function row(p){
+ return `<div class="row">${p.pic||''}<div><b>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(nm(p))}</a>`:esc(nm(p))}</b>${p.note?`<small>${esc(p.note)}</small>`:''}${p.addr?`<small>${/^(كفر قاسم|כפר קאסם)$/.test(p.addr)?esc(p.addr):`<a href="${esc(mapsQ(p.map))}">${esc(p.addr)}</a>`}</small>`:''}${p.ext?`<small>${t('ext')} <span class="num">${esc(p.ext)}</span></small>`:''}${p.tel||p.info?'':`<small>${t('nophone')}</small>`}${p.ad||p.check?`<small>${p.ad?`<span class="tag">${t('ad')}</span> `:''}${p.check?`<span class="tag chk">${t('check')}</span>`:''}</small>`:''}</div>${p.tel?callBtn(p.tel):''}</div>`}
 const norm=s=>String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[-\s]+/g,' ').trim();
 function dir(){
- const own=places.map(p=>({k:p.kind,ar:p.title||p.titleHe,he:p.titleHe||p.title,addr:p.addr,tel:p.phone,note:tx(p,'body'),check:p.check})),s=norm(q),w=s?s.split(' '):[];
- const l=[...own,...PLACES,...TRANSPORT].filter(p=>(cat==='all'||p.k===cat)&&w.every(x=>norm([p.ar,p.he,p.note,p.noteL,p.tel,p.addr,T.ar[p.k],T.he[p.k]].flat(2).join(' ')).includes(x)));
+ const s=norm(q),w=s?s.split(' '):[];
+ const l=places.map(own).filter(p=>(cat==='all'||p.k===cat)&&w.every(x=>norm([p.ar,p.he,p.note,p.tel,p.addr,T.ar[p.k],T.he[p.k]].flat(2).join(' ')).includes(x)));
  if(!l.length)return `<p class="empty" style="margin-top:18px">${q?t('nores'):t('nothing')}</p>`;
  return KINDS.map(k=>[k,l.filter(p=>p.k===k)]).filter(x=>x[1].length).map(([k,x])=>`<div class="group"><h2>${t(k)}</h2>${x.map(row).join('')}</div>`).join('')}
 const repText=()=>[t('report1'),`${t('type')}: ${t(rep.kind)}`,`${t('place')}: ${rep.where||'…'}`,rep.details].filter(Boolean).join('\n');
@@ -66,12 +70,13 @@ async function startLive(){
  if(!ok)return noLive();
  stopLive();listening=true;for(const n of['deviceorientation','deviceorientationabsolute'])addEventListener(n,onTurn);wait=setTimeout(noLive,2500)}
 
-function left(){const e=$('#left');if(!e)return;const n=nextPrayer(cfg),m=Math.ceil((n.at-Date.now())/6e4),h=m/60|0;e.textContent=`${t('after')} ${h?h+' '+t('h')+' ':''}${m%60?m%60+' '+t('m'):''}`}
+const clock=()=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+function left(){const c=$('#clock');if(c)c.textContent=clock();const e=$('#left');if(!e)return;const n=nextPrayer(cfg),x=Math.max(0,Math.ceil((n.at-Date.now())/1e3)),h=x/3600|0,m=(x%3600)/60|0;e.innerHTML=`${pname(n.k,ymd(n.at))} ${t('after')} <span class="num">${h?h+':'+String(m).padStart(2,'0'):m}:${String(x%60).padStart(2,'0')}</span>`}
 function draw(){
  document.documentElement.lang=lang;document.documentElement.dir='rtl';
- $('#view').innerHTML=V[view]();
- $('#tabs').innerHTML=['home','news','directory','prayer','emergency'].map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}>${ico(k)}${t(k)}</a>`).join('');left()}
-function route(){const h=location.hash.slice(1);const n=VIEWS.includes(h)?h:'home',ch=n!==view;view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,0)}
+ $('#view').innerHTML=(V[view]||V.custom)();
+ $('#tabs').innerHTML=['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}>${ico(k)}${t(k)}</a>`).join('');left()}
+function route(){const h=location.hash.slice(1);const n=(VIEWS.includes(h)&&!cfg.hide?.includes(h))||secs.some(s=>s.id===h&&!s.hidden)?h:'home',ch=n!==view;view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,0)}
 // بيانات جديدة وصلت: ما منلمس فورم حدا عم يكتب فيه
 function refresh(){if(view==='directory'){if($('#list'))$('#list').innerHTML=dir()}else if(view!=='report')draw()}
 
@@ -92,11 +97,13 @@ document.addEventListener('input',e=>{const x=e.target;
  else if(x.id==='r-where'||x.id==='r-details'){rep[x.id.slice(2)]=x.value;saveRep()}});
 document.addEventListener('submit',e=>e.preventDefault());
 addEventListener('hashchange',route);route();
-let lastKey='',tick=0;setInterval(()=>{left();const k=ymd()+nextPrayer(cfg).k;if(lastKey&&k!==lastKey&&(view==='home'||view==='prayer'))draw();else if(view==='qibla'&&!sunUp&&!heard&&++tick%20===0)draw();lastKey=k},15000);
+let lastKey='',tick=0;setInterval(left,1000);setInterval(()=>{const k=ymd()+nextPrayer(cfg).k;if(lastKey&&k!==lastKey&&(view==='home'||view==='prayer'))draw();else if(view==='qibla'&&!sunUp&&!heard&&++tick%20===0)draw();lastKey=k},15000);
 
 // المحتوى كله في data/content.json، وتطبيق الأدمن هو اللي بيكتب عليه.
-let raw='';
-function use(txt){if(txt===raw)return;const c=JSON.parse(txt);raw=txt;posts=(c.posts||[]).sort((a,b)=>b.at-a.at);places=c.places||[];cfg=c.config||{};state='on';mem.set('content',txt);refresh()}
+let raw='';const ORIG={ar:{...T.ar},he:{...T.he}};
+function use(txt){if(txt===raw)return;const c=JSON.parse(txt);raw=txt;posts=(c.posts||[]).filter(live).sort((a,b)=>b.at-a.at);places=(c.places||[]).filter(live);secs=c.sections||[];cfg=c.config||{};state='on';mem.set('content',txt);
+ for(const l of['ar','he'])for(const k in BUILTIN)T[l][k]=cfg.titles?.[k]?.[l]||ORIG[l][k];
+ const want=location.hash.slice(1);if(view!==want&&secs.some(s=>s.id===want))route();else if(!VIEWS.includes(view)&&!secs.some(s=>s.id===view&&!s.hidden)||cfg.hide?.includes(view)){location.hash='home';route()}else refresh()}
 async function load(){try{const x=await fetch('data/content.json?t='+Math.floor(Date.now()/3e4),{cache:'no-store'});if(!x.ok)throw 0;use(await x.text())}catch{if(state==='loading'){state='off';refresh()}}}
 try{const c=mem.get('content');if(c)use(c)}catch{}
 load();setInterval(load,3e5);document.addEventListener('visibilitychange',()=>document.hidden||load());

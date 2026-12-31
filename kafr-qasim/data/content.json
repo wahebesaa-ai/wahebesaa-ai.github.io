@@ -18,6 +18,30 @@
    "body": "انفتح المقر الجديد يوم 9.12.2026 قرب مدخل المدينة.\nالمصدر: موقع نبض كفر قاسم",
    "bodyHe": "התחנה החדשה נפתחה ב-9.12.2026 סמוך לכניסה לעיר.\nמקור: אתר נבד כפר קאסם",
    "at": 1796817600000
+  },
+  {
+   "id": "s38",
+   "type": "plumbers",
+   "title": "كهرباء الكوكب",
+   "titleHe": "חשמל הכוכב",
+   "phone": "072-2645708",
+   "body": "كهربائي",
+   "check": true,
+   "at": 0,
+   "icon": "electric",
+   "hidden": true
+  },
+  {
+   "id": "s39",
+   "type": "plumbers",
+   "title": "ليف هآرتس",
+   "titleHe": "לב הארץ",
+   "phone": "072-2596490",
+   "body": "كهربائي",
+   "check": true,
+   "at": 0,
+   "icon": "electric",
+   "hidden": true
   }
  ],
  "places": [
@@ -30,7 +54,8 @@
    "phone": "03-9211288",
    "addr": "شارع علي بن أبي طالب 34",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "wrap"
   },
   {
    "id": "s02",
@@ -41,7 +66,8 @@
    "phone": "050-5515199",
    "addr": "السلطاني",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "coffee"
   },
   {
    "id": "s03",
@@ -51,7 +77,8 @@
    "titleHe": "BEIRUTI",
    "phone": "053-5315358",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "plate"
   },
   {
    "id": "s04",
@@ -61,7 +88,8 @@
    "titleHe": "Mexican roll kasem",
    "phone": "03-6099991",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "burrito"
   },
   {
    "id": "s05",
@@ -71,7 +99,8 @@
    "titleHe": "adam burger house",
    "phone": "058-3661440",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "burger"
   },
   {
    "id": "s06",
@@ -82,7 +111,8 @@
    "phone": "1-700-700307",
    "addr": "السلطاني 34",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "chicken"
   },
   {
    "id": "s07",
@@ -92,7 +122,8 @@
    "titleHe": "שווארמה בלב",
    "phone": "03-6273092",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "wrap"
   },
   {
    "id": "s08",
@@ -102,7 +133,8 @@
    "titleHe": "VERSACE BRUNCH",
    "phone": "053-6360000",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "coffee"
   },
   {
    "id": "s09",
@@ -112,7 +144,8 @@
    "titleHe": "שניצל 10 טעמים",
    "phone": "053-3385535",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "chicken"
   },
   {
    "id": "s10",
@@ -122,7 +155,8 @@
    "titleHe": "חומוס בינאן",
    "phone": "052-2374465",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "pot"
   },
   {
    "id": "s11",
@@ -134,7 +168,8 @@
    "addr": "السلطاني",
    "body": "مطعم إيطالي",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "pasta"
   },
   {
    "id": "s12",
@@ -144,7 +179,8 @@
    "titleHe": "טורטיה נשר",
    "phone": "03-6022647",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "burrito"
   },
   {
    "id": "s13",
@@ -154,7 +190,8 @@
    "titleHe": "שווארמה קסם",
    "phone": "03-9555999",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "wrap"
   },
   {
    "id": "s14",
@@ -165,7 +202,8 @@
    "phone": "03-9071268",
    "addr": "شارع الشهداء 10",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "pot"
   },
   {
    "id": "s15",
@@ -175,7 +213,8 @@
    "titleHe": "VIBES",
    "phone": "03-5088840",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "drink"
   },
   {
    "id": "s16",
@@ -186,7 +225,8 @@
    "phone": "03-9072038",
    "body": "عند مدخل البلد",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "falafel"
   },
   {
    "id": "s17",
@@ -196,7 +236,8 @@
    "titleHe": "אווטאר Awtar cafe",
    "phone": "052-6600758",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "coffee"
   },
   {
    "id": "s18",
@@ -206,7 +247,8 @@
    "titleHe": "קריספי בורגר בר",
    "phone": "03-5050008",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "burger"
   },
   {
    "id": "s19",
@@ -217,7 +259,8 @@
    "phone": "054-3039180",
    "addr": "السلطاني 72",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "wrap"
   },
   {
    "id": "s20",
@@ -228,7 +271,8 @@
    "phone": "03-9400064",
    "addr": "السلطاني 99",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "icecream"
   },
   {
    "id": "s21",
@@ -239,7 +283,8 @@
    "phone": "053-6248377",
    "addr": "السلطاني 92",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "coffee"
   },
   {
    "id": "s22",
@@ -249,7 +294,8 @@
    "titleHe": "Break zone",
    "phone": "03-7180877",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "steak"
   },
   {
    "id": "s23",
@@ -259,7 +305,8 @@
    "titleHe": "KBC - Kentucky Broasted Chicken",
    "phone": "03-7179828",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "chicken"
   },
   {
    "id": "s24",
@@ -269,7 +316,8 @@
    "titleHe": "פיצה פצץ",
    "phone": "03-7691888",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "pizza"
   },
   {
    "id": "s25",
@@ -280,7 +328,8 @@
    "phone": "03-6578877",
    "addr": "شارع خالد بن الوليد",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "burger"
   },
   {
    "id": "s26",
@@ -291,7 +340,8 @@
    "phone": "03-9101112",
    "addr": "السلطاني 70",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "drink"
   },
   {
    "id": "s27",
@@ -301,7 +351,8 @@
    "titleHe": "מאפיית אלינור",
    "phone": "03-9071260",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "bread"
   },
   {
    "id": "s28",
@@ -311,7 +362,8 @@
    "titleHe": "Bari Burger",
    "phone": "053-4460995",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "burger"
   },
   {
    "id": "s29",
@@ -321,7 +373,8 @@
    "titleHe": "טוסט&שייק",
    "phone": "054-8795091",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "drink"
   },
   {
    "id": "s30",
@@ -331,7 +384,8 @@
    "titleHe": "SIBO SUSHI",
    "phone": "053-7905252",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "sushi"
   },
   {
    "id": "s31",
@@ -342,12 +396,13 @@
    "phone": "03-9379425",
    "body": "كتب ولوازم مدرسية، مركز البلد",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "books"
   },
   {
    "id": "s32",
    "type": "places",
-   "kind": "pro",
+   "kind": "garage",
    "title": "كراج قاسم",
    "titleHe": "מוסך קאסם",
    "phone": "03-9072283",
@@ -357,7 +412,7 @@
   {
    "id": "s33",
    "type": "places",
-   "kind": "pro",
+   "kind": "garage",
    "title": "كراج توب كار",
    "titleHe": "מוסך טופ קאר",
    "phone": "050-6923649",
@@ -367,7 +422,7 @@
   {
    "id": "s34",
    "type": "places",
-   "kind": "pro",
+   "kind": "garage",
    "title": "كراج نسيم",
    "titleHe": "מוסך ניסים",
    "phone": "03-9072214",
@@ -377,7 +432,7 @@
   {
    "id": "s35",
    "type": "places",
-   "kind": "pro",
+   "kind": "garage",
    "title": "كراج 10",
    "titleHe": "מוסך 10",
    "phone": "072-3204867",
@@ -387,7 +442,7 @@
   {
    "id": "s36",
    "type": "places",
-   "kind": "pro",
+   "kind": "garage",
    "title": "كراج القرن الـ21",
    "titleHe": "מוסך המאה העשרים ואחד",
    "phone": "072-3124145",
@@ -397,32 +452,10 @@
   {
    "id": "s37",
    "type": "places",
-   "kind": "pro",
+   "kind": "garage",
    "title": "كراج ديب",
    "titleHe": "מוסך דיב",
    "phone": "072-3294515",
-   "check": true,
-   "at": 0
-  },
-  {
-   "id": "s38",
-   "type": "places",
-   "kind": "pro",
-   "title": "كهرباء الكوكب",
-   "titleHe": "חשמל הכוכב",
-   "phone": "072-2645708",
-   "body": "كهربائي",
-   "check": true,
-   "at": 0
-  },
-  {
-   "id": "s39",
-   "type": "places",
-   "kind": "pro",
-   "title": "ليف هآرتس",
-   "titleHe": "לב הארץ",
-   "phone": "072-2596490",
-   "body": "كهربائي",
    "check": true,
    "at": 0
   },
@@ -435,7 +468,8 @@
    "phone": "03-7616060",
    "body": "أسنان",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "tooth"
   },
   {
    "id": "s41",
@@ -447,7 +481,8 @@
    "addr": "شارع علي بن أبي طالب",
    "body": "أسنان",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "tooth"
   },
   {
    "id": "s42",
@@ -458,7 +493,8 @@
    "phone": "054-7431465",
    "body": "أسنان",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "tooth"
   },
   {
    "id": "s43",
@@ -469,7 +505,8 @@
    "phone": "050-2626665",
    "body": "أسنان",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "tooth"
   },
   {
    "id": "s44",
@@ -480,7 +517,8 @@
    "phone": "072-3133026",
    "body": "أسنان",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "tooth"
   },
   {
    "id": "s45",
@@ -492,7 +530,8 @@
    "addr": "السلطاني",
    "body": "أسنان",
    "check": true,
-   "at": 0
+   "at": 0,
+   "icon": "tooth"
   },
   {
    "id": "s46",
@@ -548,7 +587,231 @@
    "addr": "شارع علي بن أبي طالب",
    "check": true,
    "at": 0
+  },
+  {
+   "id": "g01",
+   "type": "places",
+   "kind": "health",
+   "title": "كلاليت، المركز",
+   "titleHe": "כללית, מרכז",
+   "phone": "03-9082300",
+   "addr": "شارع عثمان بن عفان",
+   "addrHe": "רחוב עות׳מאן בן עפאן",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g02",
+   "type": "places",
+   "kind": "health",
+   "title": "كلاليت، الشمال",
+   "titleHe": "כללית, צפון",
+   "phone": "03-9084300",
+   "addr": "شارع صلاح الدين",
+   "addrHe": "רחוב סלאח א-דין",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g03",
+   "type": "places",
+   "kind": "health",
+   "title": "كلاليت، الجنوب",
+   "titleHe": "כללית, דרום",
+   "phone": "03-9085400",
+   "addr": "شارع عمر بن الخطاب",
+   "addrHe": "רחוב עומר אבן אל-ח׳טאב",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g04",
+   "type": "places",
+   "kind": "health",
+   "title": "لئوميت",
+   "titleHe": "לאומית",
+   "phone": "03-9072202",
+   "addr": "شارع عمر بن الخطاب",
+   "addrHe": "רחוב עומר אבן אל-ח׳טאב",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g05",
+   "type": "places",
+   "kind": "health",
+   "title": "مئوحيدت",
+   "titleHe": "מאוחדת",
+   "phone": "*3833",
+   "addr": "شارع علي بن أبي طالب",
+   "addrHe": "רחוב עלי בן אבו טאלב",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g06",
+   "type": "places",
+   "kind": "pharmacy",
+   "title": "صيدلية سلطاني",
+   "titleHe": "בית מרקחת סולטאני",
+   "phone": "03-9071705",
+   "addr": "كفر قاسم",
+   "addrHe": "כפר קאסם",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g07",
+   "type": "places",
+   "kind": "pharmacy",
+   "title": "صيدلية كلاليت",
+   "titleHe": "בית מרקחת כללית",
+   "phone": "03-9082310",
+   "addr": "كفر قاسم",
+   "addrHe": "כפר קאסם",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g08",
+   "type": "places",
+   "kind": "pharmacy",
+   "title": "لانا فارم",
+   "titleHe": "לנא שוכרי פארם",
+   "addr": "شارع عمر بن الخطاب 76",
+   "addrHe": "עומר בן אל חטאב 76",
+   "at": 0
+  },
+  {
+   "id": "g09",
+   "type": "places",
+   "kind": "pharmacy",
+   "title": "لا فارما",
+   "titleHe": "לה פארמה",
+   "addr": "السلطاني 9",
+   "addrHe": "א-סולטאני 9",
+   "at": 0
+  },
+  {
+   "id": "g10",
+   "type": "places",
+   "kind": "city",
+   "title": "مركز البلدية للشكاوى",
+   "titleHe": "מוקד עירוני",
+   "phone": "*3595",
+   "em": true,
+   "at": 0
+  },
+  {
+   "id": "g11",
+   "type": "places",
+   "kind": "city",
+   "title": "سنترال البلدية",
+   "titleHe": "מרכזיית העירייה",
+   "phone": "073-3157740",
+   "at": 0
+  },
+  {
+   "id": "g12",
+   "type": "places",
+   "kind": "city",
+   "title": "قسم الرفاه",
+   "titleHe": "מחלקת רווחה",
+   "phone": "073-3157740",
+   "ext": 913,
+   "at": 0
+  },
+  {
+   "id": "g13",
+   "type": "places",
+   "kind": "city",
+   "title": "قسم التعليم",
+   "titleHe": "מחלקת חינוך",
+   "phone": "073-3157740",
+   "ext": 951,
+   "at": 0
+  },
+  {
+   "id": "g14",
+   "type": "places",
+   "kind": "city",
+   "title": "قسم الهندسة",
+   "titleHe": "מחלקת הנדסה",
+   "phone": "073-3157740",
+   "ext": 908,
+   "at": 0
+  },
+  {
+   "id": "g15",
+   "type": "places",
+   "kind": "city",
+   "title": "قسم الصحة العامة والنظافة",
+   "titleHe": "תברואה ושפ״ע",
+   "phone": "073-3157740",
+   "ext": 925,
+   "at": 0
+  },
+  {
+   "id": "g16",
+   "type": "places",
+   "kind": "city",
+   "title": "الأرنونا والجباية",
+   "titleHe": "ארנונה וגבייה",
+   "phone": "073-3157740",
+   "ext": 920,
+   "at": 0
+  },
+  {
+   "id": "g17",
+   "type": "places",
+   "kind": "city",
+   "title": "الأمن والطوارئ",
+   "titleHe": "ביטחון וחירום",
+   "phone": "073-3157740",
+   "ext": 971,
+   "at": 0
+  },
+  {
+   "id": "g18",
+   "type": "places",
+   "kind": "city",
+   "title": "الطبيب البيطري",
+   "titleHe": "וטרינר עירוני",
+   "phone": "058-4202225",
+   "at": 0
+  },
+  {
+   "id": "g19",
+   "type": "places",
+   "kind": "city",
+   "title": "المواقف والتفتيش",
+   "titleHe": "פיקוח וחניה",
+   "phone": "03-5281397",
+   "at": 0
+  },
+  {
+   "id": "g20",
+   "type": "places",
+   "kind": "transport",
+   "title": "المحطة المركزية الشرقية",
+   "titleHe": "התחנה המרכזית המזרחית",
+   "addr": "كفر قاسم",
+   "addrHe": "כפר קאסם",
+   "body": "جنب محطة وقود ميغا. من 13.7.2025 في خطوط لرأس العين، بيتح تكفا، رمات غان وكريات أونو.",
+   "bodyHe": "ליד תחנת הדלק מגה. מאז 13.7.2025 יש קווים לראש העין, פתח תקווה, רמת גן וקריית אונו.",
+   "info": true,
+   "at": 0
+  },
+  {
+   "id": "g21",
+   "type": "places",
+   "kind": "transport",
+   "title": "استعلامات المواصلات العامة",
+   "titleHe": "מוקד התחבורה הציבורית",
+   "phone": "*8787",
+   "at": 0
   }
  ],
- "config": {}
+ "config": {},
+ "sections": []
 }

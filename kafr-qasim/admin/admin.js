@@ -1,8 +1,8 @@
 // تطبيق الأدمن: بيقرأ وبيكتب kafr-qasim/data/content.json مباشرة على GitHub بمفتاح صاحب التطبيق.
 Object.assign(T.ar,{
+ "addr": "المكان",
  "okd": "تأكيد",
  "confirmed": "تأكدت",
- "checkbox": "الرقم والمعلومات مؤكدة",
  "tocheck": "بدها تأكيد منك",
  "admin": "لوحة الأدمن",
  "adminSub": "كل إشي بتضيفه هون بيوصل لتطبيق الناس أوتوماتيكيًا.",
@@ -17,8 +17,6 @@ Object.assign(T.ar,{
  "name": "الاسم",
  "body": "التفاصيل",
  "heb": "بالعبري (اختياري)",
- "date": "التاريخ",
- "time": "الساعة",
  "phone": "رقم تلفون",
  "addr": "العنوان",
  "kind": "النوع",
@@ -33,11 +31,8 @@ Object.assign(T.ar,{
  "deleted": "انحذف",
  "fail": "ما زبط الحفظ. النص لسا موجود، جرّب كمان مرة.",
  "need": "اكتب العنوان أول",
- "news1": "خبر",
- "job1": "وظيفة",
- "place1": "محل أو مهني",
  "adj": "ضبط أوقات الصلاة",
- "adjb": "زيد أو نقّص دقايق لحتى تطابق أذان المسجد. مثلًا 2 أو -3.",
+ "adjb": "إذا أذان مسجدك بيفرق، زيد أو نقّص دقايق. مثلًا 2 أو -3.",
  "hijri": "فرق التاريخ الهجري (أيام)",
  "ownT": "دخول الأدمن",
  "ownB": "لازمك مفتاح من GitHub، وبتعمله مرة وحدة. المفتاح بينحفظ على هذا التلفون بس.",
@@ -53,12 +48,44 @@ Object.assign(T.ar,{
  "out": "اطلع",
  "again": "جرّب كمان مرة",
  "view": "شوف تطبيق الناس",
- "soon": "بيظهر للناس خلال دقيقة أو ثنتين."
+ "soon": "بيظهر للناس خلال دقيقة أو ثنتين.",
+ "a_secs": "الأقسام",
+ "where2": "وين بدك تضيف؟",
+ "newsec": "قسم جديد",
+ "edsec": "تعديل القسم",
+ "secB": "اعمل أي قسم بدك إياه، مثل وظائف أو سيارات للبيع. بيطلع كزر على الصفحة الرئيسية، وبعدها بتضيف جواه من \"نشر\".",
+ "namehe": "الاسم بالعبري",
+ "desc": "وصف قصير (اختياري)",
+ "addsec": "ضيف القسم",
+ "allsec": "كل الأقسام",
+ "items": "منشورات",
+ "rename": "غيّر الاسم",
+ "icon": "الأيقونة",
+ "photo": "صورة أو شعار (اختياري)",
+ "nophoto": "شيل الصورة",
+ "extra": "سعر، رابط، مدة الإعلان (اختياري)",
+ "price": "السعر",
+ "link2": "رابط",
+ "until2": "بيظهر لغاية",
+ "untilB": "بعد هذا اليوم بيختفي لحاله. مناسب للإعلانات المدفوعة.",
+ "isad": "إعلان مدفوع (بيظهر عليه \"إعلان\")",
+ "ed": "تعديل",
+ "hide": "خبّي",
+ "show": "أظهر",
+ "hid": "مخفي",
+ "until": "لغاية",
+ "ended": "خلصت مدته",
+ "sureall": "بينحذف كل اللي جواه. متأكد؟",
+ "badpic": "ما قدرنا نفتح هاي الصورة. جرّب صورة ثانية.",
+ "uploading": "عم نرفع الصورة…",
+ "method": "مصدر الأوقات",
+ "mtable": "تقويم المساجد، كفر قاسم والطيبة",
+ "mcalc": "حساب فلكي، رابطة العالم الإسلامي"
 });
 Object.assign(T.he,{
+ "addr": "כתובת",
  "okd": "אישור",
  "confirmed": "אושר",
- "checkbox": "המספר והפרטים אומתו",
  "tocheck": "ממתין לאימות שלך",
  "admin": "לוח ניהול",
  "adminSub": "כל מה שמוסיפים כאן מופיע אוטומטית באפליקציה הציבורית.",
@@ -73,8 +100,6 @@ Object.assign(T.he,{
  "name": "שם",
  "body": "פרטים",
  "heb": "בעברית (לא חובה)",
- "date": "תאריך",
- "time": "שעה",
  "phone": "טלפון",
  "addr": "כתובת",
  "kind": "סוג",
@@ -89,11 +114,8 @@ Object.assign(T.he,{
  "deleted": "נמחק",
  "fail": "השמירה לא הצליחה. הטקסט עדיין כאן, נסו שוב.",
  "need": "צריך לכתוב כותרת",
- "news1": "חדשה",
- "job1": "משרה",
- "place1": "עסק או בעל מקצוע",
  "adj": "כיוון זמני התפילה",
- "adjb": "הוסיפו או הורידו דקות כדי להתאים לאד׳אן במסגד. למשל 2 או -3.",
+ "adjb": "אם האד׳אן במסגד שלכם שונה, הוסיפו או הורידו דקות. למשל 2 או -3.",
  "hijri": "הפרש בתאריך ההיג׳רי (ימים)",
  "ownT": "כניסת מנהל",
  "ownB": "צריך מפתח מ-GitHub, פעם אחת בלבד. המפתח נשמר רק בטלפון הזה.",
@@ -109,75 +131,141 @@ Object.assign(T.he,{
  "out": "יציאה",
  "again": "ניסיון נוסף",
  "view": "לאפליקציה הציבורית",
- "soon": "יופיע לציבור תוך דקה-שתיים."
+ "soon": "יופיע לציבור תוך דקה-שתיים.",
+ "a_secs": "מדורים",
+ "where2": "לאן להוסיף?",
+ "newsec": "מדור חדש",
+ "edsec": "עריכת מדור",
+ "secB": "אפשר ליצור כל מדור, למשל משרות או רכבים למכירה. הוא יופיע כלחצן במסך הראשי, ואז מוסיפים לתוכו מ\"פרסום\".",
+ "namehe": "שם בעברית",
+ "desc": "תיאור קצר (לא חובה)",
+ "addsec": "הוספת מדור",
+ "allsec": "כל המדורים",
+ "items": "פרסומים",
+ "rename": "שינוי שם",
+ "icon": "סמל",
+ "photo": "תמונה או לוגו (לא חובה)",
+ "nophoto": "הסרת התמונה",
+ "extra": "מחיר, קישור, תקופת פרסום (לא חובה)",
+ "price": "מחיר",
+ "link2": "קישור",
+ "until2": "מוצג עד",
+ "untilB": "אחרי יום זה הפריט נעלם מעצמו. מתאים למודעות בתשלום.",
+ "isad": "מודעה בתשלום (יופיע \"מודעה\")",
+ "ed": "עריכה",
+ "hide": "הסתרה",
+ "show": "הצגה",
+ "hid": "מוסתר",
+ "until": "עד",
+ "ended": "הסתיים",
+ "sureall": "כל התוכן יימחק. בטוח?",
+ "badpic": "לא הצלחנו לפתוח את התמונה. נסו תמונה אחרת.",
+ "uploading": "מעלים את התמונה…",
+ "method": "מקור הזמנים",
+ "mtable": "לוח המסגדים, כפר קאסם וטייבה",
+ "mcalc": "חישוב אסטרונומי, הליגה המוסלמית העולמית"
 });
 {
-const REPO='wahebesaa-ai/wahebesaa-ai.github.io',API=`https://api.github.com/repos/${REPO}/contents/kafr-qasim/data/content.json`;
+const REPO='wahebesaa-ai/wahebesaa-ai.github.io',ROOT='kafr-qasim/',FILES=`https://api.github.com/repos/${REPO}/contents/`,API=FILES+ROOT+'data/content.json';
 const NEW=`https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent('Kafr Qasim admin')}&target_name=wahebesaa-ai&expires_in=365&contents=write`;
-let key=mem.get('admin.key',''),state=key?'loading':'login',posts=[],places=[],cfg={},atab='pub',editing=null,draft=mem.get('draft',{type:'news'});
-const reset=()=>{editing=null;draft={type:draft.type||'news'};mem.set('draft',draft)};
+let key=mem.get('admin.key',''),state=key?'loading':'login',posts=[],places=[],secs=[],cfg={},atab='pub',editing=null,draft=mem.get('draft',null),sdraft=null,file=null,busy=false;
+const blank=type=>({type}),reset=()=>{editing=null;file=null;draft=blank(draft?.type||'news');mem.set('draft',draft)};
 
 const headers=()=>({Authorization:'Bearer '+key,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
-const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0))),enc=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)};
-async function pull(){const x=await fetch(API+'?ref=main&t='+Date.now(),{headers:headers(),cache:'no-store'});if(!x.ok)throw Object.assign(Error(),{status:x.status});const j=await x.json();return{sha:j.sha,c:JSON.parse(dec(j.content))}}
-const use=c=>{posts=[...(c.posts||[])].sort((a,b)=>b.at-a.at);places=c.places||[];cfg=c.config||{};state='on'};
-// كل حفظ: منجيب آخر نسخة، منعدّل عليها، ومنرفعها. إذا تغيّرت بهاي اللحظة منعيد مرة وحدة.
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0))),b64=u=>{let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(o)};
+const fail=x=>Object.assign(Error(),{status:x.status});
+async function pull(){const x=await fetch(API+'?ref=main&t='+Date.now(),{headers:headers(),cache:'no-store'});if(!x.ok)throw fail(x);const j=await x.json(),c=JSON.parse(dec(j.content));for(const k of['posts','places','sections'])c[k]||=[];c.config||={};return{sha:j.sha,c}}
+const use=c=>{posts=[...c.posts].sort((a,b)=>b.at-a.at);places=c.places;secs=c.sections;cfg=c.config;state='on'};
+// كل حفظ: منجيب آخر نسخة، منعدّل عليها، ومنرفعها. إذا تغيّرت بهاي اللحظة منعيد.
 let chain=Promise.resolve();
-const commit=(change,message)=>chain=chain.catch(()=>{}).then(async()=>{for(let n=0;;n++){const{sha,c}=await pull();change(c);
- const x=await fetch(API,{method:'PUT',headers:headers(),body:JSON.stringify({message,sha,branch:'main',content:enc(JSON.stringify(c,null,1)+'\n')})});
- if(x.ok){use(c);return}if(x.status!==409||n)throw Object.assign(Error(),{status:x.status})}});
+const queue=f=>chain=chain.catch(()=>{}).then(f);
+const commit=(change,message)=>queue(async()=>{for(let n=0;;n++){const{sha,c}=await pull();change(c);
+ const x=await fetch(API,{method:'PUT',headers:headers(),body:JSON.stringify({message,sha,branch:'main',content:b64(new TextEncoder().encode(JSON.stringify(c,null,1)+'\n'))})});
+ if(x.ok){use(c);return}if(x.status!==409||n>1)throw fail(x)}});
+async function shrink(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const s=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+ return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error()),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+const upload=(blob,path)=>queue(async()=>{const content=b64(new Uint8Array(await blob.arrayBuffer()));for(let n=0;;n++){const x=await fetch(FILES+ROOT+path,{method:'PUT',headers:headers(),body:JSON.stringify({message:'صورة',branch:'main',content})});if(x.ok)return;if(x.status!==409||n>1)throw fail(x)}});
+const dropPhoto=p=>/^data\/img\/[\w.-]+$/.test(p||'')&&queue(async()=>{const x=await fetch(FILES+ROOT+p+'?ref=main&t='+Date.now(),{headers:headers(),cache:'no-store'});if(!x.ok)return;const{sha}=await x.json();await fetch(FILES+ROOT+p,{method:'DELETE',headers:headers(),body:JSON.stringify({message:'حذف صورة',sha,branch:'main'})})}).catch(()=>{});
 const put=(list,o)=>{const i=list.findIndex(x=>x.id===o.id);i<0?list.unshift(o):list[i]=o};
-const oops=e=>toast(t(e.status===401||e.status===403||e.status===404?'bad':'fail'));
+const oops=e=>toast(t([401,403,404].includes(e.status)?'bad':'fail')),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const find=id=>posts.find(x=>x.id===id)||places.find(x=>x.id===id);
 
-const mine=l=>l.map(p=>`<div class="row"><div><b>${esc(tx(p,'title'))}</b><small>${t(p.type==='places'?p.kind:p.type==='jobs'?'job1':'news1')}${p.check?` · ${t('check')}`:''}</small>${p.phone?`<small class="num" style="text-align:start">${esc(p.phone)}</small>`:''}</div>${p.check?`<button class="btn" data-okd="${esc(p.id)}" aria-label="${t('okd')}">${ico('ok')}</button>`:''}<button class="btn" data-edit="${esc(p.id)}">${t('edit').split(' ')[0]}</button><button class="btn danger" data-del="${esc(p.id)}">${t('del')}</button></div>`).join('')||`<p class="note">${t('nothing')}</p>`;
+const where=()=>[['news',t('news')],['plumbers',t('plumbers')],['places',t('directory')],...secs.map(s=>[s.id,tx(s,'title')])],whereName=p=>p.type==='places'?t(p.kind):where().find(x=>x[0]===p.type)?.[1]||'';
+const inp=(o,id,l,x='')=>`<label>${t(l)}<input id="d-${id}" data-f="${id}" value="${esc(o[id])}" ${x}></label>`;
+const picker=cur=>`<fieldset><legend>${t('icon')}</legend><div class="pick">${ICONS.map(k=>`<button type="button" data-icon="${k}" aria-label="${k}" aria-pressed="${cur===k}">${img(k)}</button>`).join('')}</div></fieldset>`;
+const item=p=>`<div class="row">${pic(p.type==='places'?p:{...p,icon:p.icon||BUILTIN[p.type]||secs.find(s=>s.id===p.type)?.icon})}<div><b>${esc(tx(p,'title'))}</b><small>${esc(whereName(p))}${p.check?` · ${t('check')}`:''}${p.hidden?` · ${t('hid')}`:''}${p.until?` · ${t(p.until<ymd()?'ended':'until')} <span class="num">${esc(p.until)}</span>`:''}</small>${p.phone?`<small><span class="num">${esc(p.phone)}</span></small>`:''}<div class="mini">${p.check?`<button class="btn main" data-okd="${esc(p.id)}">${t('okd')}</button>`:''}<button class="btn" data-edit="${esc(p.id)}">${t('ed')}</button><button class="btn" data-hide="${esc(p.id)}">${t(p.hidden?'show':'hide')}</button><button class="btn danger" data-del="${esc(p.id)}">${t('del')}</button></div></div></div>`;
+const list=l=>l.map(item).join('')||`<p class="note">${t('nothing')}</p>`;
 const A={
-pub(){const d=draft,f=(id,l,x='')=>`<label>${t(l)}<input id="d-${id}" data-f="${id}" value="${esc(d[id])}" ${x}></label>`,ty=d.type;
- return `<section style="margin-top:24px"><h2 style="margin-bottom:14px">${t(editing?'edit':'pub')}</h2><form id="pf">${editing?'':`<div class="chips" style="margin:0">${[['news','news1'],['jobs','job1'],['places','place1']].map(([k,l])=>`<button type="button" data-ty="${k}" aria-pressed="${ty===k}">${t(l)}</button>`).join('')}</div>`}
- ${ty==='places'?`<label>${t('kind')}<select id="d-kind" data-f="kind">${KINDS.slice(0,7).map(k=>`<option value="${k}"${d.kind===k?' selected':''}>${t(k)}</option>`).join('')}</select></label>`:''}
- ${f('title',ty==='places'?'name':'title','maxlength="140"')}<label>${t('body')}<textarea id="d-body" data-f="body" rows="4" maxlength="4000">${esc(d.body)}</textarea></label>
- ${ty!=='news'?`<div class="two">${f('phone','phone','type="tel" dir="ltr"')}${f('addr','addr')}</div>`:`<label class="check"><input id="d-urgent" type="checkbox" data-f="urgent"${d.urgent?' checked':''}>${t('markurgent')}</label>`}
- ${ty==='places'?`<label class="check"><input id="d-okd" type="checkbox" data-f="okd"${editing&&!d.okd&&d.check?'':' checked'}>${t('checkbox')}</label>`:''}
- <details${d.titleHe||d.bodyHe?' open':''}><summary style="padding:10px 0;font-weight:500">${t('heb')}</summary><div style="display:grid;gap:14px">${f('titleHe',ty==='places'?'name':'title','dir="rtl" lang="he"')}<label>${t('body')}<textarea id="d-bodyHe" data-f="bodyHe" rows="3" lang="he">${esc(d.bodyHe)}</textarea></label></div></details>
+pub(){if(!where().some(w=>w[0]===draft.type))draft.type='news';const d=draft,pl=d.type==='places',old=editing&&photo(d);
+ return `<section style="margin-top:24px"><h2 style="margin-bottom:14px">${t(editing?'edit':'pub')}</h2><form id="pf" novalidate><fieldset><legend>${t('where2')}</legend><div class="chips" style="margin:0">${where().map(([k,l])=>`<button type="button" data-ty="${esc(k)}" aria-pressed="${d.type===k}">${esc(l)}</button>`).join('')}${editing?'':`<button type="button" data-atab="secs">${t('newsec')}</button>`}</div></fieldset>
+ ${pl?`<label>${t('kind')}<select id="d-kind" data-f="kind">${KINDS.map(k=>`<option value="${k}"${d.kind===k?' selected':''}>${t(k)}</option>`).join('')}</select></label>`:''}
+ ${inp(d,'title',d.type==='news'?'title':'name','maxlength="140"')}<label>${t('body')}<textarea id="d-body" data-f="body" rows="4" maxlength="4000">${esc(d.body)}</textarea></label>
+ <div class="two">${inp(d,'phone','phone','type="tel" dir="ltr"')}${inp(d,'addr','addr')}</div>
+ <label>${t('photo')}<input id="d-file" type="file" accept="image/*"></label><div id="pv">${old?`<img class="big" style="margin:0" src="${old}" alt=""><button type="button" class="btn danger" data-nophoto style="margin-top:8px">${t('nophoto')}</button>`:''}</div>
+ ${d.type==='news'?`<label class="check"><input id="d-urgent" type="checkbox" data-f="urgent"${d.urgent?' checked':''}>${t('markurgent')}</label>`:picker(d.icon||(pl?KICON[d.kind||'food']:BUILTIN[d.type]||secs.find(s=>s.id===d.type)?.icon))}
+ <details${d.link||d.price||d.until||d.ad?' open':''}><summary>${t('extra')}</summary><div class="in2">${inp(d,'price','price','maxlength="40"')}${inp(d,'link','link2','type="url" dir="ltr" placeholder="https://"')}${inp(d,'until','until2','type="date"')}<p class="note" style="margin:-8px 0 0">${t('untilB')}</p><label class="check"><input id="d-ad" type="checkbox" data-f="ad"${d.ad?' checked':''}>${t('isad')}</label></div></details>
+ <details${d.titleHe||d.bodyHe||d.addrHe?' open':''}><summary>${t('heb')}</summary><div class="in2">${inp(d,'titleHe',d.type==='news'?'title':'name','lang="he"')}<label>${t('body')}<textarea id="d-bodyHe" data-f="bodyHe" rows="3" lang="he">${esc(d.bodyHe)}</textarea></label>${inp(d,'addrHe','addr','lang="he"')}</div></details>
  <div class="acts" style="margin:0"><button class="btn main" id="go">${t(editing?'save':'publish')}</button>${editing?`<button type="button" class="btn" data-cancel>${t('cancel')}</button>`:''}</div></form></section>`},
-posts:()=>`<section style="margin-top:14px">${mine(posts)}</section>`,
-places:()=>`<section style="margin-top:14px"><p class="note" style="margin:0">${places.some(p=>p.check)?t('tocheck'):t('done')}</p>${mine([...places].sort((a,b)=>!!b.check-!!a.check))}</section>`,
-prayer:()=>`<section style="margin-top:24px"><h2>${t('adj')}</h2><p class="note" style="margin:4px 0 14px">${t('adjb')}</p><form id="cf"><div class="six">${['fajr','dhuhr','asr','maghrib','isha'].map(k=>`<label>${t(k)} <span class="num" style="font-weight:400">${hm(prayerTimes(ymd(),cfg)[k])}</span><input id="c-${k}" type="number" min="-30" max="30" dir="ltr" value="${+cfg[k]||0}"></label>`).join('')}</div><label>${t('hijri')}<input id="c-hijri" type="number" min="-2" max="2" dir="ltr" value="${+cfg.hijri||0}"></label><div><button class="btn main">${t('save')}</button></div></form></section>`
+posts:()=>`<section style="margin-top:14px">${list(posts)}</section>`,
+places:()=>`<section style="margin-top:14px"><p class="note" style="margin:0">${places.some(p=>p.check)?t('tocheck'):t('done')}</p>${list([...places].sort((a,b)=>!!b.check-!!a.check))}</section>`,
+secs(){const s=sdraft||{icon:'star'},b=cfg.titles?.[s.builtin];
+ return `<section style="margin-top:24px"><h2 style="margin-bottom:6px">${s.builtin||s.id?t('edsec'):t('newsec')}</h2><p class="note" style="margin:0 0 14px">${s.builtin?'':t('secB')}</p><form id="sf"><div class="two"><label>${t('name')}<input id="s-title" maxlength="24" value="${esc(s.title)}"></label><label>${t('namehe')}<input id="s-titleHe" maxlength="24" lang="he" value="${esc(s.titleHe)}"></label></div>${s.builtin?'':`<label>${t('desc')}<input id="s-body" maxlength="120" value="${esc(s.body)}"></label>`+picker(s.icon)}<div class="acts" style="margin:0"><button class="btn main">${t(s.builtin||s.id?'save':'addsec')}</button>${s.builtin||s.id?`<button type="button" class="btn" data-scancel>${t('cancel')}</button>`:''}</div></form></section>
+ <section><h2>${t('allsec')}</h2>${secs.map(x=>`<div class="row">${img(x.icon)}<div><b>${esc(tx(x,'title'))}</b><small>${posts.filter(p=>p.type===x.id).length} ${t('items')}${x.hidden?` · ${t('hid')}`:''}</small><div class="mini"><button class="btn" data-sedit="${esc(x.id)}">${t('ed')}</button><button class="btn" data-shide="${esc(x.id)}">${t(x.hidden?'show':'hide')}</button><button class="btn danger" data-sdel="${esc(x.id)}">${t('del')}</button></div></div></div>`).join('')}${Object.keys(BUILTIN).map(k=>`<div class="row">${img(BUILTIN[k])}<div><b>${esc(cfg.titles?.[k]?.[lang]||t(k))}</b>${cfg.hide?.includes(k)?`<small>${t('hid')}</small>`:''}<div class="mini"><button class="btn" data-sedit="${k}">${t('rename')}</button>${k==='emergency'?'':`<button class="btn" data-shide="${k}">${t(cfg.hide?.includes(k)?'show':'hide')}</button>`}</div></div></div>`).join('')}</section>`},
+prayer:()=>`<section style="margin-top:24px"><h2>${t('adj')}</h2><form id="cf" style="margin-top:12px"><label>${t('method')}<select id="c-method"><option value="">${t('mtable')}</option><option value="calc"${cfg.method==='calc'?' selected':''}>${t('mcalc')}</option></select></label><p class="note" style="margin:0">${t('adjb')}</p><div class="six">${['fajr','dhuhr','asr','maghrib','isha'].map(k=>`<label>${t(k)} <span class="num" style="font-weight:400">${hm(prayerTimes(ymd(),cfg)[k])}</span><input id="c-${k}" type="number" min="-30" max="30" dir="ltr" value="${+cfg[k]||0}"></label>`).join('')}</div><label>${t('hijri')}<input id="c-hijri" type="number" min="-2" max="2" dir="ltr" value="${+cfg.hijri||0}"></label><div><button class="btn main">${t('save')}</button></div></form></section>`
 };
 
-function draw(){document.documentElement.lang=lang;document.documentElement.dir='rtl';
+function draw(){document.documentElement.lang=lang;document.documentElement.dir='rtl';draft||=blank('news');
  const n=places.filter(p=>p.check).length,H=`<header class="bar adm"><div class="wrap"><div class="top"><b>${t('admin')}</b>${langBtn()}</div><p>${t('adminSub')}</p></div></header>`;
  $('#view').innerHTML=H+'<div class="wrap">'+(state==='login'?`<section style="margin-top:24px"><h2>${t('ownT')}</h2><p style="margin-top:6px">${t('ownB')}</p><ol style="padding-inline-start:22px;margin:14px 0">${['s1','s2','s3','s4'].map(k=>`<li style="margin-bottom:8px">${t(k)}</li>`).join('')}</ol><p style="margin-bottom:20px"><a class="btn" href="${NEW}" target="_blank" rel="noopener">${t('mk')}</a></p><form id="lf"><label>${t('key')}<input id="key" type="password" dir="ltr" autocomplete="off" required></label><div><button class="btn main">${t('enter')}</button></div></form></section>`
  :state==='loading'?`<section><p class="empty">${t('loading')}</p></section>`
  :state==='net'?`<section><div class="empty"><p>${t('net')}</p><div class="acts"><button class="btn" data-again>${t('again')}</button><button class="btn" data-out>${t('out')}</button></div></div></section>`
- :`<div class="chips" style="margin-top:16px">${['pub','posts','places','prayer'].map(k=>`<button data-atab="${k}" aria-pressed="${atab===k}">${t('a_'+k)}${k==='places'&&n?` (${n})`:''}</button>`).join('')}</div>${A[atab]()}<div class="acts" style="margin-top:40px"><a class="btn" href="../">${t('view')}</a><button class="btn" data-out>${t('out')}</button></div>`)+'</div>'}
-async function start(){state='loading';draw();try{use((await pull()).c);mem.set('admin.key',key)}catch(e){if([401,403,404].includes(e.status)){key='';mem.set('admin.key','');state='login';draw();toast(t('bad'));return}state='net'}draw()}
+ :`<div class="chips" style="margin-top:16px">${['pub','posts','places','secs','prayer'].map(k=>`<button data-atab="${k}" aria-pressed="${atab===k}">${t('a_'+k)}${k==='places'&&n?` (${n})`:''}</button>`).join('')}</div>${A[atab]()}<div class="acts" style="margin-top:40px"><a class="btn" href="../">${t('view')}</a><button class="btn" data-out>${t('out')}</button></div>`)+'</div>';
+ if(file&&atab==='pub')preview()}
+const preview=()=>{const u=URL.createObjectURL(file);$('#pv').innerHTML=`<img class="big" style="margin:0" src="${u}" alt=""><button type="button" class="btn danger" data-nophoto style="margin-top:8px">${t('nophoto')}</button>`};
+async function start(){state='loading';draw();try{use((await pull()).c);mem.set('admin.key',key);if(draft.id){find(draft.id)?editing=draft.id:reset()}}catch(e){if([401,403,404].includes(e.status)){key='';mem.set('admin.key','');state='login';draw();toast(t('bad'));return}state='net'}draw()}
+// بنعيد الرسم بس إذا ضل بنفس الصفحة، عشان ما نمسح إشي عم ينكتب
+async function save(b,change,message,done){const at=atab;b.disabled=true;try{await commit(change,message);if(atab===at&&at!=='pub')draw();toast(done);return true}catch(x){b.disabled=false;oops(x);return false}}
+const confirmed=(b,txt)=>{const d=b.dataset;if(d.ok)return true;d.ok=1;const was=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.isConnected&&!b.disabled){delete d.ok;b.textContent=was}},5000);return false};
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('lang'in d){lang=lang==='ar'?'he':'ar';mem.set('lang',lang);draw()}
  else if('again'in d)start();
  else if('out'in d){key='';mem.set('admin.key','');state='login';draw()}
- else if(d.atab){atab=d.atab;draw()}
- else if(d.ty){draft={...draft,type:d.ty,kind:undefined};mem.set('draft',draft);draw()}
+ else if(d.atab){atab=d.atab;sdraft=null;draw()}
+ else if(d.ty){draft={...draft,type:d.ty};delete draft.icon;mem.set('draft',draft);draw()}
+ else if(d.icon){(atab==='secs'?(sdraft||=grab()):draft).icon=d.icon;if(atab==='pub')mem.set('draft',draft);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else if('nophoto'in d){file=null;delete draft.photo;mem.set('draft',draft);$('#pv').innerHTML='';$('#d-file').value=''}
  else if('cancel'in d){reset();draw()}
- else if(d.edit){const p=[...posts,...places].find(x=>x.id===d.edit);if(p){editing=p.id;atab='pub';draft={...p};mem.set('draft',draft);draw();scrollTo(0,0)}}
- else if(d.okd){b.disabled=true;try{await commit(c=>{const p=c.places.find(x=>x.id===d.okd);if(p)delete p.check},'تأكيد رقم');if(atab==='places')draw();toast(t('confirmed'))}catch(x){b.disabled=false;oops(x)}}
- else if(d.del){if(!d.ok){d.ok=1;b.textContent=t('sure');setTimeout(()=>{if(b.isConnected&&!b.disabled){delete d.ok;b.textContent=t('del')}},4000);return}
-  b.disabled=true;try{await commit(c=>{for(const k of['posts','places'])c[k]=c[k].filter(x=>x.id!==d.del)},'حذف');if(editing===d.del)reset();if(atab!=='pub')draw();toast(t('deleted'))}catch(x){b.disabled=false;oops(x)}}
+ else if('scancel'in d){sdraft=null;draw()}
+ else if(d.edit){const p=find(d.edit);if(p){editing=p.id;file=null;atab='pub';draft={...p};mem.set('draft',draft);draw();scrollTo(0,0)}}
+ else if(d.okd)save(b,c=>{const p=c.places.find(x=>x.id===d.okd);if(p)delete p.check},'تأكيد رقم',t('confirmed'));
+ else if(d.hide){const h=!find(d.hide)?.hidden;save(b,c=>{const p=[...c.posts,...c.places].find(x=>x.id===d.hide);if(p){if(h)p.hidden=true;else delete p.hidden}},h?'إخفاء':'إظهار',t('saved'))}
+ else if(d.del){if(!confirmed(b,t('sure')))return;const p=find(d.del);if(await save(b,c=>{for(const k of['posts','places'])c[k]=c[k].filter(x=>x.id!==d.del)},'حذف',t('deleted'))){dropPhoto(p?.photo);if(editing===d.del)reset()}}
+ else if(d.sedit){const s=secs.find(x=>x.id===d.sedit);sdraft=s?{...s}:{builtin:d.sedit,title:cfg.titles?.[d.sedit]?.ar||T.ar[d.sedit],titleHe:cfg.titles?.[d.sedit]?.he||T.he[d.sedit]};draw();scrollTo(0,0)}
+ else if(d.shide){const s=secs.find(x=>x.id===d.shide),h=s?!s.hidden:!cfg.hide?.includes(d.shide);save(b,c=>{const x=c.sections.find(x=>x.id===d.shide);if(x){if(h)x.hidden=true;else delete x.hidden}else c.config.hide=[...(c.config.hide||[]).filter(k=>k!==d.shide),...(h?[d.shide]:[])]},h?'إخفاء قسم':'إظهار قسم',t('saved'))}
+ else if(d.sdel){const gone=posts.filter(p=>p.type===d.sdel);if(!confirmed(b,gone.length?t('sureall'):t('sure')))return;if(await save(b,c=>{c.sections=c.sections.filter(x=>x.id!==d.sdel);c.posts=c.posts.filter(x=>x.type!==d.sdel)},'حذف قسم',t('deleted'))){gone.forEach(p=>dropPhoto(p.photo));if(gone.some(p=>p.id===editing)||draft.type===d.sdel){reset();draft.type='news'}}}
 });
-document.addEventListener('input',e=>{const x=e.target;if(x.dataset.f){draft[x.dataset.f]=x.type==='checkbox'?x.checked:x.value;mem.set('draft',draft)}});
+const grab=()=>({icon:'star',title:$('#s-title').value,titleHe:$('#s-titleHe').value,body:$('#s-body')?.value});
+document.addEventListener('input',e=>{const x=e.target;if(x.dataset.f){draft[x.dataset.f]=x.type==='checkbox'?x.checked:x.value;mem.set('draft',draft)}else if(x.id?.startsWith('s-')){sdraft||=grab();sdraft[x.id.slice(2)]=x.value}});
+document.addEventListener('change',e=>{const x=e.target;if(x.id==='d-file'&&x.files[0]){file=x.files[0];preview()}else if(x.id==='d-kind'&&!draft.icon){draft.kind=x.value;x.closest('form').querySelectorAll('[data-icon]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.icon===KICON[x.value]))}});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
  if(f.id==='lf'){key=$('#key').value.trim();if(key)start();return}
- const b=$('button.main',f);
- if(f.id==='cf'){const o={};for(const k of['fajr','dhuhr','asr','maghrib','isha','hijri'])o[k]=Math.trunc(+$('#c-'+k).value)||0;b.disabled=true;
-  try{await commit(c=>{c.config=o},'ضبط أوقات الصلاة');if(atab==='prayer')draw();toast(t('saved')+'. '+t('soon'))}catch(x){b.disabled=false;oops(x)}return}
- const d=draft,o={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:d.type,at:editing?d.at:Date.now()};
- for(const k of['title','titleHe','body','bodyHe'])if(d[k]?.trim())o[k]=d[k].trim();
+ const b=$('button.main',f);if(b.disabled)return;
+ if(f.id==='cf'){const o={};for(const k of['fajr','dhuhr','asr','maghrib','isha','hijri'])o[k]=Math.trunc(+$('#c-'+k).value)||0;const m=$('#c-method').value;
+  save(b,c=>{c.config={...c.config,...o};if(m)c.config.method=m;else delete c.config.method},'ضبط أوقات الصلاة',t('saved')+'. '+t('soon'));return}
+ if(f.id==='sf'){const s=sdraft||grab(),ar=(s.title||'').trim(),he=(s.titleHe||'').trim();if(!ar&&!he){toast(t('need'));$('#s-title').focus();return}
+  if(await save(b,c=>{if(s.builtin){c.config.titles={...c.config.titles,[s.builtin]:{...(ar?{ar}:{}),...(he?{he}:{})}};return}
+   const old=c.sections.find(x=>x.id===s.id),o={...old,id:s.id||(s.id='x'+newId()),icon:s.icon||'star',...(ar?{title:ar}:{}),...(he?{titleHe:he}:{}),...(s.body?.trim()?{body:s.body.trim()}:{})};if(!ar)delete o.title;if(!he)delete o.titleHe;if(!s.body?.trim())delete o.body;const i=c.sections.findIndex(x=>x.id===o.id);i<0?c.sections.push(o):c.sections[i]=o},'قسم: '+(ar||he),t('saved')+'. '+t('soon'))){sdraft=null;if(atab==='secs')draw()}return}
+ const d=draft,was=editing,old=was?find(was):null,o={...old,id:was||newId(),type:d.type,at:old?.at||Date.now()};
+ for(const k of['title','titleHe','body','bodyHe','phone','addr','addrHe','price','link','until','photo','icon']){const v=typeof d[k]==='string'?d[k].trim():'';if(v)o[k]=v;else delete o[k]}
  if(!o.title&&!o.titleHe){toast(t('need'));$('#d-title').focus();return}
- if($('#d-kind'))o.kind=$('#d-kind').value;
- if(d.type!=='news'){for(const k of['phone','addr'])if(d[k]?.trim())o[k]=d[k].trim()}else if(d.urgent)o.urgent=true;
- if($('#d-okd')&&!$('#d-okd').checked)o.check=true;
- const was=editing;b.disabled=true;
- try{await commit(c=>put(d.type==='places'?c.places:c.posts,o),(was?'تعديل: ':'نشر: ')+(o.title||o.titleHe));reset();if(atab==='pub')draw();toast(t(was?'saved':'published')+'. '+t('soon'))}catch(x){b.disabled=false;oops(x)}});
-if(draft.id)editing=draft.id;
+ if(o.link&&!/^https?:\/\//i.test(o.link))o.link='https://'+o.link;if(o.link)o.link=o.link.replace(/^http:/i,'https:');
+ for(const k of['urgent','ad']){if(d[k])o[k]=true;else delete o[k]}
+ if(o.type==='places')o.kind=$('#d-kind').value;else{delete o.kind;delete o.check}if(o.type!=='news')delete o.urgent;else delete o.icon;
+ b.disabled=true;const pic=file;let up=null;
+ try{if(pic){let blob;try{blob=await shrink(pic)}catch{toast(t('badpic'));b.disabled=false;return}up='data/img/'+newId()+'.jpg';toast(t('uploading'));await upload(blob,up);o.photo=up}
+  await commit(c=>{for(const k of['posts','places'])if((k==='places')!==(o.type==='places'))c[k]=c[k].filter(x=>x.id!==o.id);put(o.type==='places'?c.places:c.posts,o)},(was?'تعديل: ':'نشر: ')+(o.title||o.titleHe));
+  if(old?.photo&&old.photo!==o.photo)dropPhoto(old.photo);reset();if(atab==='pub'){draw();scrollTo(0,0)}toast(t(was?'saved':'published')+'. '+t('soon'))}
+ catch(x){if(up)dropPhoto(up);b.disabled=false;oops(x)}});
 key?start():draw();
 }
