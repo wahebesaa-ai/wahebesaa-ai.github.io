@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.0.2</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.1.0</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -3097,9 +3097,14 @@ var HD = (function () {
   }
   function store() {
     if (!w || w.kcal < 0.5) return;
-    var a = moves(), i = a.map(function (x) { return x.sid; }).indexOf(w.sid);
-    var rec = { sid: w.sid, t: w.name, km: +kmFromSteps(w.steps).toFixed(2), steps: w.steps, min: Math.round(w.sec / 6) / 10, kcal: Math.round(w.kcal), at: Date.now() };
-    if (i < 0) a.push(rec); else a[i] = rec;
+    var a = moves();
+    Object.keys(w.parts).forEach(function (lbl) {   // one record per kind of movement: fast walk, slow walk, exercises...
+      var p = w.parts[lbl], sid = w.sid + '|' + lbl;
+      if (p.kcal < 0.5) return;
+      var rec = { sid: sid, t: lbl, km: +kmFromSteps(p.steps).toFixed(2), steps: p.steps, min: Math.round(p.sec / 6) / 10, kcal: Math.round(p.kcal), at: Date.now() };
+      var i = a.map(function (x) { return x.sid; }).indexOf(sid);
+      if (i < 0) a.push(rec); else a[i] = rec;
+    });
     HD.set(moveKey(), a); w.saved = w.sec; render();
   }
   function show(list) {
@@ -3111,7 +3116,7 @@ var HD = (function () {
   window.dmPlayer = {
     show: show,
     go: function (name) {            // called from the button tap, as iPhone requires for motion access
-      if (!w) w = { sid: Date.now(), kcal: 0, sec: 0, steps: 0, mag: 0, at: 0, saved: 0, foot: false };
+      if (!w) w = { sid: Date.now(), kcal: 0, sec: 0, steps: 0, mag: 0, at: 0, saved: 0, foot: false, parts: {} };
       w.name = name;
       if (!w.asked && typeof DeviceMotionEvent !== 'undefined') {
         w.asked = true;
@@ -3124,7 +3129,14 @@ var HD = (function () {
       if (!w) return;
       w.foot = !!list[i] && (list[i].f === 'walk' || list[i].f === 'run');
       var moving = !!w.moveAt && Date.now() - w.moveAt < 1500; // no movement, no calories
-      while (dt > 0 && i < list.length) { var u = Math.min(dt, left); if (moving) w.kcal += window.dmBurn(list[i], u); w.sec += u; dt -= u; i++; left = list[i] ? list[i].s : 0; }
+      var ds = w.steps - (w.seen || 0); w.seen = w.steps;
+      while (dt > 0 && i < list.length) {
+        var u = Math.min(dt, left), lbl = list[i].n || list[i].f, p = w.parts[lbl] || (w.parts[lbl] = { kcal: 0, sec: 0, steps: 0 });
+        if (moving) { var k = window.dmBurn(list[i], u); w.kcal += k; p.kcal += k; }
+        p.sec += u; w.sec += u; dt -= u; i++; left = list[i] ? list[i].s : 0;
+      }
+      var cb = list[Math.min(i, list.length - 1)];
+      if (ds > 0 && cb && (cb.f === 'walk' || cb.f === 'run')) { var q = w.parts[cb.n || cb.f] || (w.parts[cb.n || cb.f] = { kcal: 0, sec: 0, steps: 0 }); q.steps += ds; }
       if (w.sec - w.saved >= 5) store();
     },
     pause: function () { if (w) w.foot = false; store(); },
