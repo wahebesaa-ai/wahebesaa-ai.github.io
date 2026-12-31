@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.1</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.2</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2925,7 +2925,7 @@ var HD = (function () {
         '<div class="gsub"><span>مشيت ' + km.toFixed(2) + ' كم</span><span>باقي تحرق: <b>' + Math.max(0, z - o) + '</b></span></div></div>' +
 
       '<div class="slots">' + SLOT_LIST.map(function (s) { return '<button type="button" data-slot="' + s[0] + '" aria-pressed="' + (slot === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="row2" style="margin-top:14px"><button class="cam" id="dm-cam">📷 صوّر ' + SLOT_NAME[slot] + '</button>' +
+      '<div class="row2" style="margin-top:14px"><button class="cam" id="dm-cam">📷 صوّر أي شي وأحسب سعراته</button>' +
         '<button class="ped" id="dm-go">ابدأ التمرين</button></div>' +
 
 
@@ -3194,6 +3194,7 @@ var HD = (function () {
 #dm details.logbox>ul.list{padding:0 12px 12px}
 #dm ul.list li button:active{transform:scale(.9)}
 #dm .found{display:none!important}
+#dm .slots{display:none!important}
 #app .card{border-radius:24px;border:1px solid #ffffff12;box-shadow:0 18px 40px -24px #000}
 
 :root:root:root{--bg:#060b18;--surface:rgba(255,255,255,.06);--ink:#eef6f4;--muted:#94a3b8;--line:rgba(255,255,255,.10);--accent:#2dd4bf;--accent-ink:#06121f;--accent-soft:rgba(45,212,191,.14)}
