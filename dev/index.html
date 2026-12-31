@@ -3089,9 +3089,10 @@ var HD = (function () {
   // ---- workout player: live calories, steps and km, saved as it runs ----
   var w = null, lock = null;
   function onMotion(e) {
-    var a = e.accelerationIncludingGravity; if (!a || !w || !w.foot) return;
+    var a = e.accelerationIncludingGravity; if (!a || !w) return;
     var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z), now = Date.now();
-    if (mag > 12 && w.mag <= 12 && now - w.at > 300) { w.steps++; w.at = now; }
+    if (Math.abs(mag - 9.8) > 1.2) w.moveAt = now;
+    if (w.foot && mag > 12 && w.mag <= 12 && now - w.at > 300) { w.steps++; w.at = now; }
     w.mag = mag;
   }
   function store() {
@@ -3104,7 +3105,7 @@ var HD = (function () {
   function show(list) {
     var b = $('pl-burn'); if (!b) return;
     var all = Math.round(list.reduce(function (t, s) { return t + window.dmBurn(s, s.s); }, 0));
-    b.innerHTML = '<b>🔥 ' + (w ? w.kcal : 0).toFixed(1) + '</b> سعرة حرقتها<small>التمرين كامل بيحرق حوالي ' + all + ' سعرة' +
+    b.innerHTML = '<b>🔥 ' + (w ? w.kcal : 0).toFixed(1) + '</b> سعرة حرقتها<small>الخطة كاملة لو تتحرك طول الوقت: حوالي ' + all + ' سعرة' +
       (w && w.steps ? '<br>👟 ' + w.steps + ' خطوة · ' + kmFromSteps(w.steps).toFixed(2) + ' كم' : '') + '</small>';
   }
   window.dmPlayer = {
@@ -3122,7 +3123,8 @@ var HD = (function () {
     tick: function (list, i, left, dt) {
       if (!w) return;
       w.foot = !!list[i] && (list[i].f === 'walk' || list[i].f === 'run');
-      while (dt > 0 && i < list.length) { var u = Math.min(dt, left); w.kcal += window.dmBurn(list[i], u); w.sec += u; dt -= u; i++; left = list[i] ? list[i].s : 0; }
+      var moving = !!w.moveAt && Date.now() - w.moveAt < 3000; // no movement, no calories
+      while (dt > 0 && i < list.length) { var u = Math.min(dt, left); if (moving) w.kcal += window.dmBurn(list[i], u); w.sec += u; dt -= u; i++; left = list[i] ? list[i].s : 0; }
       if (w.sec - w.saved >= 5) store();
     },
     pause: function () { if (w) w.foot = false; store(); },
