@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.1.0</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.3</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2924,17 +2924,18 @@ var HD = (function () {
         '<div class="gsub"><span>مشيت ' + km.toFixed(2) + ' كم</span><span>باقي تحرق: <b>' + Math.max(0, z - o) + '</b></span></div></div>' +
 
       '<div class="slots">' + SLOT_LIST.map(function (s) { return '<button type="button" data-slot="' + s[0] + '" aria-pressed="' + (slot === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="row2" style="margin-top:14px"><button class="cam" id="dm-cam">📷 صوّر ' + SLOT_NAME[slot] + '</button>' +
+      '<div class="row2" style="margin-top:14px"><button class="cam" id="dm-cam">📷 صوّر أي شي وأحسب سعراته</button>' +
         '<button class="ped" id="dm-go">ابدأ التمرين</button></div>' +
 
 
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
-      (eaten().length ? '<ul class="list">' + eaten().map(function (x, n) {
+      '<div class="quickadd"><input id="qa-name" placeholder="اسم أي مشروب أو أكل" maxlength="40"><input id="qa-kcal" type="number" inputmode="numeric" placeholder="سعرات" min="1"><button type="button" id="qa-go">أضف</button></div>' +
+      (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
         return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-del-eat="' + n + '">حذف</button></span></li>';
-      }).join('') + '</ul>' : '') +
-      (moves().length ? '<ul class="list">' + moves().map(function (x, n) {
+      }).join('') + '</ul></details>' : '') +
+      (moves().length ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
-      }).join('') + '</ul>' : '') +
+      }).join('') + '</ul></details>' : '') +
 
       '<button class="fold" id="dm-man-t">' + (showManual ? '▾ إخفاء التسجيل اليدوي' : '▸ سجّل مشي يدوي (كم أو دقائق)') + '</button>' +
       (showManual ? '<div class="row"><input type="number" id="dm-km" min="0" step="0.1" inputmode="decimal" placeholder="كيلومتر"><button id="dm-add-km">سجّل</button></div>' +
@@ -3158,6 +3159,118 @@ var HD = (function () {
   document.addEventListener('visibilitychange', function () { if (document.hidden) store(); else render(); });
   render();
   setInterval(function () { if (!pend && !showManual && !reading && !document.hidden) render(); }, 3000);
+})();
+</script>
+<style id="dev-look">
+#pl-time{font-size:clamp(3.2rem,16vw,4.6rem);font-weight:900;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 34px #5eead4aa}
+#pl-name{background:linear-gradient(90deg,#5eead4,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+#pl-burn{background:linear-gradient(135deg,#0f766e,#14b8a6 55%,#f59e0b);color:#fff;border-radius:24px;padding:14px 16px;margin:10px 0;box-shadow:0 18px 40px -16px #0f766eaa,inset 0 1px 0 #ffffff33}
+#pl-burn b{font-size:2.3rem;background:linear-gradient(90deg,#fff7d6,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pl-burn small{color:#ecfeff!important}
+.fig{animation:dmfloat 4.5s ease-in-out infinite;filter:drop-shadow(0 14px 22px #14b8a666)}
+@keyframes dmfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.bar{height:12px;border-radius:99px;background:#ffffff18;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#f59e0b,#f43f5e);box-shadow:0 0 16px #f59e0bcc;transition:width .6s ease}
+#pl-go{border:0;border-radius:18px;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;font-weight:800;box-shadow:0 12px 26px -10px #14b8a6;transition:transform .15s}
+#pl-go:active,#pl-next:active{transform:scale(.96)}
+#pl-next{border-radius:18px;font-weight:700}
+#dm .card,#dm .ped,#dm .list li{border-radius:18px}
+#dm button{border-radius:14px;transition:transform .15s,box-shadow .2s}
+#dm button:active{transform:scale(.97)}
+#dm .list li{background:linear-gradient(135deg,#ffffff0d,#ffffff05);border:1px solid #ffffff14;padding:10px 12px;margin:6px 0;backdrop-filter:blur(6px)}
+#dm .pbar{border-radius:99px;overflow:hidden;height:10px}
+#dm .pbar i{background:linear-gradient(90deg,#14b8a6,#22d3ee)}
+#dm .pbar i.burn{background:linear-gradient(90deg,#f59e0b,#f43f5e)}
+#dm ul.list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+#dm ul.list li{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border:0;border-radius:20px;background:linear-gradient(135deg,#14b8a626,#f59e0b12);box-shadow:inset 0 0 0 1px #ffffff14,0 10px 24px -18px #000}
+#dm ul.list li > span:first-child{flex:1;min-width:0;font-weight:700;font-size:.95rem;line-height:1.35}
+#dm ul.list li > span:last-child{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 12px;border-radius:99px;background:#f59e0b24;color:#fbbf24;font-weight:900;font-size:.98rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dm ul.list li button{width:30px;height:30px;min-height:30px;border-radius:50%;padding:0;margin:0;background:#ffffff1a;color:#fca5a5;font-size:.8rem;line-height:1}
+#dm details.logbox{margin:10px 0;border-radius:20px;background:linear-gradient(135deg,#14b8a61a,#f59e0b0d);box-shadow:inset 0 0 0 1px #ffffff14;overflow:hidden}
+#dm details.logbox>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:.95rem;display:flex;justify-content:space-between;align-items:center}
+#dm details.logbox>summary::-webkit-details-marker{display:none}
+#dm details.logbox>summary::after{content:'▾';font-size:1.1rem;opacity:.7;transition:transform .2s}
+#dm details.logbox[open]>summary::after{transform:rotate(180deg)}
+#dm details.logbox>ul.list{padding:0 12px 12px}
+#dm ul.list li button:active{transform:scale(.9)}
+#dm .found{display:none!important}
+#dm .slots{display:none!important}
+#dm .quickadd{display:flex;gap:8px;align-items:center;margin:12px 0}#dm .quickadd input{flex:1;min-width:0;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#eef6f4;font-size:1rem}#dm .quickadd input#qa-kcal{flex:0 0 96px}#dm .quickadd button{border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;border:0;font-weight:800}
+#app .card{border-radius:24px;border:1px solid #ffffff12;box-shadow:0 18px 40px -24px #000}
+
+:root:root:root{--bg:#060b18;--surface:rgba(255,255,255,.06);--ink:#eef6f4;--muted:#94a3b8;--line:rgba(255,255,255,.10);--accent:#2dd4bf;--accent-ink:#06121f;--accent-soft:rgba(45,212,191,.14)}
+body{background:radial-gradient(circle at 85% -5%,#0e4f5788,transparent 55%),radial-gradient(circle at 0% 100%,#7c2d1233,transparent 50%),#060b18!important;color:var(--ink)}
+.card,#app .card,#dm .dm-card{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:24px!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 40px -24px #000!important}
+button.primary,.primary{background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important;color:#fff!important;border:0!important;box-shadow:0 12px 24px -12px #14b8a6}
+nav.tabs{background:rgba(10,18,34,.85)!important;border:1px solid rgba(255,255,255,.12)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -14px #000!important}
+nav.tabs button[aria-current=page]{background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important;color:#fff!important}
+input,select,textarea{background:rgba(255,255,255,.06)!important;color:var(--ink)!important;border-color:rgba(255,255,255,.12)!important}
+#pl-time{background:linear-gradient(180deg,#ffffff,#7ff0e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero,.hero *{color:#fff!important;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.scene-foot{background:rgba(6,11,24,.82)!important;color:#fff!important;text-shadow:none!important;border-radius:0 0 24px 24px}
+#now-card .slots button,.slots button{background:rgba(255,255,255,.07)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.14)!important}
+#now-card .slots [aria-pressed=true]{background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important;color:#fff!important}
+#dm .gtop,#dm .gtop *,.stat,#now-card .stat,#dm .net{background-color:rgba(255,255,255,.06)!important}
+#dm .gtop,#dm .gtop *{color:var(--ink)!important}
+#dm .gtop .num s,#dm .gsub,#dm .mut,#dm small{color:var(--muted)!important}
+#dm .fold,#dm .mut{color:var(--muted)!important}
+#dm .gtop .num{color:#fff!important;text-shadow:0 0 18px #2dd4bf66}
+#dm .pbar,#dm .bar,.bar,#dm .gtop .bar{background:rgba(255,255,255,.10)!important}
+#dm .gtop .num s,#dm .gtop .num em,#dm .gtop .num span{background:transparent!important}
+#dm .gtop .num b{color:#5eead4!important}
+.move,.tip{color:var(--ink)!important;background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;opacity:1!important}
+.rain{display:none!important}
+nav.tabs button{font-size:.8rem!important}
+button[data-dm="edit"]{display:none!important}
+.streak{background:rgba(6,11,24,.78)!important;color:#eef6f4!important;border:1px solid rgba(255,255,255,.14)!important}
+.streak *{color:#eef6f4!important}
+</style>
+<script>
+(function () {
+  // Dev: dark glass theme follows the app's own theme button (dark, light, or automatic from the phone).
+  var look = document.getElementById('dev-look'), root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function isDark() { var a = root.getAttribute('data-theme'); return a === 'dark' || (!a && mq.matches); }
+  function lum(c) { var m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(',').map(Number); if ((p[3] === undefined ? 1 : p[3]) < 0.5) return null; return (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255; }
+  var raf = 0;
+  function fix() {
+    raf = 0;
+    if (!isDark()) return;
+    var els = document.querySelectorAll('#app *, #dm *, nav.tabs *');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest('#scene') || el.closest('svg')) continue;
+      var L = lum(getComputedStyle(el).backgroundColor);
+      if (L !== null && L > 0.6) {
+        el.dataset.dk = '1';
+        el.style.setProperty('background-color', 'rgba(255,255,255,.07)', 'important');
+        el.style.setProperty('color', '#eef6f4', 'important');
+        el.style.setProperty('border-color', 'rgba(255,255,255,.14)', 'important');
+      }
+    }
+  }
+  function go() { if (!raf) raf = requestAnimationFrame(fix); }
+  function sync() {
+    var d = isDark();
+    if (look) look.disabled = !d;
+    if (!d) document.querySelectorAll('[data-dk]').forEach(function (el) {
+      el.style.removeProperty('background-color'); el.style.removeProperty('color'); el.style.removeProperty('border-color'); delete el.dataset.dk;
+    });
+    go();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#qa-go'); if (!b) return;
+    var n = (document.getElementById('qa-name').value || '').trim(), k = +document.getElementById('qa-kcal').value;
+    if (!n || !(k > 0)) return;
+    var key = 'hd-eat-' + HD.ymd(new Date()), a = HD.get(key, []) || [], h = new Date().getHours();
+    var slot = h < 11 ? 'breakfast' : h < 16 ? 'lunch' : h < 21 ? 'dinner' : 'snack';
+    a.push({ id: 'x' + Date.now(), slot: slot, t: n, kcal: Math.round(k), items: [{ name: n, kcal: Math.round(k), q: 1 }], at: Date.now() });
+    HD.set(key, a); setTimeout(function () { location.reload(); }, 150);
+  });
+  new MutationObserver(go).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  sync();
 })();
 </script>
 </body>
