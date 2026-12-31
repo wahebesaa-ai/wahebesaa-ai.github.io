@@ -10,15 +10,94 @@ const telHref=n=>'tel:'+String(n).replace(/[^\d*+#]/g,'').replace(/#/g,'%23'),wa
 const callBtn=n=>`<a class="call" href="${esc(telHref(n))}" aria-label="${t('call')} ${esc(n)}">${ico('phone')}<span class="num">${esc(n)}</span></a>`;
 const pname=(k,day)=>k==='dhuhr'&&new Date(day+'T12:00:00Z').getUTCDay()===5?t('jumua'):t(k);
 let tm;const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2600)};
-const langBtn=()=>`<button class="lang" data-lang lang="${lang==='ar'?'he':'ar'}">${t('other')}</button>`;
+const li=k=>`<span class="li"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||LI.star}</svg></span>`;
+const langBtn=()=>`<button class="lang" data-look aria-label="${t('look')}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${LI.auto}</svg></button><button class="lang" data-lang lang="${lang==='ar'?'he':'ar'}">${t('other')}</button>`;
+// المظهر: فاتح أو داكن ولون التطبيق، محفوظ على تلفون كل واحد
+Object.assign(T.ar,{look:'المظهر والألوان',m_:'تلقائي',m_light:'فاتح',m_dark:'داكن',accent:'لون التطبيق',okclose:'تمام',c_:'كحلي',c_petrol:'بترولي',c_olive:'زيتوني',c_wine:'عنابي',c_brown:'بني'});
+Object.assign(T.he,{look:'מראה וצבעים',m_:'אוטומטי',m_light:'בהיר',m_dark:'כהה',accent:'צבע האפליקציה',okclose:'סיום',c_:'כחול כהה',c_petrol:'פטרול',c_olive:'זית',c_wine:'בורדו',c_brown:'חום'});
+const lookNow=()=>({mode:'',acc:'',...mem.get('look',{})});
+function applyLook(){const l=lookNow(),e=document.documentElement;e.dataset.theme=l.mode;e.dataset.acc=l.acc;const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor}
+function lookSheet(){let d=$('#look');if(!d){d=document.createElement('dialog');d.id='look';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('button');if(!b)return;if('close'in b.dataset){d.close();return}const l=lookNow();if('mode'in b.dataset)l.mode=b.dataset.mode;else if('acc'in b.dataset)l.acc=b.dataset.acc;mem.set('look',l);applyLook();fill()})}
+ const fill=()=>{const l=lookNow();d.innerHTML=`<h2>${t('look')}</h2><div class="modes">${[['','auto'],['light','sun'],['dark','moon']].map(([m,i])=>`<button data-mode="${m}" aria-pressed="${l.mode===m}">${li(i)}${t('m_'+m)}</button>`).join('')}</div><h3>${t('accent')}</h3><div class="accs">${['','petrol','olive','wine','brown'].map(c=>`<button data-acc="${c}" aria-pressed="${l.acc===c}"><i data-acc="${c}"></i>${t('c_'+c)}</button>`).join('')}</div><button class="btn main" data-close>${t('okclose')}</button>`};fill();d.showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-look]'))lookSheet()});
+applyLook();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyLook);
 const KINDS=['food','shop','garage','health','pharmacy','school','service','transport','city'];
 const KICON={food:'plate',shop:'shop',garage:'car',health:'hospital',pharmacy:'pill',school:'school',service:'bank',transport:'bus',city:'city'};
-const BUILTIN={news:'news',plumbers:'worker',directory:'directory',prayer:'mosque',qibla:'kaaba',report:'megaphone',emergency:'siren',history:'scroll'};
+const BUILTIN={news:'news',plumbers:'briefcase',directory:'directory',prayer:'mosque',qibla:'kaaba',report:'megaphone',emergency:'siren',history:'scroll'};
 const ICONS='worker saw hammer snow window truck plant tv chair ladder chain burger wrap burrito pizza falafel sushi coffee chicken steak icecream bread pasta pot cooking drink salad cake plate grapes books cart shop shirt dress shoe mobile laptop gem barber beauty flowers gift sofa car wheel fuel electric plug light wrench tools toolbox water brick paint house key tooth hospital doctor pill school backpack bank money post bus city phone mosque kaaba ball paw broom megaphone news calendar camera heart baby siren scroll directory briefcase star info'.split(' ');
 const BASE=location.pathname.includes('/admin/')?'../':'',img=(k,c='')=>`<img class="i3 ${c}" src="${BASE}icons/i/${ICONS.includes(k)?k:'star'}.webp" alt="" width="56" height="56">`;
 const photo=p=>/^data\/img\/[\w.-]+$/.test(p.photo||'')?BASE+p.photo:'';
 const pic=p=>photo(p)?`<img class="i3 ph" src="${photo(p)}" alt="" loading="lazy">`:img(p.icon||KICON[p.kind]||'star');
 const live=p=>!p.hidden&&(!p.until||p.until>=ymd());
-// آخر خانة: كلمات بيكتبها الناس لما يدوّروا على مشكلة
-const TRADES=[['plumber','سباك','אינסטלטור','wrench','سباكة مي ميه ماء تسريب حنفية مجاري انسداد حمام سخان بويلر מים נזילה סתימה ברז דוד'],['electric','كهربائي','חשמלאי','electric','كهربا كهرباء ضو اضاءة قصر فيوز لوحة חשמל תאורה קצר'],['paint','دهّان','צבעי','paint','دهان بويا طلاء رطوبة צבע רטיבות'],['build','بنّا','בנאי','brick','بناء باطون ترميم عمار שיפוצים בנייה'],['tiles','بلّاط','רצף','tools','بلاط سيراميك قصارة ריצוף קרמיקה'],['wood','نجّار','נגר','saw','خشب مطبخ خزانة باب נגרות מטבח ארון'],['metal','حدّاد','מסגר','hammer','حديد درابزين بوابة لحام מסגרות שער ברזל'],['alu','ألمنيوم وزجاج','אלומיניום וזכוכית','window','شباك المنيوم زجاج תריס חלון'],['ac','تكييف وتبريد','מיזוג וקירור','snow','مكيف مزجان ثلاجة برودة מזגן מקרר'],['fix','تصليح أجهزة','תיקון מכשירים','tv','غسالة تلفزيون فرن جلاية מכונת כביסה תנור'],['clean','تنظيف','ניקיון','broom','نظافة سجاد ניקוי'],['move','نقل أثاث','הובלות','truck','نقليات عفش הובלה'],['garden','حدائق وزراعة','גינון','plant','شجر عشب حديقة גינה עצים'],['tech','كاميرات وإنترنت','מצלמות ואינטרנט','camera','شبكة انذار كمبيوتر מחשב אזעקה רשת'],['lock','مفاتيح وأقفال','מנעולן','key','مفتاح قفل باب מפתח מנעול דלת']].map(([id,title,titleHe,icon,words])=>({id,title,titleHe,icon,words}));
+// مجموعات المهن، وبعدها المهن: [مجموعة، معرّف، عربي، عبري، أيقونة، كلمات بيكتبها الناس بالبحث]
+const GROUPS=[["home", "بيت وبناء", "בית ובנייה", "house"],
+["law", "قانون ومال", "משפט וכספים", "law"],
+["eng", "هندسة وتصميم", "הנדסה ועיצוב", "arch"],
+["health", "صحة وعلاج", "בריאות וטיפול", "nurse"],
+["edu", "تعليم وتدريب", "הוראה והדרכה", "tutor"],
+["digital", "كمبيوتر وإعلام", "מחשבים ומדיה", "laptop"],
+["event", "جمال ومناسبات", "יופי ואירועים", "barber"],
+["auto", "سيارات ونقل", "רכב והובלה", "car"]].map(([id,title,titleHe,icon])=>({id,title,titleHe,icon}));
+const TRADES=[["home", "plumber", "سباك", "אינסטלטור", "wrench", "سباكة مي ميه ماء تسريب حنفية مجاري انسداد حمام سخان بويلر מים נזילה סתימה ברז דוד"],
+["home", "electric", "كهربائي", "חשמלאי", "electric", "كهربا كهرباء ضو اضاءة قصر فيوز لوحة חשמל תאורה קצר"],
+["home", "paint", "دهّان", "צבעי", "paint", "دهان بويا طلاء رطوبة צבע רטיבות"],
+["home", "build", "بنّا", "בנאי", "brick", "بناء باطون ترميم عمار קבלן שיפוצים בנייה"],
+["home", "contractor", "مقاول", "קבלן", "worker", "مقاولات عمار ترميم بناء שיפוצים"],
+["home", "tiles", "بلّاط", "רצף", "tiles", "بلاط سيراميك ריצוף קרמיקה"],
+["home", "gypsum", "جبص وقصارة", "גבס וטיח", "tools", "جبس ديكور سقف قصير طراشة תקרה"],
+["home", "wood", "نجّار", "נגר", "saw", "خشب مطبخ خزانة باب נגרות מטבח ארון"],
+["home", "metal", "حدّاد", "מסגר", "hammer", "حديد درابزين بوابة لحام מסגרות שער ברזל"],
+["home", "alu", "ألمنيوم وزجاج", "אלומיניום וזכוכית", "window", "شباك المنيوم زجاج תריס חלון"],
+["home", "ac", "تكييف وتبريد", "מיזוג וקירור", "snow", "مكيف مزجان ثلاجة برودة מזגן מקרר"],
+["home", "roof", "عزل وأسطح", "איטום וגגות", "roof", "عزل زفتة سطح دلف زقت מים גג"],
+["home", "solar", "طاقة شمسية", "אנרגיה סולארית", "sun", "سولار لوحات شمسي סולארי"],
+["home", "fix", "تصليح أجهزة", "תיקון מכשירים", "tv", "غسالة تلفزيون فرن جلاية מכונת כביסה תנור"],
+["home", "clean", "تنظيف", "ניקיון", "broom", "نظافة سجاد ניקוי"],
+["home", "garden", "حدائق وزراعة", "גינון", "plant", "شجر عشب حديقة גינה עצים"],
+["home", "lock", "مفاتيح وأقفال", "מנעולן", "key", "مفتاح قفل باب מפתח מנעול דלת"],
+["law", "lawyer", "محامي", "עורך דין", "law", "محاماة محكمة قضية عقد طلاق حادث משפט חוזה תביעה"],
+["law", "accountant", "محاسب", "רואה חשבון", "calc", "محاسبة حسابات مصلحة ضريبة حساب רו\"ח חשבונות"],
+["law", "tax", "مستشار ضريبي", "יועץ מס", "tax", "ضريبة دخل ارجاع ضريبي معاش החזר מס הכנסה"],
+["law", "bookkeep", "مسك دفاتر ومعاشات", "הנהלת חשבונות ושכר", "contract", "دفاتر معاشات تلوش שכר תלוש"],
+["law", "mortgage", "مستشار مشكنتا وقروض", "יועץ משכנתאות", "loan", "مشكنتا قرض بنك تمويل משכנתא הלוואה"],
+["law", "insure", "وكيل تأمين", "סוכן ביטוח", "shield", "تأمين سيارة بيت حياة ביטוח"],
+["law", "estate", "وسيط عقارات", "מתווך נדל\"ן", "estate", "دلال بيت ارض شقة ايجار דירה מגרש"],
+["law", "notary", "كاتب عدل", "נוטריון", "notary", "نوتريون توكيل تصديق ייפוי כוח"],
+["eng", "engineer", "مهندس بناء", "מהנדס בניין", "worker", "هندسة مخطط ترخيص קונסטרוקציה היתר"],
+["eng", "architect", "مهندس معماري", "אדריכל", "arch", "تخطيط تصميم خرائط رخصة תכנון תוכנית"],
+["eng", "survey", "مسّاح", "מודד", "survey", "مساحة ارض طابو קרקע מדידה"],
+["eng", "interior", "مصمم داخلي", "מעצב פנים", "sofa", "ديكور تصميم بيت עיצוב"],
+["eng", "appraise", "مخمّن عقارات", "שמאי מקרקעין", "ruler", "تخمين تثمين ارض שמאות"],
+["health", "physio", "علاج طبيعي", "פיזיותרפיה", "physio", "فيزيوترابيا ظهر رقبة مساج גב"],
+["health", "psych", "معالج نفسي", "פסיכולוג", "mind", "نفسي استشارة עזרה נפשית"],
+["health", "diet", "أخصائي تغذية", "דיאטנית", "food2", "رجيم دايت وزن דיאטה"],
+["health", "speecht", "علاج نطق", "קלינאית תקשורת", "speech", "نطق لغة اطفال דיבור"],
+["health", "ot", "علاج وظيفي", "ריפוי בעיסוק", "heart", "وظائفي اطفال עיסוק"],
+["health", "nurse", "تمريض بيتي", "אחות עד הבית", "nurse", "ممرض ممرضة ابرة ضغط אח"],
+["health", "elder", "رعاية كبار السن", "טיפול בקשישים", "elder", "ختيار مسن סיעוד"],
+["health", "vet", "طبيب بيطري", "וטרינר", "paw", "حيوانات قطة كلب חיות"],
+["edu", "tutor", "معلم خصوصي", "מורה פרטי", "tutor", "دروس رياضيات انجليزي بجروت שיעורים בגרות"],
+["edu", "driving", "معلم سواقة", "מורה נהיגה", "drive", "سياقة تستات رخصة נהיגה טסט"],
+["edu", "coach", "مدرب رياضة", "מאמן כושר", "gym", "لياقة جيم كوتش אימון"],
+["edu", "translate", "مترجم", "מתרגם", "lang", "ترجمة عبري انجليزي תרגום"],
+["edu", "babysit", "حضانة ورعاية أطفال", "מטפלת וגן ילדים", "baby", "حاضنة بيبي روضة ילדים"],
+["digital", "dev", "مواقع وتطبيقات", "אתרים ואפליקציות", "code", "مبرمج برمجة موقع تطبيق תכנות"],
+["digital", "graphic", "تصميم غرافيك", "עיצוב גרפי", "design", "شعار لوغو مصمم לוגו"],
+["digital", "market", "تسويق رقمي", "שיווק דיגיטלי", "market", "سوشيال فيسبوك انستغرام اعلانات פרסום"],
+["digital", "photo", "تصوير", "צילום", "camera", "مصور عرس فيديو צלם חתונה"],
+["digital", "pc", "تصليح كمبيوتر وتلفونات", "תיקון מחשבים וטלפונים", "pc", "موبايل شاشة لابتوب מסך נייד"],
+["digital", "tech", "كاميرات وإنترنت", "מצלמות ואינטרנט", "camera", "شبكة انذار مراقبة אזעקה רשת"],
+["digital", "print", "طباعة ولافتات", "דפוס ושילוט", "print", "يافطة كروت مطبعة שלט"],
+["event", "barber", "حلاق", "ספר", "barber", "حلاقة شعر لحية תספורת"],
+["event", "beauty", "كوافير ومكياج", "שיער ואיפור", "beauty", "عروس اظافر مناكير صالون כלה ציפורניים"],
+["event", "catering", "ضيافة وطبخ", "קייטרינג", "plate", "اكل كيترنغ عزومة حلويات אוכל"],
+["event", "cake", "حلويات وكيك", "עוגות וקינוחים", "cake", "كعك عيد ميلاد יום הולדת"],
+["event", "sew", "خياط", "תופר", "shirt", "خياطة تقصير فستان תפירה"],
+["event", "music", "موسيقى وصوت", "מוזיקה והגברה", "music", "دي جي سماعات عرس תקליטן"],
+["event", "flowers", "ورد وتنسيق", "פרחים ועיצוב", "flowers", "زهور باقة عرس זר"],
+["auto", "mechanic", "ميكانيكي", "מכונאי רכב", "mech", "سيارة موتور كراج מוסך מנוע"],
+["auto", "carwash", "غسيل سيارات", "שטיפת רכב", "wash", "بوليش تنظيف سيارة ניקוי"],
+["auto", "tow", "سحب سيارات", "גרירה", "tow", "ونش جرار تعطلت גרר"],
+["auto", "driver", "سائق وتوصيل", "נהג ומשלוחים", "bus", "تاكسي مواصلات توصيلة הסעות מונית"],
+["auto", "move", "نقل أثاث", "הובלות", "truck", "نقليات عفش הובלה"]].map(([g,id,title,titleHe,icon,words])=>({g,id,title,titleHe,icon,words}));
 T.ar.days7=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];T.he.days7=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
