@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.0</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.1</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2930,10 +2930,10 @@ var HD = (function () {
 
 
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
-      (eaten().length ? '<details class="logbox"><summary>📋 سجل الأكل (اضغط للعرض)</summary><ul class="list">' + eaten().map(function (x, n) {
+      (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
         return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-del-eat="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul></details>' : '') +
-      (moves().length ? '<details class="logbox"><summary>📋 سجل الحركة (اضغط للعرض)</summary><ul class="list">' + moves().map(function (x, n) {
+      (moves().length ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul></details>' : '') +
 
@@ -3193,6 +3193,7 @@ var HD = (function () {
 #dm details.logbox[open]>summary::after{transform:rotate(180deg)}
 #dm details.logbox>ul.list{padding:0 12px 12px}
 #dm ul.list li button:active{transform:scale(.9)}
+#dm .found{display:none!important}
 #app .card{border-radius:24px;border:1px solid #ffffff12;box-shadow:0 18px 40px -24px #000}
 
 :root:root:root{--bg:#060b18;--surface:rgba(255,255,255,.06);--ink:#eef6f4;--muted:#94a3b8;--line:rgba(255,255,255,.10);--accent:#2dd4bf;--accent-ink:#06121f;--accent-soft:rgba(45,212,191,.14)}
