@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.6</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.7</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2932,7 +2932,7 @@ var HD = (function () {
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
       '<div class="quickadd"><input id="qa-name" placeholder="اسم أي مشروب أو أكل" maxlength="40"><input id="qa-kcal" type="number" inputmode="numeric" placeholder="سعرات" min="1"><button type="button" id="qa-go">أضف</button></div>' +
       (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
-        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></span>' + (x.items && x.items.filter(function (i) { return i.q; }).length > 1 ? '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.85rem">' + x.items.filter(function (i) { return i.q; }).map(function (i) { return '<span style="opacity:.85">' + esc(i.name) + ': ' + Math.round(i.q * (i.kcal || 0)) + ' سعرة</span>'; }).join('') + '<b style="width:100%">المجموع: ' + Math.round(x.kcal) + ' سعرة</b></div>' : '') + '</li>';
+        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></span>' + (x.items && x.items.filter(function (i) { return i.q; }).length > 1 ? '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.85rem">' + x.items.map(function (i, ix) { return '<span style="opacity:.85">' + esc(i.name) + ': ' + Math.round(i.q * (i.kcal || 0)) + ' سعرة <button data-edit-item="' + n + ':' + ix + '" style="height:24px;min-width:0;padding:0 8px;border-radius:10px;font-size:.75rem">تعديل</button></span>'; }).join('') + '<b style="width:100%">المجموع: ' + Math.round(x.kcal) + ' سعرة</b></div>' : '') + '</li>';
       }).join('') + '</ul></details>' : '') +
       (moves().length ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
@@ -3275,6 +3275,23 @@ button[data-dm="edit"]{display:none!important}
   sync();
 })();
 </script>
-<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-edit-eat]');if(!b)return;var k='hd-eat-'+HD.ymd(new Date()),a=HD.get(k,[])||[],i=+b.getAttribute('data-edit-eat'),x=a[i];if(!x)return;var n=prompt('اسم الأكل أو المشروب',x.t);if(n===null)return;n=n.trim()||x.t;var c=prompt('السعرات',String(Math.round(x.kcal)));if(c===null)return;var v=+c;if(!(v>=0))return;x.t=n;x.kcal=Math.round(v);x.items=[{name:n,kcal:x.kcal,q:1}];a[i]=x;HD.set(k,a);location.reload();});</script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-edit-eat]');if(!b)return;var k='hd-eat-'+HD.ymd(new Date()),a=HD.get(k,[])||[],i=+b.getAttribute('data-edit-eat'),x=a[i];if(!x)return;var n=prompt('اسم الأكل أو المشروب',x.t);if(n===null)return;n=n.trim()||x.t;var c=prompt('السعرات',String(Math.round(kcalFor(n,x.kcal))));if(c===null)return;var v=+c;if(!(v>=0))return;x.t=n;x.kcal=Math.round(v);x.items=[{name:n,kcal:x.kcal,q:1}];a[i]=x;HD.set(k,a);location.reload();});</script>
+<script>
+var DISHES=[['ملوخية',180],['رز أبيض',130],['رز',200],['شوربة خضار',120],['شوربة عدس',150],['شوربة',130],['سلطة خضار',55],['سلطة',55],['بطاطا مقلية',320],['بطاطا',160],['دجاج',250],['لحمة',300],['فول',250],['حمص',240],['فلافل',330],['خبز',160],['بيض',150],['مسخن',600],['مقلوبة',550],['كبة',300],['تبولة',150],['فتوش',180],['عدس',230],['جبنة',100],['لبن',120],['عصير',120],['سبرايت',150],['كولا',150],['قهوة',5],['شاي',40],['تفاح',80],['موز',105],['كنافة',360],['معكرونة',300],['بيتزا',285]];
+function kcalFor(name, fallback) { var n = String(name || '').trim(), best = null; DISHES.forEach(function (d) { if (n.indexOf(d[0]) >= 0 && (!best || d[0].length > best[0].length)) best = d; }); return best ? best[1] : fallback; }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-edit-item]'); if (!b) return;
+  var v = b.getAttribute('data-edit-item').split(':'), n = +v[0], i = +v[1], k = 'hd-eat-' + HD.ymd(new Date()), a = HD.get(k, []) || [], x = a[n];
+  if (!x || !x.items || !x.items[i]) return;
+  var it = x.items[i], nm = prompt('اسم الصنف', it.name); if (nm === null) return; nm = nm.trim() || it.name;
+  var auto = kcalFor(nm, it.kcal), c = prompt('السعرات', String(Math.round(auto))); if (c === null) return;
+  var val = c.trim() === '' ? auto : +c; if (!(val >= 0)) return;
+  it.name = nm; it.kcal = Math.round(val); it.q = 1;
+  x.items = x.items.map(function (y) { return y; });
+  x.t = x.items.map(function (y) { return y.name; }).join('، ');
+  x.kcal = Math.round(x.items.reduce(function (s, y) { return s + (y.q || 0) * (y.kcal || 0); }, 0));
+  a[n] = x; HD.set(k, a); location.reload();
+});
+</script>
 </body>
 </html>
