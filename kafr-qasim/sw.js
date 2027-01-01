@@ -1,6 +1,6 @@
 // الملفات بتنفتح من التلفون على طول، بدون ما نستنى الشبكة. كل نسخة بتنزل كاملة بالخلفية وبتحل محل اللي قبلها.
 // مع كل تحديث: نفس الرقم هون وبـindex.html وadmin/index.html وversions.js.
-const V=18,C='kq-'+V,IMG='kq-img-1';
+const V=19,C='kq-'+V,IMG='kq-img-1';
 const CODE=['style.css','data.js','prayer-table.js','prayer.js','lines.js','lib.js','versions.js','scene.js','samples.js','pros.js','app.js'].map(f=>f+'?v='+V);
 const HOME=['news','plumbers','directory','mosque','kaaba','report','siren','history'].map(k=>'icons/s/'+k+'.webp');
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(Promise.all([caches.open(C).then(c=>c.addAll(['./?v='+V,...CODE,'fonts/rubik-arabic.woff2','fonts/rubik-hebrew.woff2','fonts/rubik-latin.woff2','manifest.webmanifest'].map(u=>new Request(u,{cache:'reload'})))),caches.open(IMG).then(c=>c.addAll(HOME)).catch(()=>{})]))});

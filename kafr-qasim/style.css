@@ -106,5 +106,7 @@ body:has(#tabs):after{content:"";position:fixed;inset:auto 0 0;height:calc(54px 
 .gcs.three .gc img{padding:20px 30px 4px}
 /* الإعدادات */
 .set{width:100%;border:0;text-align:start}.set .tag{margin:0;font-size:13px;padding:4px 12px}.vers{list-style:none;margin:10px 0 0;padding:0}.vers li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line)}.vers{font-size:13px}h3 b.num{display:inline}.vers b{flex:none;min-width:30px;color:var(--link);font-size:16px}.vers small{display:block;color:var(--mute);font-size:12.5px}.hrs dd a{display:inline-block;padding:4px 0}
+/* صورة المحل كاملة، ووراها نفسها مغبّشة */
+.cover.one{position:relative;height:230px}.cover.one img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.cover.one img:first-child{object-fit:cover;filter:blur(18px);transform:scale(1.15);opacity:.55}
 /* ما في إنترنت، أو نسخة جديدة */
 #net{position:fixed;inset:auto 14px calc(74px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;z-index:8;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--acc);color:#fff;box-shadow:0 8px 28px #0006}#net.off{background:var(--red)}#net div{flex:1}#net b{display:block;font-size:14px}#net small{display:block;font-size:12.5px;line-height:1.4}#net button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:13px;background:#fff;color:#1b2b23;font-weight:600}
