@@ -3066,7 +3066,7 @@ var HD = (function () {
         }).join('') + '</ul><div class="etotal"><span>المجموع</span><span>' + Math.round(x.kcal) + ' سعرة</span></div>' : '';
         return '<li class="eatrow"><div class="erow-top"><span class="ename">' + (x.slot ? SLOT_NAME[x.slot] + (many ? '' : ': ') : '') + (many ? '' : esc(tr(x.t))) + '</span><span class="ekcal">' + Math.round(x.kcal) + ' سعرة</span></div><div class="erow-btns"><button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></div>' + rows + '</li>';
       }).join('') + '</ul></details>' : '') +
-      ((moves().length || healthToday()) ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + (healthToday() ? '<li><span>👟 من الهيلث · ' + Math.round(+healthToday().steps || 0) + ' خطوة' + (+healthToday().km ? ' · ' + (+healthToday().km).toFixed(2) + ' كم' : '') + '</span><span>' + Math.round(+healthToday().kcal || 0) + ' سعرة</span></li>' : '') + moves().map(function (x, n) {
+      ((moves().length || healthToday()) ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + (healthToday() ? '<li><span>👟 من الهيلث · ' + Math.round(+healthToday().steps || 0) + ' خطوة' + (+healthToday().km ? ' · ' + (+healthToday().km).toFixed(2) + ' كم' : '') + '</span><span>' + healthKcal(healthToday()) + ' سعرة</span></li>' : '') + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul></details>' : '') +
 
