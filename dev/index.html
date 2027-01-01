@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.22</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.23</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2449,7 +2449,7 @@ var HD = (function () {
     if (hBtn) hBtn.addEventListener('click', function () {
       var box = document.getElementById('hkey-box');
       fetch((window.HD_API || 'https://healthy-api-nkcn.onrender.com') + '/api/health-key', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (localStorage.getItem('auth-token') || '') }, body: '{}' }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'http'); return j; }); }).then(function (j) {
-        box.innerHTML = '<p class="muted">انسخ هالرمز واحفظه في الاختصار. ما بينعرض مرة ثانية، وإذا أنشأت رمز جديد القديم بيوقف.</p><input readonly value="' + esc(j.key) + '" style="width:100%;direction:ltr">';
+        box.innerHTML = '<p class="muted">انسخ هالرمز واحفظه في الاختصار. ما بينعرض مرة ثانية، وإذا أنشأت رمز جديد القديم بيوقف.</p><input id="hkey-val" readonly value="' + esc(j.key) + '" style="width:100%;direction:ltr"><button type="button" class="seg" id="hkey-copy" style="margin-top:8px;min-height:36px;padding:4px 12px">نسخ الرمز</button> <span id="hkey-msg" class="muted"></span>'; var cb = document.getElementById('hkey-copy'); cb.addEventListener('click', function () { var inp = document.getElementById('hkey-val'); var msg = document.getElementById('hkey-msg'); function ok() { msg.textContent = 'تم النسخ ✓'; } function fb() { inp.focus(); inp.select(); inp.setSelectionRange(0, 9999); try { document.execCommand('copy') ? ok() : (msg.textContent = 'اضغط مطوّل على الرمز واختار نسخ'); } catch (e) { msg.textContent = 'اضغط مطوّل على الرمز واختار نسخ'; } } if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(inp.value).then(ok, fb); } else { fb(); } });
       }).catch(function () {
         box.innerHTML = '<p class="muted">ما قدرت أنشئ الرمز. سجّل دخولك وجرّب مرة ثانية.</p>';
       });
