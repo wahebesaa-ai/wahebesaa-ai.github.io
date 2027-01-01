@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.27</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.28</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -3024,8 +3024,8 @@ var HD = (function () {
   function healthKcal(h) { return (+h.kcal > 0) ? +h.kcal : Math.round((+h.steps || 0) * 0.04); }
   function inK() { return Math.round(sum(eaten(), function (x) { return x.kcal; })); }
   function healthToday() { var h = HD.get('hd-health-' + ymd(new Date()), null); return h && typeof h === 'object' ? h : null; }
-  function outK() { var h = healthToday(); return Math.round(sum(moves(), function (x) { return x.kcal; }) + (h ? healthKcal(h) : 0)); }
-  function kmTot() { var h = healthToday(); return sum(moves(), function (x) { return x.km; }) + (h ? (+h.km || kmFromSteps(+h.steps || 0) || 0) : 0); }
+  function outK() { var h = healthToday(); var a = sum(moves(), function (x) { return x.kcal; }), b = h ? healthKcal(h) : 0; return Math.round(Math.max(a, b)); }
+  function kmTot() { var h = healthToday(); var a = sum(moves(), function (x) { return x.km; }), b = h ? (+h.km || kmFromSteps(+h.steps || 0) || 0) : 0; return Math.max(a, b); }
 
   var pend = null, showManual = false, reading = false, last = '';
 
