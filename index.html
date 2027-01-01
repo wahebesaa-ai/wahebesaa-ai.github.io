@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.13</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.14</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2291,7 +2291,7 @@ var HD = (function () {
   function renderShots() {
     var d = hdDay.selected(), box = $('day-shots');
     var list = HD.times(d).filter(function (s) { return isMeal(s[0]) && shots[shotKey(d, s[0])]; });
-    box.hidden = !list.length;
+    box.hidden = true;
     box.innerHTML = list.length ? '<h3>صور وجباتك</h3><div class="shots">' + list.map(function (s) { var v = shots[shotKey(d, s[0])]; return '<figure><img src="' + esc(v.src) + '" alt="صورة ' + NAME[s[0]] + '"><figcaption>' + NAME[s[0]] + ' · ' + clockAt(v.at) + '</figcaption></figure>'; }).join('') + '</div>' : '';
   }
 
@@ -2980,7 +2980,15 @@ var HD = (function () {
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
       '<div class="quickadd"><input id="qa-name" placeholder="اسم أي مشروب أو أكل" maxlength="40"><input id="qa-kcal" type="number" inputmode="numeric" placeholder="سعرات" min="1"><button type="button" id="qa-go">أضف</button></div>' +
       (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
-        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></span>' + (x.items && x.items.filter(function (i) { return i.q; }).length > 1 ? '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.85rem">' + x.items.map(function (i, ix) { return '<span style="opacity:.85">' + esc(i.name) + ': ' + Math.round(i.q * (i.kcal || 0)) + ' سعرة <button data-edit-item="' + n + ':' + ix + '" style="height:24px;min-width:0;padding:0 8px;border-radius:10px;font-size:.75rem">تعديل</button></span>'; }).join('') + '<b style="width:100%">المجموع: ' + Math.round(x.kcal) + ' سعرة</b></div>' : '') + '</li>';
+        var all = x.items || [], shown = all.filter(function (i) { return i.q; }), many = shown.length > 1;
+        var tr = function (v) { return window.namatAr ? namatAr(v) : v; };
+        var ks = all.map(function (i) { return Math.round((i.q || 0) * (i.kcal || 0)); }), hi = -1, lo = -1;
+        if (many) { all.forEach(function (i, ix) { if (!i.q) return; if (hi < 0 || ks[ix] > ks[hi]) hi = ix; if (lo < 0 || ks[ix] < ks[lo]) lo = ix; }); if (ks[hi] === ks[lo]) { hi = -1; lo = -1; } }
+        var rows = many ? '<ul class="eitems">' + all.map(function (i, ix) {
+          if (!i.q) return '';
+          return '<li class="' + (ix === hi ? 'hi' : ix === lo ? 'lo' : '') + '"><span>' + esc(tr(i.name)) + (i.g ? ' <small>حوالي ' + Math.round(i.g * i.q) + ' غم</small>' : '') + '</span><span class="ik">' + ks[ix] + ' سعرة</span><button data-edit-item="' + n + ':' + ix + '">تعديل</button></li>';
+        }).join('') + '</ul><div class="etotal"><span>المجموع</span><span>' + Math.round(x.kcal) + ' سعرة</span></div>' : '';
+        return '<li class="eatrow"><div class="erow-top"><span class="ename">' + (x.slot ? SLOT_NAME[x.slot] + (many ? '' : ': ') : '') + (many ? '' : esc(tr(x.t))) + '</span><span class="ekcal">' + Math.round(x.kcal) + ' سعرة</span></div><div class="erow-btns"><button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></div>' + rows + '</li>';
       }).join('') + '</ul></details>' : '') +
       (moves().length ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
@@ -3365,6 +3373,10 @@ document.addEventListener('click', function (e) {
   var AR = { 'roasted chicken leg': 'دجاج مشوي (فخذ)', 'roasted chicken': 'دجاج مشوي', 'chicken soup': 'شوربة دجاج', 'riz bi sharia': 'رز بالشعرية', 'rice with vermicelli': 'رز بالشعرية', 'rice': 'رز', 'salad': 'سلطة', 'bread': 'خبز', 'lentil soup': 'شوربة عدس', 'vegetable soup': 'شوربة خضار' };
   var SLOT = { breakfast: 'الفطور', lunch: 'الغداء', dinner: 'العشاء', snack: 'السناك' };
   function ar(n) { var k = String(n || '').toLowerCase().trim(); return AR[k] || n; }
+  window.namatAr = ar;
+  var rowCss = document.createElement('style');
+  rowCss.textContent = '#dm ul.list li.eatrow{display:block;padding:12px 14px}.erow-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.erow-btns{display:flex;gap:8px;margin-top:8px}.eitems{list-style:none;margin:10px 0 0;padding:4px 0 0;border-top:1px solid rgba(255,255,255,.12)}.eitems li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}.eitems li>span:first-child{flex:1}.eitems li.hi .ik{color:#fb923c}.eitems li.lo .ik{color:#34d399}.etotal{display:flex;justify-content:space-between;padding-top:10px}';
+  document.head.appendChild(rowCss);
   function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function apply() {
     var card = document.getElementById('now-card'); if (!card) return;
