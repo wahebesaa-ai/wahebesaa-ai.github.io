@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.4</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.5</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2931,7 +2931,7 @@ var HD = (function () {
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
       '<div class="quickadd"><input id="qa-name" placeholder="اسم أي مشروب أو أكل" maxlength="40"><input id="qa-kcal" type="number" inputmode="numeric" placeholder="سعرات" min="1"><button type="button" id="qa-go">أضف</button></div>' +
       (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
-        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-del-eat="' + n + '">حذف</button></span></li>';
+        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></span></li>';
       }).join('') + '</ul></details>' : '') +
       (moves().length ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
@@ -3195,6 +3195,7 @@ var HD = (function () {
 #dm ul.list li button:active{transform:scale(.9)}
 #dm .found{display:none!important}
 #dm .slots{display:none!important}
+#dm ul.list li button[data-edit-eat]{width:auto;min-width:0;padding:0 10px;border-radius:14px;height:30px}
 #dm .quickadd{display:flex;gap:8px;align-items:center;margin:12px 0}#dm .quickadd input{flex:1;min-width:0;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#eef6f4;font-size:1rem}#dm .quickadd input#qa-kcal{flex:0 0 96px}#dm .quickadd button{border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#14b8a6,#0ea5e9);color:#fff;border:0;font-weight:800}
 #app .card{border-radius:24px;border:1px solid #ffffff12;box-shadow:0 18px 40px -24px #000}
 
@@ -3273,5 +3274,6 @@ button[data-dm="edit"]{display:none!important}
   sync();
 })();
 </script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-edit-eat]');if(!b)return;var k='hd-eat-'+HD.ymd(new Date()),a=HD.get(k,[])||[],i=+b.getAttribute('data-edit-eat'),x=a[i];if(!x)return;var n=prompt('اسم الأكل أو المشروب',x.t);if(n===null)return;n=n.trim()||x.t;var c=prompt('السعرات',String(Math.round(x.kcal)));if(c===null)return;var v=+c;if(!(v>=0))return;x.t=n;x.kcal=Math.round(v);x.items=[{name:n,kcal:x.kcal,q:1}];a[i]=x;HD.set(k,a);location.reload();});</script>
 </body>
 </html>
