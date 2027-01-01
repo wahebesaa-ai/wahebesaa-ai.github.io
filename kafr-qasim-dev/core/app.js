@@ -133,5 +133,5 @@ function boot(){route();try{const c=mem.get('content');if(c)use(c)}catch{}
 load();setInterval(load,3e5);document.addEventListener('visibilitychange',()=>document.hidden||load());}
 // اختصار من الرئيسية لقسم معيّن بالدليل
 document.addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(x){cat=x.dataset.go;q=''}});
-const DEVS=[['الحارة','השכונה'],['الليل','הלילה'],['الفسيفساء','הפסיפס'],['المجلة','המגזין'],['الستوري','הסטורי']];
-const devs=()=>{const n=+location.pathname.match(/dev\/(\d)/)?.[1];return `<nav class="devs" aria-label="${lang==='he'?'גרסאות':'النسخ'}">${DEVS.map((d,i)=>`<a href="../${i+1}/"${i+1===n?' aria-current="page"':''}>${d[lang==='he'?1:0]}</a>`).join('')}<a href="../">${lang==='he'?'הכול':'الكل'}</a></nav>`};
+const DEVS=[['الحارة','השכונה'],['الليل','הלילה'],['الفسيفساء','הפסיפס'],['المجلة','המגזין'],['الستوري','הסטורי'],['التطريز','הרקמה'],['الخط','הקו'],['المحادثة','הצ׳אט'],['الواضح','הברור'],['الشاشات','המסכים'],['الدفتر','המחברת']];
+const devs=()=>{const n=+location.pathname.match(/dev\/(\d+)/)?.[1];return `<nav class="devs" aria-label="${lang==='he'?'גרסאות':'النسخ'}">${DEVS.map((d,i)=>`<a href="../${i+1}/"${i+1===n?' aria-current="page"':''}>${d[lang==='he'?1:0]}</a>`).join('')}<a href="../">${lang==='he'?'הכול':'الكل'}</a></nav>`};

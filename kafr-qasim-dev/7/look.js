@@ -1,0 +1,18 @@
+// نسخة 7، الخط: الأقسام محطات على خط واحد، وفوق لوحة مواعيد زي محطة الباص.
+Object.assign(T.ar,{inm:'بعد',mn:'د',hr:'س',avail7:'مهني متاح هلأ',reg7:'محل ورقم',ev7:'محطات من تاريخ البلد',pstn:'المحطة اللي قبل',nstn:'المحطة الجاية',brd:'مواعيد الصلاة',left7:'باقي',call7:'مركز البلدية'});
+Object.assign(T.he,{inm:'בעוד',mn:'דק׳',hr:'ש׳',avail7:'בעלי מקצוע זמינים עכשיו',reg7:'עסקים ומספרים',ev7:'תחנות בתולדות העיר',pstn:'התחנה הקודמת',nstn:'התחנה הבאה',brd:'זמני תפילה',left7:'נותרו',call7:'מוקד העירייה'});
+// الأربع صلوات الجاية
+const nexts=()=>{const now=new Date(),o=[];for(let d=0;d<2;d++){const day=addDays(ymd(now),d),pt=prayerTimes(day,cfg);for(const k of NAMES)if(k!=='sunrise'&&pt[k]>now)o.push([pname(k,day),pt[k]])}return o.slice(0,4)};
+const dur=ms=>{const m=Math.ceil(ms/6e4),h=m/60|0;return h?`<span class="num">${h}:${String(m%60).padStart(2,'0')}</span> ${t('hr')}`:`<span class="num">${m}</span> ${t('mn')}`};
+const rows7=()=>nexts().map(([n,at])=>`<tr><td>${n}</td><td class="num">${hm(at)}</td><td>${dur(at-Date.now())}</td></tr>`).join('');
+const fact=id=>{const N=(n,k)=>`<span class="num">${n}</span> ${t(k)}`;if(id==='news'){const p=posts.find(p=>p.type==='news');return p?esc(tx(p,'title')):''}if(id==='plumbers')return N(pros().filter(p=>avail(p)?.on).length,'avail7');if(id==='directory')return N(places.length,'reg7');if(id==='prayer'){const[n,at]=nexts()[0];return `${n} <span class="num">${hm(at)}</span>`}
+ if(id==='qibla')return '<span class="num">157°</span>';if(id==='report')return `${t('call7')} <span class="num">*3595</span>`;if(id==='emergency')return '<span class="num">100 · 101 · 102</span>';if(id==='history')return N(HISTORY.length,'ev7');const c=posts.filter(p=>p.type===id);return c[0]?esc(tx(c[0],'title')):''};
+V.home=()=>`<header class="h7"><div class="wrap"><div class="top"><b>${t('app')}</b>${langBtn()}</div><a class="led" href="#prayer"><table><thead><tr><th>${t('brd')}</th><th></th><th>${t('left7')}</th></tr></thead><tbody id="brd">${rows7()}</tbody></table></a></div></header>
+ <div class="wrap"><label class="find">${MAG}<input id="hq" type="search" value="${esc(hq)}" placeholder="${t('hsearch')}" aria-label="${t('search')}"></label><div id="hbody">${homeMain()}</div></div>`;
+homeMain=()=>{if(norm(hq))return homeFind();const br={directory:['food','pharmacy','health','school'].map(k=>`<a href="#directory" data-go="${k}">${t(k)}</a>`),plumbers:['law','home','health'].map(g=>`<a href="#plumbers/g/${g}">${esc(tx(GROUPS.find(x=>x.id===g),'title'))}</a>`)};
+ return `<ol class="ln">${shown().map(s=>`<li class="${br[s.id]?'br':''}"><a class="stn" href="#${esc(s.id)}"><i></i><span><b>${esc(s.name)}</b><small>${fact(s.id)}</small></span>${pic3(s)}</a>${br[s.id]?`<div class="sub">${br[s.id].join('')}</div>`:''}</li>`).join('')}</ol><p style="margin-top:22px"><a href="#about">${t('about')}</a></p>${devs()}`};
+const strip=k=>{const l=shown(),i=l.findIndex(s=>s.id===k);if(i<0)return'';const a=l[i-1],b=l[i+1],c=(s,k,cl)=>s?`<a class="${cl}" href="#${esc(s.id)}"><small>${t(k)}</small>${esc(s.name)}</a>`:`<span class="${cl} end"></span>`;return `<nav class="stp">${c(a,'pstn','pv')}<i></i>${c(b,'nstn','nx')}</nav>`};
+bar=(k,sub,cls='')=>`<header class="bar v7 ${cls}"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><div class="ttl"><div><h1>${t(k)}</h1><p>${t(sub)}</p></div>${img(secIcon(k),'hp')}</div></div></header>${strip(k)}`;
+after=()=>{const c=$('.phead:not(.big)')?null:$('.phead.big')||$('.sky');if(c)c.insertAdjacentHTML('afterend',strip(view));else if(!VIEWS.includes(view))$('.bar')?.insertAdjacentHTML('afterend',strip(view))};
+setInterval(()=>{const b=$('#brd');if(b)b.innerHTML=rows7()},15000);
+boot();
