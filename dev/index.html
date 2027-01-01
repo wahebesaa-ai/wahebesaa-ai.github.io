@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.23</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.24</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -643,6 +643,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
     </div>
     <div class="card" id="bell-card" hidden></div>
     <div class="card" id="now-card"></div>
+    <div class="card" id="now-health" style="display:none"></div>
     <div id="dm"></div>
     <div class="card" id="inst-card" hidden><h2>خليه تطبيق على شاشتك</h2><p class="muted">بيفتح بملء الشاشة وبأيقونة، وبدون متجر.</p><div class="act2"><button type="button" class="primary" data-inst>ثبّته الآن</button><button type="button" id="inst-later">مش الآن</button></div></div>
     <div class="card" id="steps-card"></div>
@@ -2371,6 +2372,15 @@ var HD = (function () {
     on(list2, '[data-k]', function (b) { look = Number(b.dataset.k); said = ''; shotMsg = ''; renderNow(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
 
+  function renderHealthNow() {
+    var el = $('now-health'); if (!el) return;
+    var hh = HD.get('hd-health-' + HD.ymd(new Date()), null);
+    if (!hh || typeof hh !== 'object') { el.style.display = 'none'; el.innerHTML = ''; return; }
+    el.style.display = '';
+    el.innerHTML = '<h3 style="margin:0 0 4px">من الهيلث اليوم</h3><div class="ach-list"><div class="ach-row"><span>الخطوات</span><b>' + Math.round(+hh.steps || 0) + '</b></div><div class="ach-row"><span>سعرات الحركة</span><b>' + Math.round(+hh.kcal || 0) + ' سعرة</b></div></div>';
+  }
+  var renderNowBase = renderNow;
+  renderNow = function () { renderNowBase(); renderHealthNow(); };
   // ---------- 3. Weekly summary ----------
   var TIP = { sleep: 'اختر ساعة نوم ثابتة، وابعد التلفون قبلها بنص ساعة.', breakfast: 'جهّز فطورك من الليل، عشان ما يضيع مع عجقة الصبح.', snack: 'خلي السناك معك في الشنطة أو على المكتب.', lunch: 'اطبخ غداء يومين مرة وحدة.', move: 'حط الحركة بعد شي ثابت، مثل رجعتك من الشغل.', dinner: 'قرر العشاء وقت الغداء، قبل ما تجوع.', suhoor: 'جهّز السحور قبل ما تنام.', iftar: 'ابدأ بالتمر والشوربة، وبعدها الوجبة.', water: 'كوب مع كل ساعة بين الإفطار والسحور.' };
   function renderWeek() {
