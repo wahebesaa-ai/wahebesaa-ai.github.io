@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.14</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.15</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -721,6 +721,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
       <div class="stat"><span class="muted">كاملة هذا الشهر</span><b id="stat-month">0</b></div>
       <div class="stat"><span class="muted">آخر 7 أيام كاملة</span><b id="stat-week">0/7</b></div>
     </div>
+    <div id="day-table"></div>
   </section>
 
   <section class="card" id="sec-weight" data-pane="weight" aria-labelledby="h-weight">
@@ -1242,7 +1243,25 @@ var HD = (function () {
   var prevBtn = document.getElementById('prev');
   var nextBtn = document.getElementById('next');
 
+  // Table of this month's days up to today: done, partly done or missed.
+  function renderDayTable() {
+    var box = document.getElementById('day-table'); if (!box) return;
+    var last = new Date(YEAR, view + 1, 0).getDate(), rows = [], ok = 0, no = 0;
+    for (var d = 1; d <= last; d++) {
+      var dt = new Date(YEAR, view, d);
+      if (dt > now && !sameDay(dt, now)) break;
+      var done = doneCount(read(dt)), st;
+      if (done === 6) { st = 'نجح'; ok++; }
+      else if (sameDay(dt, now)) st = 'جاري';
+      else { st = 'ما نجح'; no++; }
+      rows.unshift('<tr><td>' + d + ' ' + MONTHS[view] + '</td><td>' + done + '/6</td><td>' + st + '</td></tr>');
+    }
+    box.innerHTML = rows.length
+      ? '<h3>أيام الشهر</h3><p class="muted">نجح في ' + ok + ' يوم، ما نجح في ' + no + ' يوم.</p><table class="daytable"><thead><tr><th>اليوم</th><th>أنجزت</th><th>النتيجة</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>'
+      : '';
+  }
   function renderCalendar() {
+    renderDayTable();
     monthLabel.textContent = MONTHS[view] + ' ' + YEAR;
     prevBtn.disabled = view === 0;
     nextBtn.disabled = view === 11;
@@ -3374,6 +3393,9 @@ document.addEventListener('click', function (e) {
   var SLOT = { breakfast: 'الفطور', lunch: 'الغداء', dinner: 'العشاء', snack: 'السناك' };
   function ar(n) { var k = String(n || '').toLowerCase().trim(); return AR[k] || n; }
   window.namatAr = ar;
+  var tblCss = document.createElement('style');
+  tblCss.textContent = '#day-table table.daytable{width:100%;border-collapse:collapse;margin-top:8px}#day-table .daytable th,#day-table .daytable td{padding:8px 6px;border-bottom:1px solid rgba(128,128,128,.25);text-align:start}';
+  document.head.appendChild(tblCss);
   var rowCss = document.createElement('style');
   rowCss.textContent = '#dm ul.list li.eatrow{display:block;padding:12px 14px}.erow-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.erow-btns{display:flex;gap:8px;margin-top:8px}.eitems{list-style:none;margin:10px 0 0;padding:4px 0 0;border-top:1px solid rgba(255,255,255,.12)}.eitems li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}.eitems li>span:first-child{flex:1}.eitems li.hi .ik{color:#fb923c}.eitems li.lo .ik{color:#34d399}.etotal{display:flex;justify-content:space-between;padding-top:10px}';
   document.head.appendChild(rowCss);
