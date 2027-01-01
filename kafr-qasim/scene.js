@@ -1,12 +1,13 @@
 // رسمة البلد: السما بتتغير حسب الوقت.
 const SKY={fajr:['#12306f','#3d7fae','#f0a79a'],day:['#1450b4','#2f83d2','#a5dcea'],asr:['#1a55a8','#4b93c4','#f6cf9b'],maghrib:['#1b3a7c','#a34d6d','#ff9b6b'],night:['#07153a','#102f6b','#24568f']};
 function phase(t,n){if(n<t.fajr||n>=t.isha)return'night';if(n<+t.sunrise+12e5)return'fajr';if(n<t.asr)return'day';if(n<+t.maghrib-18e5)return'asr';return'maghrib'}
-function scene(t,n){
+// small: بالرئيسية الشمس والقمر بالنص، بين اسم الصلاة ووقتها
+function scene(t,n,small){
  const p=phase(t,n),c=SKY[p],dark=p==='night'||p==='maghrib'||p==='fajr',up=n>t.sunrise&&n<t.maghrib;
- const f=up?(n-t.sunrise)/(t.maghrib-t.sunrise):.24,x=f<.5?588:214,y=250-Math.sin(f*Math.PI)*120;
+ const f=up?(n-t.sunrise)/(t.maghrib-t.sunrise):.24,x=small?400:f<.5?588:214,y=small?108:250-Math.sin(f*Math.PI)*120;
  let s='',seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
  if(p==='night')for(let i=0;i<46;i++)s+=`<circle cx="${R()*800|0}" cy="${R()*260-55|0}" r="${(.6+R()*1.1).toFixed(1)}" fill="#fff" opacity="${(.4+R()*.6).toFixed(1)}"/>`;
- s+=up?`<circle cx="${x}" cy="${y}" r="62" fill="#fff" opacity=".13"/><circle cx="${x}" cy="${y}" r="30" fill="${p==='maghrib'||p==='asr'?'#ffe0a8':'#fffbe6'}"/>`:p==='night'?`<path d="M212 64a29 29 0 1 0 26 42 25 25 0 0 1-26-42z" fill="#f4f8ff"/>`:'';
+ s+=up?`<circle cx="${x}" cy="${y}" r="62" fill="#fff" opacity=".13"/><circle cx="${x}" cy="${y}" r="30" fill="${p==='maghrib'||p==='asr'?'#ffe0a8':'#fffbe6'}"/>`:p==='night'?`<path${small?' transform="translate(188 13)"':''} d="M212 64a29 29 0 1 0 26 42 25 25 0 0 1-26-42z" fill="#f4f8ff"/>`:'';
  const w=dark?['#2b5796','#214a86','#356aa8']:['#ffffff','#dcebf3','#f3f8fb'],sh=dark?'#173a70':'#a9c9dc',far=dark?'#1c467f':'#7fb9cf',hill=dark?'#123a63':'#3f8f95',gr=dark?'#0c2c4d':'#1c6d74',tr=dark?'#0a3340':'#23684a',tr2=dark?'#0f4450':'#3b8a5c',win=dark?'#ffdf9e':'#4d86ad';
  const house=(x,b,W,H)=>{let o=`<rect x="${x}" y="${b-H}" width="${W}" height="${H+60}" fill="${w[R()*3|0]}"/><rect x="${x}" y="${b-H}" width="${W*.24}" height="${H+60}" fill="${sh}"/><rect x="${x-2}" y="${b-H}" width="${W+4}" height="4" fill="${sh}"/>`;
   for(let yy=b-H+13;yy<b-6;yy+=22)for(let k=0;k<2;k++)o+=`<path d="M${x+W*(.36+k*.32)} ${yy+12}v-8a4 4 0 0 1 8 0v8z" fill="${dark&&R()<.3?sh:win}"/>`;
