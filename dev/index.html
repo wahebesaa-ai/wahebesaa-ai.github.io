@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.8</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.9</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2932,7 +2932,7 @@ var HD = (function () {
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
       '<div class="quickadd"><input id="qa-name" placeholder="اسم أي مشروب أو أكل" maxlength="40"><input id="qa-kcal" type="number" inputmode="numeric" placeholder="سعرات" min="1"><button type="button" id="qa-go">أضف</button></div>' +
       (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
-        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-add-item="' + n + '">+ صنف</button><button data-del-eat="' + n + '">حذف</button></span>' + (x.items && x.items.filter(function (i) { return i.q; }).length > 1 ? '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.85rem">' + x.items.map(function (i, ix) { return '<span style="opacity:.85">' + esc(i.name) + ': ' + Math.round(i.q * (i.kcal || 0)) + ' سعرة <button data-edit-item="' + n + ':' + ix + '" style="height:24px;min-width:0;padding:0 8px;border-radius:10px;font-size:.75rem">تعديل</button></span>'; }).join('') + '<b style="width:100%">المجموع: ' + Math.round(x.kcal) + ' سعرة</b></div>' : '') + '</li>';
+        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></span>' + (x.items && x.items.filter(function (i) { return i.q; }).length > 1 ? '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.85rem">' + x.items.map(function (i, ix) { return '<span style="opacity:.85">' + esc(i.name) + ': ' + Math.round(i.q * (i.kcal || 0)) + ' سعرة <button data-edit-item="' + n + ':' + ix + '" style="height:24px;min-width:0;padding:0 8px;border-radius:10px;font-size:.75rem">تعديل</button></span>'; }).join('') + '<b style="width:100%">المجموع: ' + Math.round(x.kcal) + ' سعرة</b></div>' : '') + '</li>';
       }).join('') + '</ul></details>' : '') +
       (moves().length ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
@@ -3307,6 +3307,43 @@ document.addEventListener('click', function (e) {
   x.kcal = Math.round(x.items.reduce(function (s, y) { return s + (y.q || 0) * (y.kcal || 0); }, 0));
   a[n] = x; HD.set(k, a); location.reload();
 });
+</script>
+<script>
+(function () {
+  // The meal card shows what was actually eaten (from the log), not the planned dishes.
+  var AR = { 'roasted chicken leg': 'دجاج مشوي (فخذ)', 'roasted chicken': 'دجاج مشوي', 'chicken soup': 'شوربة دجاج', 'riz bi sharia': 'رز بالشعرية', 'rice with vermicelli': 'رز بالشعرية', 'rice': 'رز', 'salad': 'سلطة', 'bread': 'خبز', 'lentil soup': 'شوربة عدس', 'vegetable soup': 'شوربة خضار' };
+  var SLOT = { breakfast: 'الفطور', lunch: 'الغداء', dinner: 'العشاء', snack: 'السناك' };
+  function ar(n) { var k = String(n || '').toLowerCase().trim(); return AR[k] || n; }
+  function esc2(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function apply() {
+    var card = document.getElementById('now-card'); if (!card) return;
+    var a = HD.get('hd-eat-' + HD.ymd(new Date()), []) || [];
+    [].slice.call(card.querySelectorAll('h2')).forEach(function (h) {
+      var key = Object.keys(SLOT).filter(function (s) { return SLOT[s] === h.textContent.trim(); })[0]; if (!key) return;
+      var es = a.filter(function (x) { return x.slot === key; }); if (!es.length) return;
+      var nx = h.nextElementSibling; if (nx && nx.classList.contains('dm-eaten')) return;
+      var sib = h.nextElementSibling, hide = [];
+      while (sib && sib.tagName !== 'H2') { hide.push(sib); sib = sib.nextElementSibling; }
+      hide.forEach(function (el) {
+        if (el.classList.contains('dm-eaten')) return;
+        if (el.querySelector && el.querySelector('button')) { el.querySelectorAll('ul,ol').forEach(function (u) { u.style.display = 'none'; }); return; }
+        if (el.tagName === 'UL' || el.tagName === 'OL' || /المجموع|roasted|riz|soup/i.test(el.textContent)) el.style.display = 'none';
+      });
+      var rows = [], total = 0;
+      es.forEach(function (x) {
+        (x.items && x.items.length ? x.items : [{ name: x.t, kcal: x.kcal, q: 1 }]).forEach(function (i) {
+          var k = Math.round((i.q || 1) * (i.kcal || 0)); total += k;
+          rows.push('<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><span>' + esc2(ar(i.name)) + '</span><b>' + k + ' سعرة</b></div>');
+        });
+      });
+      var box = document.createElement('div'); box.className = 'dm-eaten';
+      box.innerHTML = '<div style="margin:10px 0">' + rows.join('') + '<div style="display:flex;justify-content:space-between;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.18);font-weight:900"><span>المجموع</span><span>' + total + ' سعرة</span></div></div>';
+      h.insertAdjacentElement('afterend', box);
+    });
+  }
+  new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
+  apply();
+})();
 </script>
 </body>
 </html>
