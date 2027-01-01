@@ -189,7 +189,7 @@ async function shrink(f){const u=URL.createObjectURL(f);try{const im=new Image()
 const upload=(blob,path)=>queue(async()=>{const content=b64(new Uint8Array(await blob.arrayBuffer()));for(let n=0;;n++){const x=await fetch(FILES+ROOT+path,{method:'PUT',headers:headers(),body:JSON.stringify({message:'صورة',branch:'main',content})});if(x.ok)return;if(x.status!==409||n>1)throw fail(x)}});
 const dropPhoto=p=>/^data\/img\/[\w.-]+$/.test(p||'')&&queue(async()=>{const x=await fetch(FILES+ROOT+p+'?ref=main&t='+Date.now(),{headers:headers(),cache:'no-store'});if(!x.ok)return;const{sha}=await x.json();await fetch(FILES+ROOT+p,{method:'DELETE',headers:headers(),body:JSON.stringify({message:'حذف صورة',sha,branch:'main'})})}).catch(()=>{});
 const put=(list,o)=>{const i=list.findIndex(x=>x.id===o.id);i<0?list.unshift(o):list[i]=o};
-const oops=e=>toast(t([401,403,404].includes(e.status)?'bad':'fail')),newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const oops=e=>{if(!e.status&&e.name==='TypeError'){setOff(true);toast(t('fail'));return}toast(t([401,403,404].includes(e.status)?'bad':'fail'))},newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const find=id=>posts.find(x=>x.id===id)||places.find(x=>x.id===id);
 
 const where=()=>[['news',t('news')],['plumbers',t('plumbers')],['places',t('directory')],...secs.map(s=>[s.id,tx(s,'title')])],whereName=p=>p.type==='places'?tx(tradeA(p)||{},'title')||t(p.kind):where().find(x=>x[0]===p.type)?.[1]||'';
@@ -293,5 +293,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   await commit(c=>{if(nt)c.config[TK]=[...(c.config[TK]||[]).filter(x=>x.id!==nt.id),nt];for(const k of['posts','places'])if((k==='places')!==(o.type==='places'))c[k]=c[k].filter(x=>x.id!==o.id);put(o.type==='places'?c.places:c.posts,o)},(was?'تعديل: ':'نشر: ')+(o.title||o.titleHe));
   if(old?.photo&&old.photo!==o.photo)dropPhoto(old.photo);if(old?.cover&&old.cover!==o.cover)dropPhoto(old.cover);(old?.photos||[]).filter(x=>!o.photos?.includes(x)).forEach(dropPhoto);reset();if(atab==='pub'){draw();scrollTo(0,0)}toast(t(was?'saved':'published')+'. '+t('soon'))}
  catch(x){if(up)dropPhoto(up);ups.forEach(dropPhoto);b.disabled=false;oops(x)}});
+// رجوع الاتصال: منتأكد بدون ما نمسح إشي عم ينكتب
+retryNet=async()=>{if(!key){setOff(!navigator.onLine);return}try{const{c}=await pull();setOff(false);if(state!=='on'){use(c);draw()}}catch(e){if(e.status)setOff(false);else setOff(true)}};
 key?start():draw();
 }

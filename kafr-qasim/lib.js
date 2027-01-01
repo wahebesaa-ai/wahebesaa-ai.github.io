@@ -3,9 +3,9 @@ const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem('kq.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kq.'+k,JSON.stringify(v))}catch{}}};
 let lang=mem.get('lang','ar');
 const t=k=>T[lang][k],tx=(o,k)=>lang==='he'&&o[k+'He']||o[k]||o[k+'He']||'',nm=o=>o[lang]||o.ar;
-const loc=()=>lang==='he'?'he-IL':'ar-u-nu-latn',fd=(s,o)=>new Intl.DateTimeFormat(loc(),{timeZone:'UTC',...o}).format(new Date(s+'T12:00:00Z'));
-const longDay=s=>fd(s,{weekday:'long',day:'numeric',month:'long'}),hijri=(s,shift)=>new Intl.DateTimeFormat(lang==='he'?'he-u-ca-islamic-umalqura-nu-latn':'ar-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(new Date(addDays(s,shift)+'T12:00:00Z'));
-const stamp=ms=>new Intl.DateTimeFormat(loc(),{timeZone:TZ,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hour12:false}).format(ms);
+const loc=()=>lang==='he'?'he-IL':'ar-u-nu-latn',fd=(s,o)=>fmt(loc(),{timeZone:'UTC',...o}).format(new Date(s+'T12:00:00Z'));
+const longDay=s=>fd(s,{weekday:'long',day:'numeric',month:'long'}),hijri=(s,shift)=>fmt(lang==='he'?'he-u-ca-islamic-umalqura-nu-latn':'ar-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(new Date(addDays(s,shift)+'T12:00:00Z'));
+const stamp=ms=>fmt(loc(),{timeZone:TZ,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hour12:false}).format(ms);
 // أرقام عربية (٠١٢) بتصير عادية عشان الاتصال يشتغل
 const dig=s=>String(s??'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
 const telHref=n=>'tel:'+dig(n).replace(/[^\d*+#]/g,'').replace(/#/g,'%23'),wa=n=>{const d=dig(n).replace(/\D/g,'');return 'https://wa.me/'+(d[0]==='0'?'972'+d.slice(1):d)};
@@ -27,7 +27,7 @@ const BUILTIN={news:'news',plumbers:'briefcase',directory:'directory',prayer:'mo
 const ICONS='worker saw hammer snow window truck plant tv chair ladder chain burger wrap burrito pizza falafel sushi coffee chicken steak icecream bread pasta pot cooking drink salad cake plate grapes books cart shop shirt dress shoe mobile laptop gem barber beauty flowers gift sofa car wheel fuel electric plug light wrench tools toolbox water brick paint house key tooth hospital doctor pill school backpack bank money post bus city phone mosque kaaba ball paw broom megaphone news calendar camera heart baby siren scroll directory briefcase star info'.split(' ');
 // أيقونات مجسّمة بـicons/k (Fluent Emoji من Microsoft، رخصة MIT)، والأسماء القديمة بتوصل لأقرب أيقونة
 const PH=new Set('plumber electric paint build contractor tiles gypsum wood metal alu ac roof solar fix clean garden lock lawyer accountant tax bookkeep mortgage insure estate notary engineer architect survey interior appraise physio psych diet speecht ot nurse elder vet tutor driving coach translate babysit dev graphic market photo pc tech print barber beauty catering cake sew music flowers mechanic carwash tow driver move plumbers news mosque kaaba siren report history directory city bank hospital pharmacy school books tooth garage bus shop wrap burrito burger coffee chicken drink pot plate pasta falafel icecream steak pizza bread sushi shoe gem gift ball calendar cart star shirt dress heart phone water power police fire chair ladder chain salad grapes mobile wheel fuel light tools house doctor backpack money post baby info tv'.split(' ')),PA={"worker":"contractor","saw":"wood","hammer":"metal","snow":"ac","window":"alu","truck":"move","plant":"garden","sofa":"interior","cooking":"catering","food2":"diet","laptop":"dev","car":"garage","plug":"electric","wrench":"plumber","toolbox":"plumbers","briefcase":"plumbers","brick":"build","key":"lock","pill":"pharmacy","broom":"clean","camera":"photo","scroll":"history","megaphone":"report","paw":"vet","arch":"architect","law":"lawyer"};
-const BASE=location.pathname.includes('/admin/')?'../':'',phk=k=>PH.has(k)?k:PH.has(PA[k])?PA[k]:'',pimg=(n,c='i3 pc')=>`<img class="${c}" src="${BASE}icons/k/${n}.webp" alt="" width="512" height="512" loading="lazy" decoding="async">`,img=(k,c='')=>phk(k)?pimg(phk(k),'i3 pc '+c):`<img class="i3 ${c}" src="${BASE}icons/i/${ICONS.includes(k)?k:'star'}.webp" alt="" width="56" height="56">`;
+const BASE=location.pathname.includes('/admin/')?'../':'',phk=k=>PH.has(k)?k:PH.has(PA[k])?PA[k]:'',pimg=(n,c='i3 pc',big)=>`<img class="${c}" src="${BASE}icons/${big?'k':'s'}/${n}.webp" alt="" width="300" height="300">`,img=(k,c='')=>phk(k)?pimg(phk(k),'i3 pc '+c):`<img class="i3 ${c}" src="${BASE}icons/i/${ICONS.includes(k)?k:'star'}.webp" alt="" width="56" height="56">`;
 const photo=p=>/^data\/img\/[\w.-]+$/.test(p.photo||'')?BASE+p.photo:'';
 const pic=p=>photo(p)?`<img class="i3 ph" src="${photo(p)}" alt="" loading="lazy">`:img(p.icon||DTYPES.find(x=>x.id===p.trade)?.icon||KICON[p.kind]||'star');
 // أنواع المحلات بالدليل: [قسم، معرّف، عربي، عبري، أيقونة، كلمات للبحث]
@@ -149,3 +149,15 @@ const TRADES=[["home", "plumber", "سباك", "אינסטלטור", "wrench", "�
 ["auto", "driver", "سائق وتوصيل", "נהג ומשלוחים", "bus", "تاكسي مواصلات توصيلة הסעות מונית"],
 ["auto", "move", "نقل أثاث", "הובלות", "truck", "نقليات عفش הובלה"]].map(([g,id,title,titleHe,icon,words])=>({g,id,title,titleHe,icon,words}));
 T.ar.days7=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];T.he.days7=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+
+// شريط فوق القائمة: ما في إنترنت، أو في نسخة جديدة
+Object.assign(T.ar,{net1:'ما في اتصال بالإنترنت',net2:'تأكد من الشبكة وحاول مرة ثانية. اللي انفتح قبل بيضل شغال.',net3:'حاول مرة ثانية',net4:'عم نجرّب…',net5:'رجع الاتصال',net6:'لسا ما في اتصال',new1:'في نسخة جديدة من التطبيق',new2:'حدّث'});
+Object.assign(T.he,{net1:'אין חיבור לאינטרנט',net2:'בדקו את הרשת ונסו שוב. מה שכבר נפתח ימשיך לעבוד.',net3:'ניסיון חוזר',net4:'מנסים…',net5:'החיבור חזר',net6:'עדיין אין חיבור',new1:'יש גרסה חדשה של האפליקציה',new2:'עדכון'});
+let netOff=false,hasNew=false,retryNet=async()=>navigator.onLine;
+function netBar(){let e=$('#net');if(!netOff&&!hasNew){e?.remove();return}if(!e){e=document.createElement('div');e.id='net';e.setAttribute('role','alert');document.body.append(e)}
+ e.className=netOff?'off':'';e.innerHTML=netOff?`<div><b>${t('net1')}</b><small>${t('net2')}</small></div><button data-net>${t('net3')}</button>`:`<div><b>${t('new1')}</b></div><button data-newver>${t('new2')}</button>`}
+function setOff(x){if(netOff===x)return;netOff=x;netBar();if(!x)toast(t('net5'))}
+addEventListener('offline',()=>setOff(true));addEventListener('online',()=>retryNet());
+document.addEventListener('click',async e=>{const b=e.target.closest('#net button');if(!b)return;if('newver'in b.dataset)return location.reload();b.disabled=true;b.textContent=t('net4');await Promise.all([retryNet(),new Promise(r=>setTimeout(r,500))]);if(netOff){netBar();toast(t('net6'))}});
+document.addEventListener('touchstart',()=>{},{passive:true}); // آيفون ما بيبيّن الكبسة بدونها
+if(!navigator.onLine)setOff(true);

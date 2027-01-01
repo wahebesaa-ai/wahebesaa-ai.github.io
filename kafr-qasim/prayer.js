@@ -1,8 +1,10 @@
 // أوقات الصلاة لكفر قاسم: من تقويم المساجد (prayer-table.js)، أو حساب فلكي إذا الأدمن اختار method:'calc'.
 const TZ='Asia/Jerusalem',LAT=32.1151,LON=34.9751,NAMES=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
-const ymd=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const FMT={},fmt=(l,o)=>FMT[l+JSON.stringify(o)]||=new Intl.DateTimeFormat(l,o); // عمل المنسّق بطيء، فمنحفظه
+const F_DAY=fmt('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}),F_HM=fmt('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false});
+const ymd=(d=new Date())=>F_DAY.format(d);
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
-const hm=d=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+const hm=d=>F_HM.format(d);
 const RAD=Math.PI/180,S=x=>Math.sin(x*RAD),C=x=>Math.cos(x*RAD);
 function sun(ms){const D=ms/864e5+2440587.5-2451545,g=357.529+.98560028*D,q=280.459+.98564736*D,L=q+1.915*S(g)+.02*S(2*g),e=23.439-3.6e-7*D;
  let eq=(q-Math.atan2(C(e)*S(L),C(L))/RAD)%360;if(eq>180)eq-=360;if(eq<-180)eq+=360;return{dec:Math.asin(S(e)*S(L))/RAD,eq}} // eq بالدرجات

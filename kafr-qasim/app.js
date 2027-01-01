@@ -90,7 +90,7 @@ async function startLive(){
  if(!ok)return noLive();
  stopLive();listening=true;for(const n of['deviceorientation','deviceorientationabsolute'])addEventListener(n,onTurn);wait=setTimeout(noLive,2500)}
 
-const clock=()=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+const clock=()=>fmt('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
 function left(){const c=$('#clock'),z=$('#cd');if(c)c.textContent=clock();const e=$('#left');if(!e&&!z)return;const n=nextPrayer(cfg),x=Math.max(0,Math.ceil((n.at-Date.now())/1e3)),h=x/3600|0,m=(x%3600)/60|0;
  if(z){z.textContent=`${h}:${String(m).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`;const w=mins(new Date());$('#hand').setAttribute('transform',`rotate(${ang(w)} 195 172)`);$('#togo').setAttribute('d',arc(w,mins(n.at),117));return}
  e.innerHTML=`${pname(n.k,ymd(n.at))} ${t('after')} <span class="num">${h?h+':'+String(m).padStart(2,'0'):m}:${String(x%60).padStart(2,'0')}</span>`}
@@ -98,9 +98,13 @@ function draw(){
  document.documentElement.lang=lang;document.documentElement.dir='rtl';
  $('#view').innerHTML=(V[view]||V.custom)();
  const mini=view==='plumbers'||view==='directory';document.body.classList.toggle('pros',mini);$('#tabs').innerHTML=mini?prosTabs():['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}><span>${ico(k)}</span>${t(k)}</a>`).join('');left()}
-function route(){let h=location.hash.slice(1);const prev=view+'/'+psub.join('/'),parts=h.split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}});psub=[];
+// كل صفحة بتتذكر وين كنت فيها: رجوع بيوصلك لنفس المكان، وصفحة جديدة بتبدأ من فوق
+history.scrollRestoration='manual';const trail=[],spot=[];let at=-1;
+function step(){if(at>=0)spot[at]=scrollY;const i=history.state?.i;if(i>=0&&i<trail.length&&i!==at){at=i;return spot[i]||0}if(i!==at||i===undefined){at++;trail.length=spot.length=at;history.replaceState({i:at},'')}trail[at]=location.hash||'#home';return 0}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h===(location.hash||'#home')){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}else if(a.classList.contains('back')&&trail[at-1]===h){e.preventDefault();history.back()}});
+function route(){const y=step();let h=location.hash.slice(1);const prev=view+'/'+psub.join('/'),parts=h.split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}});psub=[];
  if(['plumbers','demo','directory'].includes(parts[0])){const k=parts[1]||'';if(pbase!==parts[0]){pq='';ponly=false}pbase=parts[0];psub=k?parts.slice(1):[];ponly=ponly&&['all','t','g'].includes(k);h=parts[0]==='directory'?'directory':'plumbers'}
- const n=(VIEWS.includes(h)&&!cfg.hide?.includes(h))||secs.some(s=>s.id===h&&!s.hidden)?h:'home',ch=n+'/'+psub.join('/')!==prev;if(n!==view){pq='';hq=''}view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,0)}
+ const n=(VIEWS.includes(h)&&!cfg.hide?.includes(h))||secs.some(s=>s.id===h&&!s.hidden)?h:'home',ch=n+'/'+psub.join('/')!==prev;if(n!==view){pq='';hq=''}view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,y)}
 // بيانات جديدة وصلت: ما منلمس فورم حدا عم يكتب فيه
 function refresh(){if(document.activeElement?.id==='hq'&&hasFind()){$('#hbody').innerHTML=homeMain();return}if(document.activeElement?.id==='pq')prosUpdate();else if(view!=='report')draw()}
 
@@ -128,7 +132,16 @@ let raw='';const ORIG={ar:{...T.ar},he:{...T.he}};
 function use(txt){if(txt===raw)return;const c=JSON.parse(txt);raw=txt;posts=(c.posts||[]).filter(live).sort((a,b)=>b.at-a.at);places=(c.places||[]).filter(live);secs=c.sections||[];cfg=c.config||{};state='on';mem.set('content',txt);
  for(const l of['ar','he'])for(const k in BUILTIN)T[l][k]=cfg.titles?.[k]?.[l]||ORIG[l][k];
  const want=location.hash.slice(1);if(view!==want&&secs.some(s=>s.id===want))route();else if(!VIEWS.includes(view)&&!secs.some(s=>s.id===view&&!s.hidden)||cfg.hide?.includes(view)){location.hash='home';route()}else refresh()}
-async function load(){try{const x=await fetch('data/content.json?t='+Math.floor(Date.now()/3e4),{cache:'no-store'});if(!x.ok)throw 0;use(await x.text())}catch{if(state==='loading'){state='off';refresh()}}}
+let loading=null;
+const load=()=>loading||=(async()=>{try{const x=await fetch('data/content.json?t='+Math.floor(Date.now()/3e4),{cache:'no-store',signal:AbortSignal.timeout?.(12000)});setOff(false);if(!x.ok)throw 0;use(await x.text())}catch(e){if(e)setOff(true);if(state==='loading'){state='off';refresh()}}finally{loading=null}})();
+retryNet=load;
 try{const c=mem.get('content');if(c)use(c)}catch{}
-load();setInterval(load,3e5);document.addEventListener('visibilitychange',()=>document.hidden||load());
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();setInterval(()=>document.hidden||load(),3e5);
+// منجهّز الأيقونات بالخلفية، عشان الصفحات تفتح كاملة على طول
+const warm=[];async function warmUp(){const first=[...Object.values(BUILTIN),...Object.values(GPH),...Object.values(KICON)].map(phk).filter(Boolean),l=[...new Set([...first,...PH])];let i=0,box=null;try{box=await caches.open('kq-img-1')}catch{}
+ const go=async()=>{for(let n;n=l[i++];){const u='icons/s/'+n+'.webp';try{if(i<=40){const im=new Image();im.src=u;warm.push(im);await im.decode()}if(box&&!await box.match(u))await box.add(u)}catch{}}};go();go();go()}
+addEventListener('load',()=>setTimeout(warmUp,600));
+if('serviceWorker'in navigator){const S=navigator.serviceWorker,had=!!S.controller;let reg;S.register('sw.js').then(r=>reg=r).catch(()=>{});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();reg?.update().catch(()=>{})}});
+ // نسخة جديدة: إذا التطبيق لسا فاتح بنحدّث لحالنا، وإلا منعرض زر
+ S.addEventListener('controllerchange',()=>{if(!had)return;if(document.hidden||performance.now()<8000&&scrollY<60&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))location.reload();else{hasNew=true;netBar()}})}
