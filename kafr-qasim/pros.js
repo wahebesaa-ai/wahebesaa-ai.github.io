@@ -27,7 +27,7 @@ const psearch=()=>`<input class="search" id="pq" type="search" value="${esc(pq)}
 const pOnly=()=>`<button class="tog" data-ponly aria-pressed="${ponly}"><i></i>${t('onlyopen')}</button>`;
 const joinBox=()=>cfg.joinPhone&&!isDemo()?`<section class="join"><div><h2>${t('joinT')}</h2><p>${t('joinB')}</p></div><a class="btn" href="${esc(wa(cfg.joinPhone))}?text=${encodeURIComponent(t('helloJ'))}">${ico('chat')}${t('joinC')}</a></section>`:'';
 const cnt=n=>n?`<b class="num">${n}</b>`:'',nIn=(l,ids)=>l.filter(p=>ids.includes(p.trade)).length,inG=g=>trades().filter(r=>(r.g||'home')===g);
-const GPH={home:'contractor',law:'lawyer',eng:'architect',health:'nurse',edu:'tutor',digital:'dev',event:'flowers',auto:'mechanic'};
+const GPH={home:'house',law:'lawyer',eng:'architect',health:'nurse',edu:'tutor',digital:'dev',event:'flowers',auto:'mechanic'};
 const trow=(r,l)=>`<a class="lrow" href="${plink('t/'+encodeURIComponent(r.id))}">${pimg(tph(r))}<span><b>${esc(tx(r,'title'))}</b></span>${cnt(nIn(l,[r.id]))}${ico('back')}</a>`;
 const gcard=(href,ph,ttl,sub,n)=>`<a class="gc" href="${href}">${pimg(ph,'')}<div><b>${esc(ttl)}</b>${sub?`<small>${esc(sub)}</small>`:''}${n?`<i class="num">${n}</i>`:''}</div></a>`;
 const tcard=(r,l)=>gcard(plink('t/'+encodeURIComponent(r.id)),tph(r),tx(r,'title'),'',nIn(l,[r.id]));
@@ -37,7 +37,7 @@ function homeBody(){const l=pros();if(pq){const h=tradeHits(),f=found(l);return 
  return `<section><div class="gcs">${GROUPS.map(g=>{const x=inG(g.id);return gcard(plink('g/'+g.id),GPH[g.id],tx(g,'title'),x.slice(0,3).map(r=>tx(r,'title')).join('، '),nIn(l,x.map(r=>r.id)))}).join('')}</div></section>
  ${top.length?`<section><h2>${t('ptop')}</h2>${top.map(pcard).join('')}</section>`:''}${rest.length?`<section><h2>${t('allpros')}</h2>${rest.slice(0,6).map(pcard).join('')}${rest.length>6?`<p style="margin-top:14px"><a class="btn" style="width:100%" href="${plink('all')}">${t('all')}</a></p>`:''}</section>`:''}${l.length?'':`<p class="note" style="text-align:center;margin-top:24px">${t('nopros1')}</p>`}${joinBox()}`}
 function profile(p){const r=tradeOf(p),sv=lines(tx(p,'services')),pics=[p.photo,...(p.photos||[])].filter(x=>photo({photo:x})),a=avail(p);
- const cv=photo({photo:p.cover}),own=photo(p),w=TRADES.some(x=>x.id===r.id)&&PH.has(r.id),cover=cv?`<img class="cover" src="${cv}" alt="">`:`<img class="cover" src="icons/p/${tph(r,p.icon)}${w&&!phk(p.icon)?'-w':''}.webp" alt="">`;
+ const cv=photo({photo:p.cover}),own=photo(p),cover=cv?`<img class="cover" src="${cv}" alt="">`:`<div class="cover ic">${pimg(tph(r,p.icon),'')}</div>`;
  return `<div class="pface cov${own?'':' nof'}">${cover}${own?face(p):''}<h1>${esc(tx(p,'title'))}</h1><p>${esc(tx(r,'title'))}</p>${stat(p)}<div>${tags(p)}</div><div class="acts">${contact(p)}</div><div class="acts sm">${heart(p)}<button class="hrt" data-pshare="${esc(p.id)}" aria-label="${t('sharep')}"><svg viewBox="0 0 24 24" class="ico"><path d="M12 15V4m-4 4 4-4 4 4M5 13v6h14v-6"/></svg></button></div></div>
  ${p.years||tx(p,'addr')?`<div class="facts">${p.years?`<div><b class="num">${esc(p.years)}</b><small>${t('yearsx')}</small></div>`:''}${tx(p,'addr')?`<div><b>${esc(tx(p,'addr'))}</b><small>${t('areap')}</small></div>`:''}</div>`:''}
  ${sv.length?`<section><h2>${t('services')}</h2><ul class="sv">${sv.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}${tx(p,'body')?`<section><h2>${t('aboutp')}</h2><p class="pbody">${esc(tx(p,'body'))}</p></section>`:''}${p.price?`<section><h2>${t('pprice')}</h2><p class="pbody">${esc(p.price)}</p></section>`:''}
