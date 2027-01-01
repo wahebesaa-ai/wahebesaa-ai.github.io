@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.10</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.11</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -1315,6 +1315,46 @@ var HD = (function () {
     if (ov[key]) { delete ov[key]; HD.set(pk, ov); } else HD.set('hd-meal-' + dow + '-' + key, v);
   }
 
+  // A meal that was photographed shows what was actually eaten, with no swap button.
+  var ARN = { 'roasted chicken leg': 'دجاج مشوي (فخذ)', 'roasted chicken': 'دجاج مشوي', 'chicken soup': 'شوربة دجاج', 'riz bi sharia': 'رز بالشعرية', 'rice with vermicelli': 'رز بالشعرية', 'rice': 'رز', 'salad': 'سلطة', 'bread': 'خبز', 'lentil soup': 'شوربة عدس', 'vegetable soup': 'شوربة خضار' };
+  function eatenFor(d, key) {
+    var list = (HD.get('hd-eat-' + HD.ymd(d), []) || []).filter(function (x) { return x.slot === key; });
+    return list.length ? list[list.length - 1] : null;
+  }
+  function actualSection(key, e) {
+    var wrap = document.createElement('div');
+    var head = document.createElement('div');
+    head.className = 'meal-head';
+    var h = document.createElement('h3');
+    h.textContent = MEAL_LABELS[key];
+    var ok = document.createElement('small');
+    ok.className = 'kcal';
+    ok.textContent = 'تم، اللي أكلته';
+    h.appendChild(ok);
+    head.appendChild(h);
+    var items = (e.items && e.items.length ? e.items : [{ name: e.t, kcal: e.kcal, q: 1 }]).filter(function (x) { return x.q !== 0; });
+    var list = items.map(function (x) { return { n: ARN[String(x.name).toLowerCase().trim()] || x.name, k: Math.round((x.q || 1) * (x.kcal || 0)) }; });
+    var hi = -1, lo = -1;
+    if (list.length > 1) {
+      list.forEach(function (x, j) { if (hi < 0 || x.k > list[hi].k) hi = j; if (lo < 0 || x.k < list[lo].k) lo = j; });
+      if (list[hi].k === list[lo].k) { hi = -1; lo = -1; }
+    }
+    var ul = document.createElement('ul');
+    list.forEach(function (x, j) {
+      var li = document.createElement('li');
+      li.textContent = x.n + ' · ' + x.k + ' سعرة' + (j === hi ? ' (الأعلى سعرات)' : j === lo ? ' (الأقل سعرات)' : '');
+      ul.appendChild(li);
+    });
+    var total = list.reduce(function (t, x) { return t + x.k; }, 0);
+    var tot = document.createElement('p');
+    tot.className = 'muted';
+    tot.textContent = 'المجموع: ' + total + ' سعرة';
+    wrap.appendChild(head);
+    wrap.appendChild(ul);
+    wrap.appendChild(tot);
+    return wrap;
+  }
+
   // One meal block, sized to the plan, with a button that cycles through its alternatives.
   function mealSection(dow, key, meal, showKcal) {
     var label = MEAL_LABELS[key];
@@ -1392,7 +1432,7 @@ var HD = (function () {
 
     menuBox.innerHTML = '';
     var meals = HD.mealsFor(selected);
-    meals.slots.forEach(function (s) { menuBox.appendChild(mealSection(dow, s, meals[s], prof.hide === false)); });
+    meals.slots.forEach(function (s) { var ea = eatenFor(selected, s); menuBox.appendChild(ea ? actualSection(s, ea) : mealSection(dow, s, meals[s], prof.hide === false)); });
 
     boxes.forEach(function (b) {
       var i = Number(b.getAttribute('data-i'));
@@ -3310,6 +3350,8 @@ document.addEventListener('click', function (e) {
 </script>
 <script>
 (function () {
+  var setOld = HD.set;
+  HD.set = function (k) { setOld.apply(this, arguments); if (String(k).indexOf('hd-eat-') === 0) document.dispatchEvent(new Event('hd:data')); };
   // The meal card shows what was actually eaten (from the log), not the planned dishes.
   var AR = { 'roasted chicken leg': 'دجاج مشوي (فخذ)', 'roasted chicken': 'دجاج مشوي', 'chicken soup': 'شوربة دجاج', 'riz bi sharia': 'رز بالشعرية', 'rice with vermicelli': 'رز بالشعرية', 'rice': 'رز', 'salad': 'سلطة', 'bread': 'خبز', 'lentil soup': 'شوربة عدس', 'vegetable soup': 'شوربة خضار' };
   var SLOT = { breakfast: 'الفطور', lunch: 'الغداء', dinner: 'العشاء', snack: 'السناك' };
