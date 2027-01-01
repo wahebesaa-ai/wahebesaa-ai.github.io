@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.15</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.16</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2040,7 +2040,9 @@ var HD = (function () {
   var saved = 'auto';
   try { saved = localStorage.getItem(KEY) || 'auto'; } catch (e) {}
   if (ORDER.indexOf(saved) === -1) saved = 'auto';
+  saved = 'dark';
   apply(saved);
+  btn.style.display = 'none';
   btn.addEventListener('click', function () {
     var next = ORDER[(ORDER.indexOf(saved) + 1) % ORDER.length];
     saved = next;
@@ -2180,7 +2182,7 @@ var HD = (function () {
     $('sc-date').textContent = DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MON[now.getMonth()];
     $('sc-n').textContent = s.n;
     $('sc-foot').textContent = (t ? 'زيتونتك كبرت مع ' + t + ' نقطة. ' : 'هاي بذرتك. كل خطوة تكبّرها. ') +
-      (s.n ? (s.used ? 'استعملت يوم الراحة هذا الأسبوع، والسلسلة ما انكسرت.' : 'عندك يوم راحة واحد كل أسبوع بدون ما تنكسر السلسلة.') : 'اليوم ينحسب مع 4 خطوات من 6.');
+      (s.n ? (s.used ? 'استعملت يوم الراحة هذا الأسبوع، والسلسلة ما انكسرت.' : 'عندك يوم راحة واحد كل أسبوع بدون ما تنكسر السلسلة.') : 'اليوم ينحسب مع ' + hdDay.read(today()).filter(Boolean).length + ' خطوات من 6.');
   }
 
   // ---------- 1. Now: one step on top, the whole day listed below ----------
