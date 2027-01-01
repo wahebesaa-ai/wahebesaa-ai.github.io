@@ -485,7 +485,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.11</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.13</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2537,7 +2537,16 @@ var HD = (function () {
   setInterval(function () { if (prof().done && document.visibilityState === 'visible' && !pl) { if (look === null) renderScene(); hdDay.locks(); renderNow(); } }, 30000);
   document.addEventListener('visibilitychange', function () { if (prof().done && document.visibilityState === 'visible' && !pl) { hdDay.locks(); renderNow(); } });
   renderAll();
-  loadShots().then(renderAll);
+  // Meals logged before per-dish numbers existed: analyse their saved photo again, once.
+  function reanalyse() {
+    var d = today();
+    (HD.get('hd-eat-' + HD.ymd(d), []) || []).forEach(function (x) {
+      if (!x.slot || !isMeal(x.slot) || (x.items && x.items.length > 1)) return;
+      var v = shots[shotKey(d, x.slot)];
+      if (v && v.src && window.dmMeal && localStorage.getItem('auth-token')) dmMeal.read(x.slot, v.src, true);
+    });
+  }
+  loadShots().then(renderAll).then(reanalyse);
 })();
 
 (function () {
@@ -3050,7 +3059,8 @@ var HD = (function () {
   function drop(id) { delete state[id]; if (find(id)) HD.set(eatKey(), eaten().filter(function (x) { return x.id !== id; })); }
   function redraw() { render(); window.dmNow(); }
   // Our own server analyses the photo when its AI is on; otherwise the phone recognises it. Everything stays inside the app.
-  function start(id, src) {
+  function start(id, src, noLocal) {
+    var fallback = function () { if (noLocal) { if (state[id]) { delete state[id]; redraw(); } } else read(id, src); };
     if (+prof().age < 18) { state[id] = { why: 'minor', src: src }; return redraw(); }
     var tok = localStorage.getItem('auth-token'); if (!tok) return read(id, src);
     var day = eatKey(), run = Date.now(), live = function () { return state[id] && state[id].run === run; };
@@ -3059,9 +3069,9 @@ var HD = (function () {
       .then(function (x) { if (!x.ok) throw new Error('vision ' + x.status); return x.json(); })
       .then(function (j) {
         if (!live()) return;
-        if (!j.configured || !j.items.length) return read(id, src);
+        if (!j.configured || !j.items.length) return fallback();
         delete state[id]; put(day, id, j.items.map(function (x) { return { name: x.name, g: x.grams, kcal: x.kcal, q: 1 }; }), []);
-      }).catch(function (e) { console.error(e); if (live()) read(id, src); });
+      }).catch(function (e) { console.error(e); if (live()) fallback(); });
   }
   function read(id, src) {
     var day = eatKey(), run = Date.now(), done = function (w) { if (!state[id] || state[id].run !== run) return; state[id] = { why: w, src: src }; redraw(); };
