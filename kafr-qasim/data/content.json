@@ -17,7 +17,20 @@
    "cover": "data/img/myculxum1k9v.jpg"
   }
  ],
- "places": [],
+ "places": [
+  {
+   "id": "mycvymyzppiv",
+   "type": "places",
+   "at": 1798801487819,
+   "title": "شنتسيل نديم",
+   "phone": "0549401052",
+   "addr": "كفر قاسم",
+   "from": "13:04",
+   "to": "13:04",
+   "trade": "d-restaurant",
+   "kind": "food"
+  }
+ ],
  "config": {},
  "sections": []
 }
