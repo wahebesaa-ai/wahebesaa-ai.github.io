@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.26</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.27</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2423,7 +2423,7 @@ var HD = (function () {
       days++;
       done += count(d);
       var hh = HD.get('hd-health-' + HD.ymd(d), null);
-      if (hh && typeof hh === 'object') { hasH = true; km += +hh.km || 0; kcal += +hh.kcal || 0; steps += +hh.steps || 0; }
+      if (hh && typeof hh === 'object') { hasH = true; km += +hh.km || 0; kcal += (+hh.kcal > 0 ? +hh.kcal : Math.round((+hh.steps || 0) * 0.04)); steps += +hh.steps || 0; }
       else (HD.get('hd-move-' + HD.ymd(d), []) || []).forEach(function (m) { km += +m.km || 0; kcal += +m.kcal || 0; });
     }
     var all = days * 6, pct = all ? Math.round(done / all * 100) : 0;
@@ -3020,9 +3020,10 @@ var HD = (function () {
   function kcalMin(min) { return Math.round(3.3 * wkg() * min / 60); }
   function kmFromMin(min) { return min / 12; }
   function kmFromSteps(st) { return st * 0.72 / 1000; }
+  function healthKcal(h) { return (+h.kcal > 0) ? +h.kcal : Math.round((+h.steps || 0) * 0.04); }
   function inK() { return Math.round(sum(eaten(), function (x) { return x.kcal; })); }
   function healthToday() { var h = HD.get('hd-health-' + ymd(new Date()), null); return h && typeof h === 'object' ? h : null; }
-  function outK() { var h = healthToday(); return Math.round(sum(moves(), function (x) { return x.kcal; }) + (h ? (+h.kcal || 0) : 0)); }
+  function outK() { var h = healthToday(); return Math.round(sum(moves(), function (x) { return x.kcal; }) + (h ? healthKcal(h) : 0)); }
   function kmTot() { var h = healthToday(); return sum(moves(), function (x) { return x.km; }) + (h ? (+h.km || kmFromSteps(+h.steps || 0) || 0) : 0); }
 
   var pend = null, showManual = false, reading = false, last = '';
