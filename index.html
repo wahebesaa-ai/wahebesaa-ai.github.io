@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.29</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.30</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -3032,10 +3032,10 @@ var HD = (function () {
 
   function card() {
     var t = target(), i = inK(), o = outK(), z = burnGoal(),
-        leftEat = t ? t - i + o : 0,
+        leftEat = t ? t - i : 0,
         eatPct = t ? Math.min(145, Math.round(i / t * 100)) : 0,
         burnPct = z ? Math.min(100, Math.round(o / z * 100)) : 0,
-        overEat = t && i > t + o, km = kmTot();
+        overEat = t && i > t, km = kmTot();
     return '<div class="dm-card"><h3>ميزان اليوم</h3>' +
       (t ? '' : '<p class="mut" style="margin-top:-6px;margin-bottom:12px">أكمل حاسبة السعرات عشان يطلع هدفك اليومي.</p>') +
 
