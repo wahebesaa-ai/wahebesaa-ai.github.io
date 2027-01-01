@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.9</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.10</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -3328,12 +3328,20 @@ document.addEventListener('click', function (e) {
         if (el.querySelector && el.querySelector('button')) { el.querySelectorAll('ul,ol').forEach(function (u) { u.style.display = 'none'; }); return; }
         if (el.tagName === 'UL' || el.tagName === 'OL' || /المجموع|roasted|riz|soup/i.test(el.textContent)) el.style.display = 'none';
       });
-      var rows = [], total = 0;
+      var list = [], total = 0;
       es.forEach(function (x) {
         (x.items && x.items.length ? x.items : [{ name: x.t, kcal: x.kcal, q: 1 }]).forEach(function (i) {
-          var k = Math.round((i.q || 1) * (i.kcal || 0)); total += k;
-          rows.push('<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><span>' + esc2(ar(i.name)) + '</span><b>' + k + ' سعرة</b></div>');
+          var k = Math.round((i.q || 1) * (i.kcal || 0)); total += k; list.push({ n: ar(i.name), k: k });
         });
+      });
+      var hi = -1, lo = -1;
+      if (list.length > 1) {
+        list.forEach(function (x, j) { if (hi < 0 || x.k > list[hi].k) hi = j; if (lo < 0 || x.k < list[lo].k) lo = j; });
+        if (list[hi].k === list[lo].k) { hi = -1; lo = -1; }
+      }
+      var rows = list.map(function (x, j) {
+        var tag = j === hi ? ' <small style="color:#fb923c;font-weight:700">· الأعلى سعرات</small>' : j === lo ? ' <small style="color:#34d399;font-weight:700">· الأقل سعرات</small>' : '';
+        return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)"><span>' + esc2(x.n) + tag + '</span><b>' + x.k + ' سعرة</b></div>';
       });
       var box = document.createElement('div'); box.className = 'dm-eaten';
       box.innerHTML = '<div style="margin:10px 0">' + rows.join('') + '<div style="display:flex;justify-content:space-between;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.18);font-weight:900"><span>المجموع</span><span>' + total + ' سعرة</span></div></div>';
