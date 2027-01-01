@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.7</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.8</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2931,7 +2931,7 @@ var HD = (function () {
       Object.keys(state).filter(function (k) { return k[0] === 'x'; }).concat(eaten().filter(function (x) { return x.id && x.id[0] === 'x' && !state[x.id]; }).slice(-1).map(function (x) { return x.id; })).map(status).join('') +
       '<div class="quickadd"><input id="qa-name" placeholder="اسم أي مشروب أو أكل" maxlength="40"><input id="qa-kcal" type="number" inputmode="numeric" placeholder="سعرات" min="1"><button type="button" id="qa-go">أضف</button></div>' +
       (eaten().length ? '<details class="logbox" open><summary>📋 سجل الأكل</summary><ul class="list">' + eaten().map(function (x, n) {
-        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-del-eat="' + n + '">حذف</button></span>' + (x.items && x.items.filter(function (i) { return i.q; }).length > 1 ? '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.85rem">' + x.items.map(function (i, ix) { return '<span style="opacity:.85">' + esc(i.name) + ': ' + Math.round(i.q * (i.kcal || 0)) + ' سعرة <button data-edit-item="' + n + ':' + ix + '" style="height:24px;min-width:0;padding:0 8px;border-radius:10px;font-size:.75rem">تعديل</button></span>'; }).join('') + '<b style="width:100%">المجموع: ' + Math.round(x.kcal) + ' سعرة</b></div>' : '') + '</li>';
+        return '<li><span>🍽 ' + (x.slot ? SLOT_NAME[x.slot] + ': ' : '') + esc(x.t) + '</span><span>' + Math.round(x.kcal) + ' سعرة<button data-edit-eat="' + n + '">تعديل</button><button data-add-item="' + n + '">+ صنف</button><button data-del-eat="' + n + '">حذف</button></span>' + (x.items && x.items.filter(function (i) { return i.q; }).length > 1 ? '<div style="width:100%;display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:.85rem">' + x.items.map(function (i, ix) { return '<span style="opacity:.85">' + esc(i.name) + ': ' + Math.round(i.q * (i.kcal || 0)) + ' سعرة <button data-edit-item="' + n + ':' + ix + '" style="height:24px;min-width:0;padding:0 8px;border-radius:10px;font-size:.75rem">تعديل</button></span>'; }).join('') + '<b style="width:100%">المجموع: ' + Math.round(x.kcal) + ' سعرة</b></div>' : '') + '</li>';
       }).join('') + '</ul></details>' : '') +
       (moves().length ? '<details class="logbox" open><summary>📋 سجل الحركة</summary><ul class="list">' + moves().map(function (x, n) {
         return '<li><span>🔥 ' + esc(x.t || 'مشي') + (x.min ? ' · ' + x.min + ' دقيقة' : '') + (x.km ? ' · ' + (+x.km).toFixed(2) + ' كم' : '') + '</span><span>' + x.kcal + ' سعرة<button data-del-move="' + n + '">حذف</button></span></li>';
@@ -3287,6 +3287,21 @@ document.addEventListener('click', function (e) {
   var val = c.trim() === '' ? auto : +c; if (!(val >= 0)) return;
   it.name = nm; it.kcal = Math.round(val); it.q = 1;
   x.items = x.items.map(function (y) { return y; });
+  x.t = x.items.map(function (y) { return y.name; }).join('، ');
+  x.kcal = Math.round(x.items.reduce(function (s, y) { return s + (y.q || 0) * (y.kcal || 0); }, 0));
+  a[n] = x; HD.set(k, a); location.reload();
+});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-add-item]'); if (!b) return;
+  var n = +b.getAttribute('data-add-item'), k = 'hd-eat-' + HD.ymd(new Date()), a = HD.get(k, []) || [], x = a[n];
+  if (!x) return;
+  var nm = prompt('اسم الصنف اللي أكلته (رز، شوربة، سلطة...)', ''); if (nm === null) return; nm = nm.trim(); if (!nm) return;
+  var auto = kcalFor(nm, 0), c = prompt('سعرات الصنف', auto ? String(Math.round(auto)) : ''); if (c === null) return;
+  var val = c.trim() === '' ? auto : +c; if (!(val >= 0)) return;
+  if (!x.items || !x.items.length) x.items = [{ name: x.t || 'وجبة', kcal: Math.round(x.kcal || 0), q: 1 }];
+  x.items.push({ name: nm, kcal: Math.round(val), q: 1 });
   x.t = x.items.map(function (y) { return y.name; }).join('، ');
   x.kcal = Math.round(x.items.reduce(function (s, y) { return s + (y.q || 0) * (y.kcal || 0); }, 0));
   a[n] = x; HD.set(k, a); location.reload();
