@@ -225,7 +225,7 @@ prayer:()=>`<section style="margin-top:24px"><h2>${t('adj')}</h2><form id="cf" s
 };
 
 function draw(){document.documentElement.lang=lang;document.documentElement.dir='rtl';draft||=blank('news');
- const n=places.filter(p=>p.check).length,H=`<header class="bar"><div class="wrap"><div class="top"><b>${t('admin')}</b>${langBtn()}</div><p>${t('adminSub')}</p></div></header>`;
+ const n=places.filter(p=>p.check).length,H=`<header class="bar"><div class="wrap"><div class="top"><a class="back" href="../">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${t('admin')}</h1><p>${t('adminSub')}</p></div></header>`;
  $('#view').innerHTML=H+'<div class="wrap">'+(state==='login'?`<section style="margin-top:24px"><h2>${t('ownT')}</h2><p style="margin-top:6px">${t('ownB')}</p><ol style="padding-inline-start:22px;margin:14px 0">${['s1','s2','s3','s4'].map(k=>`<li style="margin-bottom:8px">${t(k)}</li>`).join('')}</ol><p style="margin-bottom:20px"><a class="btn" href="${NEW}" target="_blank" rel="noopener">${t('mk')}</a></p><form id="lf"><label>${t('key')}<input id="key" type="password" dir="ltr" autocomplete="off" required></label><div><button class="btn main">${t('enter')}</button></div></form></section>`
  :state==='loading'?`<section><p class="empty">${t('loading')}</p></section>`
  :state==='net'?`<section><div class="empty"><p>${t('net')}</p><div class="acts"><button class="btn" data-again>${t('again')}</button><button class="btn" data-out>${t('out')}</button></div></div></section>`
