@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.20</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.21</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2436,7 +2436,7 @@ var HD = (function () {
     var rr = HD.get('hd-ram', {}) || {}, ramOn = !!rr.on;
     var ram = '<div class="ach-list" style="margin-bottom:12px"><div class="ach-row"><span>وضع رمضان: ' + (ramOn ? 'شغّال من ' + rr.start : 'مطفي') + '</span><button type="button" class="seg" data-ram style="min-height:36px;padding:4px 12px">' + (ramOn ? 'وقّفه' : 'شغّله الآن') + '</button></div></div>';
     var monthGoal = achPeriod === 'month' ? '<div class="ach-row"><span>الهدف للشهر كامل</span><b>' + (new Date(r.start.getFullYear(), r.start.getMonth() + 1, 0).getDate() * 6) + ' خطوة</b></div>' : '';
-    var hlink = '<div class="ach-list" style="margin-bottom:12px"><div class="ach-row"><span>ربط الهيلث بالتطبيق</span><button type="button" class="seg" data-hkey style="min-height:36px;padding:4px 12px">أنشئ الرابط</button></div><div id="hkey-box"></div></div>';
+    var hlink = '<div class="ach-list" style="margin-bottom:12px"><div class="ach-row"><span>ربط الهيلث بالتطبيق</span><button type="button" class="seg" data-hkey style="min-height:36px;padding:4px 12px">أنشئ الرابط</button></div><div class="ach-row"><span>حدّث الأرقام من الهيلث الآن</span><a class="seg" href="shortcuts://run-shortcut?name=%D9%86%D9%85%D8%B7%20%D8%AD%D9%8A%D8%A7%D8%A9" style="min-height:36px;padding:4px 12px;display:inline-flex;align-items:center;text-decoration:none">شغّل الاختصار</a></div><div id="hkey-box"></div></div>';
     top.innerHTML = hlink + ram + seg + '<h3 style="margin:14px 0 4px">' + ACH_NAME[achPeriod] + '</h3><div class="ach-list">' + monthGoal +
       '<div class="ach-row"><span>أنجزت</span><b>' + done + ' من ' + all + ' خطوة</b></div>' +
       '<div class="ach-row"><span>نسبة الإنجاز</span><b>' + pct + '٪</b></div>' +
