@@ -1,6 +1,6 @@
-let view='home',state='loading',posts=[],places=[],secs=[],cfg={},dayOff=0,cat='all',sunUp=false,q='',hq='';
+let view='home',state='loading',posts=[],places=[],secs=[],cfg={},dayOff=0,sunUp=false,hq='';
 let rep=mem.get('report',{kind:'pothole',where:'',details:''}),mapsQ=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s+' כפר קאסם');
-const VIEWS=['home','news','plumbers','directory','prayer','qibla','report','emergency','history','about'];
+const VIEWS=['home','news','plumbers','directory','prayer','qibla','report','emergency','history','settings','about'];
 const bar=(k,sub,cls='')=>`<header class="bar ${cls}"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><div class="ttl"><div><h1>${t(k)}</h1><p>${t(sub)}</p></div>${img(secIcon(k),'hp')}</div></div></header>`;
 const head=(k,to)=>`<div class="head"><h2>${t(k)}</h2><a href="#${to}">${t('all')}</a></div>`;
 
@@ -23,16 +23,19 @@ function dial(pt,now,on){const m=Object.fromEntries(NAMES.map(k=>[k,mins(pt[k])]
  ${now?'<path id="togo" fill="none" stroke-width="3" stroke-linecap="round"/>':''}
  ${NAMES.map(k=>{const[x,y]=polar(m[k],R),[u,v]=polar(m[k],150);return `<circle cx="${x}" cy="${y}" r="4.500" class="dot"/><g class="pill${now&&on(k)?' on':''}" transform="translate(${u} ${v})"><rect x="-35" y="-21" width="70" height="42" rx="13"/><text y="-4">${pname(k,ymd(pt[k]))}</text><text class="tm" y="14">${hm(pt[k])}</text></g>`}).join('')}
  ${now?`<g id="hand"><circle cx="195" cy="68" r="13"/>${now>pt.sunrise&&now<pt.maghrib?'<circle cx="195" cy="68" r="6.500" class="m"/>':'<path d="M197 60a8.500 8.500 0 1 0 6.500 11.500 7 7 0 0 1-6.500-11.500z" class="m"/>'}</g>`:''}</svg>`}
+Object.assign(T.ar,{settings:'الإعدادات',langT:'اللغة',dark:'داكن',light1:'فاتح',verT:'رقم النسخة',verOld:'النسخ اللي قبل'});Object.assign(T.he,{settings:'הגדרות',langT:'שפה',dark:'כהה',light1:'בהיר',verT:'מספר גרסה',verOld:'גרסאות קודמות'});
+const verLi=l=>l.map(v=>`<li><b class="num">${v[0]}</b><div>${esc(v[lang==='he'?3:2])}<small><span class="num">${v[1]}</span></small></div></li>`).join('');
 const MAG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>';
 const BIG=['plumbers','directory'],pic3=s=>img(secIcon(s.id)),tile=s=>`<a href="#${esc(s.id)}">${pic3(s)}<span>${esc(s.name)}</span></a>`;
 // البحث بالرئيسية: مهن، مهنيين، محلات وأرقام سوا
 function homeFind(){const w=norm(hq).split(' ').filter(Boolean),old=pq,pb=pbase;pq=hq;pbase='plumbers';const pros1=cfg.hide?.includes('plumbers')?[]:found(pros()),tr=cfg.hide?.includes('plumbers')?[]:tradeHits().slice(0,4),l=pros(),
- pl=cfg.hide?.includes('directory')?[]:places.map(own).filter(p=>w.every(x=>norm([p.ar,p.he,p.note,p.tel,p.addr,T.ar[p.k],T.he[p.k]].flat().join(' ')).includes(x))).slice(0,20);
- const h=`${tr.length?`<section><h2>${t('trades')}</h2><div class="lst">${tr.map(x=>trow(x,l)).join('')}</div></section>`:''}${pros1.length?`<section><h2>${t('plumbers')}</h2>${pros1.slice(0,5).map(pcard).join('')}</section>`:''}${pl.length?`<section><h2>${t('directory')}</h2>${pl.map(row).join('')}</section>`:''}`;pq=old;pbase=pb;return h||`<p class="empty" style="margin-top:18px">${t('nores')}</p>`}
+ prosH=pros1.slice(0,5).map(pcard).join(''),trH=tr.map(x=>trow(x,l)).join('');
+ pbase='directory';const dl=cfg.hide?.includes('directory')?[]:pros(),dt=tradeHits().filter(x=>nIn(dl,[x.id])).slice(0,3).map(x=>trow(x,dl)).join(''),pl=w.length?found(dl).slice(0,20).map(pcard).join(''):'';
+ const h=`${tr.length?`<section><h2>${t('trades')}</h2><div class="lst">${trH}</div></section>`:''}${pros1.length?`<section><h2>${t('plumbers')}</h2>${prosH}</section>`:''}${dt||pl?`<section><h2>${t('directory')}</h2>${dt?`<div class="lst" style="margin-top:10px">${dt}</div>`:''}${pl}</section>`:''}`;pq=old;pbase=pb;return h||`<p class="empty" style="margin-top:18px">${t('nores')}</p>`}
 // البحث بيظهر بس لما يكون في محلات أو مهنيين
 const hasFind=()=>!!hq||places.length>0||pros().length>0;
 function homeMain(){if(norm(hq))return homeFind();const s=shown(),b=s.filter(x=>BIG.includes(x.id)).sort((x,y)=>BIG.indexOf(x.id)-BIG.indexOf(y.id));
- return `${b.length?`<div class="big2">${b.map(x=>`<a href="#${x.id}">${pic3(x)}<div><b>${esc(x.name)}</b><small>${t('sub_'+x.id)}</small></div></a>`).join('')}</div>`:''}<div class="tiles">${s.filter(x=>!BIG.includes(x.id)).map(tile).join('')}</div>${cfg.hide?.includes('news')||!posts.some(p=>p.type==='news')?'':`<section>${head('lastnews','news')}${feed('news',3)}</section>`}<p style="margin-top:26px"><a href="#about" style="display:inline-block;padding:10px 0">${t('about')}</a></p>`}
+ return `${b.length?`<div class="big2">${b.map(x=>`<a href="#${x.id}">${pic3(x)}<div><b>${esc(x.name)}</b><small>${t('sub_'+x.id)}</small></div></a>`).join('')}</div>`:''}<div class="tiles">${s.filter(x=>!BIG.includes(x.id)).map(tile).join('')}</div>${cfg.hide?.includes('news')||!posts.some(p=>p.type==='news')?'':`<section>${head('lastnews','news')}${feed('news',3)}</section>`}<p style="margin-top:26px"><a href="#settings" style="display:inline-block;padding:10px 0">${t('settings')}</a> <span class="note">· ${verLine()}</span></p>`}
 const V={
 home(){const now=new Date(),day=ymd(now),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now),nd=ymd(n.at);
  return `<header class="hero"><div class="pic">${scene(pt,now)}<div class="in"><div class="top">${LOGO}<b>${t('app')}</b>${langBtn()}</div><div class="next"><p>${t('nextp')}: ${pname(n.k,nd)}</p><strong class="num">${hm(n.at)}</strong><p id="left" role="timer"></p></div></div></div><div class="prayers"><ol>${NAMES.filter(k=>k!=='sunrise').map(k=>`<li${k===n.k?' class="on"':''}>${pname(k,nd)}<b class="num">${hm(prayerTimes(nd,cfg)[k])}</b></li>`).join('')}</ol></div></header>
@@ -40,7 +43,7 @@ home(){const now=new Date(),day=ymd(now),pt=prayerTimes(day,cfg),n=nextPrayer(cf
 news:()=>bar('news','newsSub')+`<div class="wrap"><section>${feed('news')}</section><section><h2>${t('sites')}</h2>${links(SITES)}</section></div>`,
 plumbers:()=>prosView(),
 custom(){const s=secs.find(x=>x.id===view);return `<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><div class="ttl"><div><h1>${esc(tx(s,'title'))}</h1>${tx(s,'body')?`<p>${esc(tx(s,'body'))}</p>`:''}</div></div></div></header><div class="wrap"><section>${feed(s.id)}</section></div>`},
-directory:()=>bar('directory','dirSub')+(!places.length?`<div class="wrap"><p class="empty" style="margin-top:20px">${t(state==='on'?'nodir':state==='off'?'offline':'loading')}</p></div>`:`<div class="wrap" style="padding-top:18px"><input class="search" id="q" type="search" value="${esc(q)}" placeholder="${t('search')}" aria-label="${t('search')}"><div class="chips" id="cats">${['all',...KINDS.filter(k=>cat===k||places.some(p=>p.kind===k))].map(k=>`<button data-cat="${k}" aria-pressed="${cat===k}">${k==='all'?t('everything'):t(k)}</button>`).join('')}</div><div id="list">${dir()}</div>${places.some(p=>p.check)?`<p class="note">${t('verify')}</p>`:''}</div>`),
+directory:()=>prosView(),
 prayer(){const now=new Date(),day=addDays(ymd(now),dayOff),pt=prayerTimes(day,cfg),n=nextPrayer(cfg,now),on=k=>k===n.k&&+pt[k]===+n.at;if(!dayOff&&n.at>pt.isha)pt.fajr=n.at; // بعد العشاء منعرض فجر بكرا
  return `<header class="sky"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1 class="vh">${t('prayer')}</h1>
  <div class="day"><button data-day="-1" aria-label="${t('prev')}">${ico('back')}</button><div><b>${dayOff?'':t('today')+'، '}${longDay(day)}</b><small>${hijri(day,+cfg.hijri||0)}</small></div><button data-day="1" aria-label="${t('nextd')}">${ico('back')}</button></div>
@@ -55,17 +58,15 @@ qibla(){const s=sunPos(),up=s.alt>4,rot=sunUp&&up?-s.az:0,pt=(deg,R)=>{const x=(
 report:()=>bar('report','reportSub')+`<div class="wrap" style="padding-top:20px"><form id="rf"><fieldset><legend>${t('what')}</legend><div class="chips" style="margin:0">${['pothole','light','trash','sewage','animal','otherp'].map(k=>`<button type="button" data-rk="${k}" aria-pressed="${rep.kind===k}">${t(k)}</button>`).join('')}</div></fieldset><label>${t('where')}<input id="r-where" value="${esc(rep.where)}" placeholder="${t('whereph')}"></label><label>${t('details')}<textarea id="r-details" rows="3" placeholder="${t('detailsph')}">${esc(rep.details)}</textarea></label></form><section style="margin-top:24px"><h2 style="margin-bottom:10px">${t('preview')}</h2><div class="msg" id="msg">${esc(repText())}</div><div class="acts"><a class="btn main" href="tel:*3595">${ico('phone')}${t('callcity')} <span class="num">*3595</span></a><button class="btn" data-copy>${ico('copy')}${t('copy')}</button></div><p class="note">${t('rnote')}</p><p class="note" style="color:var(--redtext);font-weight:500">${t('danger')}</p></section></div>`,
 history:()=>bar('history','historySub')+`<div class="wrap"><ol class="tl">${HISTORY.map(h=>`<li${h[4]?' class="mark"':''}><b class="num">${h[lang==='he'?1:0]}</b><p>${h[lang==='he'?3:2]}</p></li>`).join('')}</ol><section><h2>${t('srcs')}</h2>${links(HSRC)}</section></div>`,
 emergency:()=>bar('emergency','sosSub','red')+`<div class="wrap"><section style="margin-top:20px"><div class="sosgrid">${SOS.map(s=>`<a href="tel:${s[0]}">${pimg(s[3],'')}<b class="num">${s[0]}</b>${s[lang==='he'?2:1]}</a>`).join('')}</div></section><section><h2>${t('more')}</h2>${LINES.map(x=>row({...x,pic:pimg(x.ph)})).join('')}</section>${places.some(p=>p.em&&p.phone)?`<section><h2>${t('near')}</h2>${places.filter(p=>p.em&&p.phone).map(own).map(row).join('')}</section>`:''}</div>`,
-about:()=>`<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${t('app')}</h1><p>${t('aboutT')}</p></div></header><div class="wrap"><section><p>${t('aboutB')}</p></section><section><h2>${t('homeT')}</h2><p style="margin-top:6px">${t('homeB')}</p></section><section><h2>${t('srcT')}</h2>${places.some(p=>p.check)?`<p class="note" style="margin-top:6px">${t('verify')}</p>`:''}${links(SOURCES)}<p class="note">${t('pnote')}</p></section></div>`,
+settings:()=>`<header class="bar"><div class="wrap"><div class="top"><a class="back" href="#home">${ico('back')}${t('home')}</a>${langBtn()}</div><h1>${t('settings')}</h1><p>${t('app')}</p></div></header><div class="wrap"><section style="margin-top:14px"><button class="row set" data-look><div><b>${t('look')}</b></div><span class="tag">${t(isDark()?'dark':'light1')}</span></button><button class="row set" data-lang><div><b>${t('langT')}</b></div><span class="tag">${t('other')}</span></button></section>
+ <section><h2>${t('verT')}</h2><div class="row" style="display:block"><h3 style="font-size:22px">${verLine()}</h3><ol class="vers">${verLi(VERSIONS.slice(0,3))}</ol><details><summary>${t('verOld')}</summary><ol class="vers" style="margin:0">${verLi(VERSIONS.slice(3))}</ol></details></div></section>
+ <section><h2>${t('about')}</h2><p style="margin-top:6px"><b>${t('aboutT')}</b></p><p>${t('aboutB')}</p></section><section><h2>${t('homeT')}</h2><p style="margin-top:6px">${t('homeB')}</p></section><section><h2>${t('srcT')}</h2>${places.some(p=>p.check)?`<p class="note" style="margin-top:6px">${t('verify')}</p>`:''}${links(SOURCES)}<p class="note">${t('pnote')}</p></section></div>`,
+about:()=>V.settings(),
 };
 const own=p=>({k:p.kind,ar:p.title||p.titleHe,he:p.titleHe||p.title,addr:tx(p,'addr'),map:p.addrHe||p.addr,tel:p.phone,ext:p.ext,note:tx(p,'body'),check:p.check,ad:p.ad,link:https(p.link),info:p.info,pic:pic(p)});
 function row(p){
  return `<div class="row">${p.pic||''}<div><b>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(nm(p))}</a>`:esc(nm(p))}</b>${p.tel?`<small><span class="num tel">${esc(p.tel)}</span></small>`:''}${p.note?`<small>${esc(p.note)}</small>`:''}${p.addr?`<small>${/^(كفر قاسم|כפר קאסם)$/.test(p.addr)?esc(p.addr):`<a href="${esc(mapsQ(p.map))}">${esc(p.addr)}</a>`}</small>`:''}${p.ext?`<small>${t('ext')} <span class="num">${esc(p.ext)}</span></small>`:''}${p.tel||p.info?'':`<small>${t('nophone')}</small>`}${p.ad||p.check?`<small>${p.ad?`<span class="tag">${t('ad')}</span> `:''}${p.check?`<span class="tag chk">${t('check')}</span>`:''}</small>`:''}</div>${p.tel?`<a class="rcall" href="${esc(telHref(p.tel))}" aria-label="${t('call')} ${esc(nm(p))}">${ico('phone')}</a>`:''}</div>`}
 const norm=s=>dig(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[-\s]+/g,' ').trim();
-function dir(){
- const s=norm(q),w=s?s.split(' '):[];
- const l=places.map(own).filter(p=>(cat==='all'||p.k===cat)&&w.every(x=>norm([p.ar,p.he,p.note,p.tel,p.addr,T.ar[p.k],T.he[p.k]].flat(2).join(' ')).includes(x)));
- if(!l.length)return `<p class="empty" style="margin-top:18px">${q?t('nores'):t('nothing')}</p>`;
- return KINDS.map(k=>[k,l.filter(p=>p.k===k)]).filter(x=>x[1].length).map(([k,x])=>`<div class="group"><h2>${t(k)}</h2>${x.map(row).join('')}</div>`).join('')}
 const repText=()=>[t('report1'),`${t('type')}: ${t(rep.kind)}`,`${t('place')}: ${rep.where||'…'}`,rep.details].filter(Boolean).join('\n');
 
 // بوصلة حية: بتشتغل بالمتصفح. آيفون بيطلب إذن بعد كبسة الزر.
@@ -96,16 +97,15 @@ function left(){const c=$('#clock'),z=$('#cd');if(c)c.textContent=clock();const 
 function draw(){
  document.documentElement.lang=lang;document.documentElement.dir='rtl';
  $('#view').innerHTML=(V[view]||V.custom)();
- document.body.classList.toggle('pros',view==='plumbers');$('#tabs').innerHTML=view==='plumbers'?prosTabs():['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}><span>${ico(k)}</span>${t(k)}</a>`).join('');left()}
+ const mini=view==='plumbers'||view==='directory';document.body.classList.toggle('pros',mini);$('#tabs').innerHTML=mini?prosTabs():['home','news','directory','prayer','emergency'].filter(k=>!cfg.hide?.includes(k)).map(k=>`<a href="#${k}"${k==='emergency'?' class="sos"':''}${view===k?' aria-current="page"':''}><span>${ico(k)}</span>${t(k)}</a>`).join('');left()}
 function route(){let h=location.hash.slice(1);const prev=view+'/'+psub.join('/'),parts=h.split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}});psub=[];
- if(parts[0]==='plumbers'||parts[0]==='demo'){const k=parts[1]||'';if(pbase!==parts[0]){pq='';ponly=false}pbase=parts[0];psub=k?parts.slice(1):[];if(k!=='all'&&k!=='')ponly=ponly&&k==='t';h='plumbers'}
+ if(['plumbers','demo','directory'].includes(parts[0])){const k=parts[1]||'';if(pbase!==parts[0]){pq='';ponly=false}pbase=parts[0];psub=k?parts.slice(1):[];ponly=ponly&&['all','t','g'].includes(k);h=parts[0]==='directory'?'directory':'plumbers'}
  const n=(VIEWS.includes(h)&&!cfg.hide?.includes(h))||secs.some(s=>s.id===h&&!s.hidden)?h:'home',ch=n+'/'+psub.join('/')!==prev;if(n!==view){pq='';hq=''}view=n;if(ch){dayOff=0;sunUp=false;stopLive()}draw();if(ch)scrollTo(0,0)}
 // بيانات جديدة وصلت: ما منلمس فورم حدا عم يكتب فيه
-function refresh(){if(document.activeElement?.id==='hq'&&hasFind()){$('#hbody').innerHTML=homeMain();return}if(document.activeElement?.id==='pq')prosUpdate();else if(view==='directory'&&$('#list')&&places.length){if($('#list'))$('#list').innerHTML=dir()}else if(view!=='report')draw()}
+function refresh(){if(document.activeElement?.id==='hq'&&hasFind()){$('#hbody').innerHTML=homeMain();return}if(document.activeElement?.id==='pq')prosUpdate();else if(view!=='report')draw()}
 
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('lang'in d){lang=lang==='ar'?'he':'ar';mem.set('lang',lang);draw()}
- else if(d.cat){cat=d.cat;press(b);$('#list').innerHTML=dir()}
  else if('sun'in d){stopLive();sunUp=!sunUp;draw()}
  else if('live'in d)startLive();
 
@@ -117,9 +117,9 @@ const press=b=>b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute
 const saveRep=()=>{mem.set('report',rep);$('#msg').textContent=repText()};
 document.addEventListener('input',e=>{const x=e.target;
  if(x.id==='hq'){hq=x.value;$('#hbody').innerHTML=homeMain()}
- else if(x.id==='q'){q=x.value;$('#list').innerHTML=dir()}
  else if(x.id==='r-where'||x.id==='r-details'){rep[x.id.slice(2)]=x.value;saveRep()}});
 document.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{if(e.target.closest('[data-look]')&&['settings','about'].includes(view))draw()});
 addEventListener('hashchange',route);route();
 let lastKey='',tick=0;setInterval(left,1000);setInterval(()=>{const k=ymd()+nextPrayer(cfg).k;if(lastKey&&k!==lastKey&&(view==='home'&&!hq||view==='prayer'))draw();else if(view==='qibla'&&!sunUp&&!heard&&++tick%20===0)draw();lastKey=k},15000);
 
