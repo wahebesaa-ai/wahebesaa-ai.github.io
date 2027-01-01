@@ -484,7 +484,7 @@ body.out .brand { font-size: 1.15rem; color: #12302a; background: rgba(255,255,2
 
 <div class="wrap">
   <div class="topbar">
-    <span class="brand">نمط حياة <small class="ver">v1.4.19</small></span>
+    <span class="brand">نمط حياة <small class="ver">v1.4.20</small></span>
     <div class="tools">
       <button type="button" id="size-btn" class="theme-btn size-btn" aria-label="حجم الخط">Aa</button>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -2418,11 +2418,13 @@ var HD = (function () {
   function renderAchieve() {
     var top = document.getElementById('ach-top'), sts = document.getElementById('ach-stats');
     if (!top || !sts) return;
-    var r = achRange(achPeriod), days = 0, done = 0, km = 0, kcal = 0;
+    var r = achRange(achPeriod), days = 0, done = 0, km = 0, kcal = 0, steps = 0, hasH = false;
     for (var d = r.start; d <= r.end; d = add(d, 1)) {
       days++;
       done += count(d);
-      (HD.get('hd-move-' + HD.ymd(d), []) || []).forEach(function (m) { km += +m.km || 0; kcal += +m.kcal || 0; });
+      var hh = HD.get('hd-health-' + HD.ymd(d), null);
+      if (hh && typeof hh === 'object') { hasH = true; km += +hh.km || 0; kcal += +hh.kcal || 0; steps += +hh.steps || 0; }
+      else (HD.get('hd-move-' + HD.ymd(d), []) || []).forEach(function (m) { km += +m.km || 0; kcal += +m.kcal || 0; });
     }
     var all = days * 6, pct = all ? Math.round(done / all * 100) : 0;
     var wk = HD.get('hd-weight', []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -2434,12 +2436,23 @@ var HD = (function () {
     var rr = HD.get('hd-ram', {}) || {}, ramOn = !!rr.on;
     var ram = '<div class="ach-list" style="margin-bottom:12px"><div class="ach-row"><span>وضع رمضان: ' + (ramOn ? 'شغّال من ' + rr.start : 'مطفي') + '</span><button type="button" class="seg" data-ram style="min-height:36px;padding:4px 12px">' + (ramOn ? 'وقّفه' : 'شغّله الآن') + '</button></div></div>';
     var monthGoal = achPeriod === 'month' ? '<div class="ach-row"><span>الهدف للشهر كامل</span><b>' + (new Date(r.start.getFullYear(), r.start.getMonth() + 1, 0).getDate() * 6) + ' خطوة</b></div>' : '';
-    top.innerHTML = ram + seg + '<h3 style="margin:14px 0 4px">' + ACH_NAME[achPeriod] + '</h3><div class="ach-list">' + monthGoal +
+    var hlink = '<div class="ach-list" style="margin-bottom:12px"><div class="ach-row"><span>ربط الهيلث بالتطبيق</span><button type="button" class="seg" data-hkey style="min-height:36px;padding:4px 12px">أنشئ الرابط</button></div><div id="hkey-box"></div></div>';
+    top.innerHTML = hlink + ram + seg + '<h3 style="margin:14px 0 4px">' + ACH_NAME[achPeriod] + '</h3><div class="ach-list">' + monthGoal +
       '<div class="ach-row"><span>أنجزت</span><b>' + done + ' من ' + all + ' خطوة</b></div>' +
       '<div class="ach-row"><span>نسبة الإنجاز</span><b>' + pct + '٪</b></div>' +
       '<div class="ach-row"><span>مشيت</span><b>' + km.toFixed(2) + ' كم</b></div>' +
-      '<div class="ach-row"><span>حرقت من الحركة</span><b>' + Math.round(kcal) + ' سعرة</b></div></div>' +
+      '<div class="ach-row"><span>حرقت من الحركة</span><b>' + Math.round(kcal) + ' سعرة</b></div>' +
+      (hasH ? '<div class="ach-row"><span>الخطوات من الهيلث</span><b>' + Math.round(steps) + '</b></div>' : '') + '</div>' +
       '<h3 style="margin:14px 0 4px">الوزن</h3><div class="ach-list"><div class="ach-row"><span>من أول وزن لآخر وزن</span><b>' + wTxt + '</b></div></div>';
+    var hBtn = top.querySelector('[data-hkey]');
+    if (hBtn) hBtn.addEventListener('click', function () {
+      var box = document.getElementById('hkey-box');
+      api('/api/health-key', 'POST', {}).then(function (j) {
+        box.innerHTML = '<p class="muted">انسخ هالرمز واحفظه في الاختصار. ما بينعرض مرة ثانية، وإذا أنشأت رمز جديد القديم بيوقف.</p><input readonly value="' + esc(j.key) + '" style="width:100%;direction:ltr">';
+      }).catch(function () {
+        box.innerHTML = '<p class="muted">ما قدرت أنشئ الرمز. سجّل دخولك وجرّب مرة ثانية.</p>';
+      });
+    });
     var ramBtn = top.querySelector('[data-ram]');
     if (ramBtn) ramBtn.addEventListener('click', function () {
       HD.set('hd-ram', ramOn ? { on: false, start: rr.start || HD.ymd(new Date()) } : { on: true, start: HD.ymd(new Date()) });
