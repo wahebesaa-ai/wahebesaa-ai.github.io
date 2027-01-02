@@ -1,0 +1,6 @@
+{
+  "id": "/dev2/", "name": "نمط حياة · الأخصائي", "short_name": "نمط الأخصائي", "lang": "ar", "dir": "rtl",
+  "start_url": "/dev2/", "scope": "/dev2/", "display": "standalone", "orientation": "portrait",
+  "background_color": "#060b18", "theme_color": "#060b18",
+  "icons": [{ "src": "../icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
