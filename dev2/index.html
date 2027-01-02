@@ -35,64 +35,42 @@ label.f{display:block;font-size:.92rem;color:var(--muted);margin-top:12px}label.
 .card{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:16px;box-shadow:0 20px 40px -24px #000}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px}.head .lnk{margin:-8px 0}
 .lnk{border:0;background:none;color:var(--accent);padding:0 4px;min-width:44px}
-.scene{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px -24px #000}
-.scene svg{display:block;width:100%;height:auto}.rain{display:none}
-.scene .over{position:absolute;inset:0 0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;color:#12302a;pointer-events:none}
-.scene.dark .over{color:#fff}.over b{display:block;font-size:1.3rem;font-weight:800;line-height:1.3}
-.badge{background:rgba(6,11,24,.8);color:var(--ink);border-radius:18px;padding:6px 14px;text-align:center;font-size:.88rem;line-height:1.35}.badge strong{display:block;font-size:1.5rem;line-height:1.2}
-.foot{background:#0c1424;padding:12px 16px;font-size:.95rem}
-.scene g[data-open]{cursor:pointer}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.tri button{border-radius:20px;padding:10px 6px;display:block;line-height:1.35;font-size:.92rem;font-weight:600}.tri b{display:block;font-size:1.6rem;font-weight:800}
 .good{color:var(--good)}.mid{color:var(--mid)}.bad{color:var(--bad)}.new{color:var(--new)}
-.tag{display:inline-block;font-size:.85rem;font-weight:700;border-radius:99px;padding:3px 11px;white-space:nowrap}
-.tag.good{background:#4ade8022}.tag.mid{background:#fbbf2422}.tag.bad{background:#fb718524}.tag.new{background:#93c5fd22}
-.person{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;background:none;border-radius:16px;padding:0;min-height:56px}
-.person .t{flex:1;min-width:0}.person .t b{display:block;font-size:1.05rem;line-height:1.4}.person .t span{display:block;font-weight:400;color:var(--muted);font-size:.92rem;line-height:1.5}
-.ring{width:54px;height:54px;flex:none}.ring circle{fill:none;stroke-width:5}.ring .b{stroke:rgba(255,255,255,.12)}.ring text{font-size:14px;font-weight:800;fill:var(--ink)}
-.need{border-top:1px solid var(--line);padding:14px 0}.head+.need{border:0;padding-top:10px}.need:last-child{padding-bottom:0}
-.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1}
+.grp{padding:16px 18px 6px}.person{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;border-radius:0;padding:13px 0}h2+.person{border:0}.person .t{flex:1;min-width:0}.person b{display:block;font-size:1.08rem;line-height:1.45}.person .t span{display:block;font-weight:400;color:var(--muted);font-size:.95rem;line-height:1.5}.chev{width:18px;height:18px;color:var(--muted);flex:none}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.15rem}.av.good{background:#4ade8026}.av.mid{background:#fbbf2426}.av.bad{background:#fb718530}.av.new{background:#93c5fd26}
+.verdict>p{color:var(--ink);margin-top:4px;font-size:1.05rem}.verdict h2{font-size:1.25rem}
+.line{margin-top:8px;font-size:1.02rem}.end{text-align:center;margin-top:20px}.wide{width:100%;margin-top:16px}.b{font-weight:700}
+.wk{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:182px;align-items:end;text-align:center;margin-top:8px}.wk div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.wk i{border-radius:8px 8px 3px 3px;background:#0f8f83}.wk i.over,.key i{background:#fb7185}.wk b{font-size:.85rem;font-weight:700;height:22px;line-height:24px}.wk small{height:26px;line-height:26px;font-size:min(.72rem,2.9vw);color:var(--muted);white-space:nowrap}.wk em{font-style:normal;font-size:.75rem;line-height:1.3;color:var(--muted);padding-bottom:6px}.wk hr{position:absolute;inset-inline:0;margin:0;border:0;border-top:2px dashed #eef6f4b0;z-index:1}
+.key{display:flex;align-items:center;gap:8px}.key i{width:12px;height:12px;border-radius:4px}
+details summary{cursor:pointer;font-weight:800;font-size:1.05rem;min-height:28px}details summary b{color:var(--accent);margin-inline-start:6px}
+.acts{display:flex;gap:8px;margin-top:12px}.acts button{flex:1}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;font-size:.92rem;padding:4px 14px}
 [aria-pressed=true]{background:var(--soft)!important;color:var(--accent)!important;border-color:var(--accent)!important}
-.cl{padding:14px 16px;margin-top:12px}.cl .mini{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}.cl .mini b{color:var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0c1424;border:1px solid var(--line);border-radius:20px;padding:4px;margin-top:16px}.seg button{border-color:transparent;background:none;border-radius:16px;padding:4px;font-size:.95rem}
 .back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);padding:0;margin-bottom:4px}
-.why{list-style:none;margin:10px 0 0;padding:0}.why li{display:flex;gap:10px;padding:4px 0;font-size:1rem}.why i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:.55em;background:currentColor}.why span{color:var(--ink)}
-.net{text-align:center;background:var(--glass);border-radius:16px;padding:12px;margin:12px 0}.net b{display:block;font-size:2rem;font-weight:800;line-height:1.2}
-.g{margin-top:14px}.g .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.g .r b{font-weight:700}.g .r span b{color:#5eead4;font-size:1.25rem;font-weight:800}.g .r span{color:var(--muted);font-size:.92rem}
-.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#22d3ee)}.bar i.burn{background:linear-gradient(90deg,#f59e0b,#f43f5e)}.bar i.over{background:#fb7185}
-.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.marks div{border-radius:14px;padding:8px 10px;background:var(--glass);font-size:.92rem;color:var(--muted);display:flex;gap:7px;align-items:center}.marks .d{background:var(--soft);color:var(--ink)}.marks i{font-style:normal;font-weight:800;color:var(--accent)}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px;text-align:center}.cal small{color:var(--muted);font-size:.8rem}
-.cal button{min-width:0;min-height:50px;padding:2px;border-radius:13px;display:grid;place-content:center;line-height:1.25;border:1px solid transparent;font-size:1rem}.cal button span{font-size:.75rem;font-weight:600;opacity:.9}
-.l0{background:rgba(255,255,255,.05);color:var(--muted)}.l1{background:#fb718540}.l2{background:#fbbf2440}.l3{background:#2dd4bf60}.cal button.sel{border:2px solid var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:var(--glass);border-radius:16px;padding:10px 12px;font-size:.88rem;color:var(--muted)}.stat b{display:block;color:var(--ink);font-size:1.25rem;font-weight:800;line-height:1.4}
 .chart{display:block;width:100%;height:auto;margin-top:14px;direction:ltr}.chart text{fill:var(--muted);font-size:12px}
-.meal{padding:0;overflow:hidden}.meal>svg{display:block;width:100%;height:auto}.meal .in{padding:14px 16px 16px}.meal ul{list-style:none;margin:10px 0 0;padding:0}.meal li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:.95rem}.meal li span:last-child{color:var(--muted)}
+.chart .v{fill:var(--ink);font-size:15px;font-weight:800}
+.mrow{display:flex;gap:14px;align-items:center}.mrow>svg{width:104px;flex:none;border-radius:18px}.mrow>div{min-width:0}
 .kc{color:var(--mid);font-weight:800;font-size:1.1rem;white-space:nowrap}
 .rev{margin-top:12px;border-radius:14px;background:var(--soft);padding:10px 14px;font-size:.95rem;display:flex;justify-content:space-between;align-items:center;gap:8px}.rev .lnk{margin:-6px 0;flex:none}
-.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.feed button{padding:0;border-radius:16px;overflow:hidden;text-align:center;font-size:.85rem;line-height:1.4}.feed svg{display:block;width:100%}.feed span{display:block;padding:5px 4px 8px}.feed small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
-.rank{display:block;width:100%;border:0;background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 0;text-align:start}.rank:first-of-type{border:0}.rank .r{display:flex;justify-content:space-between;gap:10px}.rank .r span{font-weight:400;color:var(--muted);font-size:.92rem}
-.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:155px;margin-top:14px;align-items:end;text-align:center;font-size:.8rem;color:var(--muted)}.weeks div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:3px}.weeks i{border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#22d3ee,#0f766e)}.weeks b{color:var(--ink);font-size:.92rem}
+.feed{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.feed button{padding:0;border-radius:16px;overflow:hidden;text-align:center;font-size:.85rem;line-height:1.4}.feed svg{display:block;width:100%}.feed span{display:block;padding:5px 4px 8px}.feed small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
 .empty{text-align:center;padding:26px 12px}.empty p{color:var(--muted);margin-top:4px}
 .tabs{position:fixed;inset:auto 0 0;z-index:20;background:#0a1222f2;border-top:1px solid rgba(255,255,255,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs>div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 8px}
+.tabs>div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:7px 8px}
 .tabs button{position:relative;border:0;background:none;border-radius:18px;min-height:58px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.85rem;color:var(--muted)}.tabs svg{width:24px;height:24px}
 .tabs [aria-current=page]{background:linear-gradient(135deg,#0f766e,#0369a1);color:#fff}
 .tabs em{position:absolute;top:4px;inset-inline-start:calc(50% + 8px);font-style:normal;font-size:.75rem;line-height:20px;min-width:20px;padding:0 5px;border-radius:99px;background:#fb7185;color:#2a0710;font-weight:800}
 dialog{border:1px solid var(--line);border-radius:26px;background:#101a2c;color:var(--ink);padding:20px;width:min(480px,calc(100vw - 24px));max-height:88vh;overflow:auto}dialog::backdrop{background:#03060ddd}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.warn{color:var(--mid);font-size:.92rem;margin-top:8px}
 #toast{position:fixed;z-index:60;inset:auto 16px calc(96px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:#d6fff6;color:#06302a;font-weight:700;text-align:center;border-radius:16px;padding:12px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
-@media(max-width:350px){.marks{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.sway{transform-origin:200px 250px;animation:sway 7s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-.5deg)}to{transform:rotate(.7deg)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><span class="brand">نمط حياة · الأخصائي<small class="ver">ديف2 v0.1.0</small></span><span class="tb"><span class="demo">بيانات تجريبية</span><button type="button" class="rnd" id="size" aria-label="حجم الخط">Aa</button></span></div>
+  <div class="topbar"><span class="brand">نمط حياة · الأخصائي<small class="ver">v0.2.0</small></span><button type="button" class="rnd" id="size" aria-label="حجم الخط">Aa</button></div>
   <main id="app"></main>
 </div>
-<nav class="tabs" aria-label="الأقسام"><div><button type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8M12 13c-5 0-7-3-7-8 5 0 7 3 7 8zM12 15c4 0 6-2 6-6-4 0-6 2-6 6z"/></svg><span>اليوم</span></button><button type="button" data-go="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.600 3.500 5.500"/></svg><span>الزباين</span></button><button type="button" data-go="meals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.500" width="18" height="13" rx="3"/><path d="M8 6.500 9.500 4h5L16 6.500"/><circle cx="12" cy="13" r="3.500"/></svg><span>الوجبات</span><em id="n-meals" hidden></em></button><button type="button" data-go="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><span>التقدم</span></button></div></nav>
+<nav class="tabs" aria-label="الأقسام"><div><button type="button" data-go="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.600 3.500 5.500"/></svg><span>الزباين</span></button><button type="button" data-go="meals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.500" width="18" height="13" rx="3"/><path d="M8 6.500 9.500 4h5L16 6.500"/><circle cx="12" cy="13" r="3.500"/></svg><span>الوجبات</span><em id="n-meals" hidden></em></button></div></nav>
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -102,69 +80,21 @@ dialog{border:1px solid var(--line);border-radius:26px;background:#101a2c;color:
 // stores sits under one key of its own ("akh-state") and it never reads or writes "hd-" or "auth-" keys.
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
-var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], DS = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
+var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 var MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-var MARK = ['النوم', 'الفطور', 'السناك', 'الغداء', 'الحركة', 'العشاء'], SLOT = { 1: 'الفطور', 2: 'السناك', 3: 'الغداء', 5: 'العشاء' };
-var ST = { good: 'ماشي', mid: 'بدها متابعة', bad: 'مش ماشي', 'new': 'بانتظار الربط' };
+var SLOT = { 1: 'الفطور', 2: 'السناك', 3: 'الغداء', 5: 'العشاء' };
 function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
 function today() { return add(new Date(), 0); }
 function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function ago(n) { return n === 0 ? 'اليوم' : n === 1 ? 'أمس' : n === 2 ? 'قبل يومين' : 'قبل ' + n + (n < 11 ? ' أيام' : ' يوم'); }
 function daysN(n) { return n === 1 ? 'يوم' : n === 2 ? 'يومين' : n + (n < 11 ? ' أيام' : ' يوم'); }
 function shortDate(d) { return d.getDate() + ' ' + MON[d.getMonth()]; }
-function clock(h) { var H = Math.floor(h), m = Math.round((h - H) * 60); return (H % 12 || 12) + ':' + String(m).padStart(2, '0') + (H < 12 ? ' ص' : ' م'); }
 function kg(n) { return (Math.round(n * 10) / 10).toFixed(1); }
 function avg(a) { return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : 0; }
 
 var S = { reviews: {}, notes: {}, targets: {}, added: [], size: '' };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem('akh-state')) || {}); } catch (e) {}
 function save() { try { localStorage.setItem('akh-state', JSON.stringify(S)); return true; } catch (e) { toast('ما قدرنا نحفظ على هالجهاز'); return false; } }
-
-  function drawTree(g, now, lit) {
-    var h = now.getHours() + now.getMinutes() / 60, m = now.getMonth(), s = 11;
-    function r() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-    var season = m === 11 || m < 2 ? 'w' : m < 5 ? 's' : m < 8 ? 'u' : 'a';
-    var night = h < 5.5 || h >= 19, sky = night ? ['#101d38', '#33507a'] : h < 8 ? ['#f0a878', '#fbe6c8'] : h < 16.5 ? ['#86c3e4', '#e2f1ec'] : ['#d9705a', '#f8d3a0'];
-    var hill = { w: ['#7fa67b', '#5d8b62', '#48754f'], s: ['#93b86a', '#74a052', '#588640'], u: ['#dcc584', '#c9ab62', '#b0924e'], a: ['#c2a873', '#a58a56', '#86703f'] }[season];
-    var o = '<svg viewBox="0 0 400 320" role="img" aria-label="شجرة الزيتون تبعك"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs><rect width="400" height="320" fill="url(#sk)"/>';
-    if (night) { for (var i = 0; i < 40; i++) o += '<circle cx="' + r() * 400 + '" cy="' + r() * 170 + '" r="' + (0.5 + r()) + '" fill="#fff" opacity=".8"/>'; o += '<circle cx="70" cy="120" r="17" fill="#f6efd6"/><circle cx="78" cy="115" r="15" fill="#1c2f54"/>'; }
-    else o += '<circle cx="' + (330 - (h - 6) * 23) + '" cy="' + (105 + Math.abs(h - 12.5) * 11) + '" r="20" fill="#fff3c4"/>';
-    o += '<path d="M0 226Q90 176 190 212T400 190V320H0Z" fill="' + hill[0] + '"/><path d="M0 238Q120 214 230 236T400 218" fill="none" stroke="#f3ead6" stroke-opacity=".55" stroke-width="5" stroke-dasharray="9 2 13 2 7 2"/>' +
-      '<path d="M0 252Q130 226 250 246T400 236V320H0Z" fill="' + hill[1] + '"/><path d="M0 274Q200 250 400 270V320H0Z" fill="' + hill[2] + '"/>';
-    var wood = '', leaf = '', tone = ['#7f9a6c', '#5f7f55', '#9db28c', '#4d6b49'], big = Math.max(0, Math.min(1, g));
-    var depth = 2 + Math.round(big * 4), size = 0.35 + 0.65 * big;
-    function clump(x, y, k) {
-      for (var i = 0; i < k; i++) {
-        var a = r() * 6.28, d = Math.sqrt(r()) * (12 + 8 * size), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * 0.75;
-        leaf += '<ellipse cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="' + (3.6 + 3 * size).toFixed(1) + '" ry="' + (1.4 + 1.1 * size).toFixed(1) + '" transform="rotate(' + (r() * 180 | 0) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')" fill="' + tone[r() * 4 | 0] + '"/>';
-        if (season === 'a' && r() < 0.16) leaf += '<ellipse cx="' + px.toFixed(1) + '" cy="' + (py + 4).toFixed(1) + '" rx="2.4" ry="3.2" fill="#3d2c42"/>';
-      }
-    }
-    function limb(x, y, a, len, w, d) {
-      var ex = x + Math.cos(a) * len, ey = y - Math.sin(a) * len, b = (r() - 0.5) * len * 0.5;
-      wood += '<path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Q' + ((x + ex) / 2 + b).toFixed(1) + ' ' + ((y + ey) / 2).toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" stroke-width="' + w.toFixed(1) + '"/>';
-      if (d <= 2) clump(ex, ey, d ? 4 : 9);
-      if (!d) return;
-      var sp = 0.42 + r() * 0.22;
-      limb(ex, ey, a + sp, len * (0.72 + r() * 0.1), w * 0.66, d - 1);
-      limb(ex, ey, a - sp, len * (0.72 + r() * 0.1), w * 0.62, d - 1);
-    }
-    if (big < 0.04) { wood = '<path d="M200 266Q197 252 201 236" stroke-width="3"/>'; leaf = '<ellipse cx="192" cy="238" rx="10" ry="4" transform="rotate(28 192 238)" fill="#7f9a6c"/><ellipse cx="210" cy="234" rx="10" ry="4" transform="rotate(-28 210 234)" fill="#5f7f55"/>'; }
-    else limb(200, 268, 1.57, 20 + 30 * size, 5 + 17 * big, depth);
-    o += '<ellipse cx="200" cy="270" rx="' + (16 + 70 * big) + '" ry="7" fill="#1c2a26" opacity=".22"/><g class="sway"><g fill="none" stroke="#6b5643" stroke-linecap="round">' + wood + '</g>' + leaf + '</g>';
-    if (season === 's') for (var p = 0; p < 26; p++) o += '<circle cx="' + r() * 400 + '" cy="' + (276 + r() * 40) + '" r="2.4" fill="#d43d35"/>';
-    if (season === 'w') { o += '<g class="rain" stroke="#dcebf2" stroke-opacity=".5" stroke-width="1.3">'; for (var q = 0; q < 34; q++) { var rx = r() * 400, ry = r() * 300; o += '<path d="M' + rx + ' ' + ry + 'l-3 13"/>'; } o += '</g>'; }
-    // Six flowers for today's six marks.
-    for (var f = 0; f < 6; f++) {
-      var x = 335 - f * 54, y = 296 + (f % 2) * 6;
-      o += '<path d="M' + x + ' ' + (y + 14) + 'V' + y + '" stroke="#2f4a33" stroke-width="2.5"/>';
-      if (lit[f]) { for (var t = 0; t < 5; t++) o += '<circle cx="' + (x + Math.cos(t * 1.257) * 6).toFixed(1) + '" cy="' + (y + Math.sin(t * 1.257) * 6).toFixed(1) + '" r="4.6" fill="#fff"/>'; o += '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="#f2b63c"/>'; }
-      else o += '<ellipse cx="' + x + '" cy="' + y + '" rx="3.2" ry="4.6" fill="#2f4a33"/>';
-    }
-    return o + '</svg>';
-  }
-
-
 
 // ---------- Demo data, in the same shape the client app saves ----------
 var DISH = [
@@ -229,47 +159,26 @@ function find(id) { return clients().filter(function (c) { return c.id === id; }
 
 // ---------- Is the client following the plan? ----------
 function judge(c) {
-  if (c.isNew) return { k: 'new', pct: 0, why: [['new', 'لسا ما في بيانات. بتبدأ تظهر لما ينربط تطبيقه بحسابك.']] };
+  var f = c.sex === 'f';
+  if (c.isNew) return { k: 'new', n: 0, why: [['new', 'بتظهر بياناته لما ينربط تطبيقه بحسابك'.replace('بياناته', f ? 'بياناتها' : 'بياناته').replace('تطبيقه', f ? 'تطبيقها' : 'تطبيقه')]] };
   var week = c.days.filter(function (d) { return d.ago >= 1 && d.ago <= 7; }), logged = week.filter(function (d) { return d.meals.length; });
-  var pct = Math.round(avg(week.map(function (d) { return d.marks.reduce(function (a, b) { return a + b; }, 0) / 6; })) * 100);
-  var last = c.days.filter(function (d) { return d.meals.length; }).pop(), gap = last ? last.ago : 99, over = logged.filter(function (d) { return d.kcal > c.target * 1.1; }).length;
-  var full = logged.filter(function (d) { return d.meals.length >= 3; }), floor = c.sex === 'm' ? 1500 : 1200, low = full.filter(function (d) { return d.kcal < floor; }).length;
-  var w = c.weights, diff = w.length > 1 ? w[w.length - 1].w - w[Math.max(0, w.length - 3)].w : 0, why = [], f = c.sex === 'f';
+  var n = week.reduce(function (a, d) { return a + d.meals.length; }, 0), all = week.length * 4, part = all ? n / all : 0;
+  var last = c.days.filter(function (d) { return d.meals.length; }).pop(), gap = last ? last.ago : c.since, over = logged.filter(function (d) { return d.kcal > c.target * 1.1; }).length;
+  var floor = f ? 1200 : 1500, low = logged.filter(function (d) { return d.meals.length >= 3 && d.kcal < floor; }).length;
+  var w = c.weights, diff = w.length > 1 ? w[w.length - 1].w - w[Math.max(0, w.length - 3)].w : 0, why = [], did = (f ? 'سجّلت ' : 'سجّل ') + n + ' وجبة من ' + all + ' هالأسبوع';
   if (gap >= 3) why.push(['bad', (f ? 'ما سجّلت' : 'ما سجّل') + ' ولا وجبة من ' + daysN(gap)]);
-  if (pct < 45) why.push(['bad', 'الالتزام نزل لـ ' + pct + '٪ آخر أسبوع']);
-  if (over >= 3) why.push([over >= 5 ? 'bad' : 'mid', (f ? 'طلعت' : 'طلع') + ' فوق الهدف ' + daysN(over) + ' من آخر 7']);
-  if (low >= 3) why.push(['mid', (f ? 'أكلها' : 'أكله') + ' قليل: تحت ' + floor + ' سعرة ' + daysN(low) + ' من آخر 7']);
+  else if (part < .45) why.push(['bad', did.replace(n + ' وجبة', n + ' وجبة بس')]);
+  if (over >= 3) why.push([over >= 5 ? 'bad' : 'mid', (f ? 'أكلت' : 'أكل') + ' فوق الهدف ' + daysN(over) + ' هالأسبوع']);
+  if (low >= 3) why.push(['mid', (f ? 'أكلها' : 'أكله') + ' قليل: ' + daysN(low) + ' تحت ' + floor + ' سعرة']);
   if (diff > .2) why.push(['mid', 'الوزن زاد ' + kg(diff) + ' كغ آخر أسبوعين']);
-  if (pct >= 45 && pct < 70) why.push(['mid', 'الالتزام ' + pct + '٪ آخر أسبوع']);
+  if (gap < 3 && part >= .45 && part < .65) why.push(['mid', did]);
   var k = why.some(function (x) { return x[0] === 'bad'; }) ? 'bad' : why.length ? 'mid' : 'good';
-  if (pct >= 70) why.push(['good', 'الالتزام ' + pct + '٪ آخر أسبوع']);
-  if (diff < -.2) why.push(['good', 'الوزن نزل ' + kg(-diff) + ' كغ آخر أسبوعين']);
-  return { k: k, pct: pct, gap: gap, over: over, low: low, why: why, lost: w.length ? c.w0 - w[w.length - 1].w : 0 };
+  if (k === 'good') { if (diff < -.2) why.push(['good', 'الوزن نزل ' + kg(-diff) + ' كغ آخر أسبوعين']); why.push(['good', did]); }
+  return { k: k, n: n, all: all, gap: gap, over: over, low: low, why: why, lost: w.length ? c.w0 - w[w.length - 1].w : 0 };
 }
-function label(c) { var k = c.st.k, f = c.sex === 'f'; return k === 'good' ? (f ? 'ماشية' : 'ماشي') : k === 'mid' ? 'بدها متابعة'.replace('بدها', f ? 'بدها' : 'بده') : k === 'bad' ? (f ? 'مش ماشية' : 'مش ماشي') : ST['new']; }
-function tag(c) { return '<span class="tag ' + c.st.k + '">' + label(c) + '</span>'; }
-var COL = { good: '#4ade80', mid: '#fbbf24', bad: '#fb7185', 'new': '#93c5fd' };
-function ring(c) { var L = 2 * Math.PI * 22; return '<svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle class="b" cx="27" cy="27" r="22"/><circle cx="27" cy="27" r="22" stroke="' + COL[c.st.k] + '" stroke-linecap="round" stroke-dasharray="' + L + '" stroke-dashoffset="' + L * (1 - c.st.pct / 100) + '" transform="rotate(-90 27 27)"/><text x="27" y="32" text-anchor="middle">' + (c.isNew ? '–' : c.st.pct + '%') + '</text></svg>'; }
-function person(c, line) { return '<button type="button" class="person" data-open="' + c.id + '">' + ring(c) + '<span class="t"><b>' + esc(c.name) + '</b><span>' + line + '</span></span>' + tag(c) + '</button>'; }
+function label(c) { var k = c.st.k, f = c.sex === 'f'; return k === 'good' ? (f ? 'ماشية تمام' : 'ماشي تمام') : k === 'mid' ? (f ? 'بدها متابعة' : 'بده متابعة') : k === 'bad' ? (f ? 'مش ماشية على البرنامج' : 'مش ماشي على البرنامج') : (f ? 'لسا ما بلّشت' : 'لسا ما بلّش'); }
 
 // ---------- Art ----------
-// The orchard: one olive tree per client. Green and full when on plan, thin and dry when not.
-function orchard(cs, now) {
-  var h = now.getHours() + now.getMinutes() / 60, night = h < 5.5 || h >= 19, sky = night ? ['#101d38', '#33507a'] : h < 8 ? ['#f0a878', '#fbe6c8'] : h < 16.5 ? ['#86c3e4', '#e2f1ec'] : ['#d9705a', '#f8d3a0'], s = 7;
-  function r() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-  var list = cs.slice(0, 12), per = list.length > 4 ? Math.ceil(list.length / 2) : list.length, H = list.length > 4 ? 330 : 260;
-  var o = '<svg viewBox="0 0 400 ' + H + '" role="group" aria-label="بستان الزباين"><defs><linearGradient id="os" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs><rect width="400" height="' + H + '" fill="url(#os)"/>';
-  if (night) for (var i = 0; i < 34; i++) o += '<circle cx="' + r() * 400 + '" cy="' + r() * 110 + '" r="' + (.5 + r()) + '" fill="#fff" opacity=".8"/>'; else o += '<circle cx="200" cy="72" r="18" fill="#fff3c4"/>';
-  o += '<path d="M0 140Q90 104 190 130T400 116V' + H + 'H0Z" fill="#7fa67b"/><path d="M0 200Q140 178 260 196T400 190V' + H + 'H0Z" fill="#5d8b62"/><path d="M0 262Q200 244 400 262V' + H + 'H0Z" fill="#48754f"/>';
-  var tone = { good: ['#8fae6f', '#5f8a4c', '#a9c58c', '#4d7a43'], mid: ['#b3b06a', '#948f4d', '#c9c486', '#7f8a4c'], bad: ['#a98a63', '#8a6c48', '#bd9f78', '#75583a'], 'new': ['#9fc3a0', '#7fa67b', '#b7d6b6', '#6b9a70'] };
-  list.forEach(function (c, n) {
-    var row = n < per ? 0 : 1, cnt = row ? list.length - per : per, x = 400 - (400 / cnt) * ((row ? n - per : n) + .5), y = (list.length > 4 ? [194, 292] : [212])[row], g = c.isNew ? .25 : .45 + .55 * c.st.pct / 100, k = c.st.k, leaf = '', top = y - 24 - 26 * g;
-    for (var j = 0; j < (k === 'bad' ? 20 : 30 + 50 * g); j++) { var a = r() * 6.28, q = Math.sqrt(r()), px = x + Math.cos(a) * q * (13 + 17 * g), py = top + Math.sin(a) * q * (9 + 12 * g); leaf += '<ellipse cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="5" ry="2.2" transform="rotate(' + (r() * 180 | 0) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')" fill="' + tone[k][r() * 4 | 0] + '"/>'; }
-    o += '<g data-open="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(c.name) + '، ' + label(c) + '"><rect x="' + (x - 400 / cnt / 2) + '" y="' + (y - 76) + '" width="' + 400 / cnt + '" height="98" fill="transparent"/><ellipse cx="' + x + '" cy="' + y + '" rx="26" ry="4" fill="#12261f" opacity=".3"/><path d="M' + x + ' ' + y + 'Q' + (x - 4) + ' ' + (y - 14) + ' ' + x + ' ' + top + 'M' + x + ' ' + (y - 16) + 'L' + (x + 11) + ' ' + (top + 2) + 'M' + x + ' ' + (y - 14) + 'L' + (x - 12) + ' ' + top + '" fill="none" stroke="#6b5643" stroke-width="4" stroke-linecap="round"/>' + leaf +
-      '<rect x="' + (x - 27) + '" y="' + (y + 4) + '" width="54" height="18" rx="9" fill="#0b1626" opacity=".86"/><text x="' + x + '" y="' + (y + 17.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#eef6f4">' + esc(c.name.slice(0, 7)) + '</text></g>';
-  });
-  return o + '</svg>';
-}
 // A drawn plate stands in for the client's photo in the demo.
 function plate(kind, id, wide) {
   var s = 11; for (var i = 0; i < id.length; i++) s = (s * 31 + id.charCodeAt(i)) % 99991; function r() { s = (s * 16807) % 2147483647; return s / 2147483647; } r();
@@ -295,82 +204,51 @@ function plate(kind, id, wide) {
   return '<svg viewBox="0 0 ' + W + ' ' + (wide ? 190 : 200) + '" role="img" aria-label="رسم توضيحي بدل الصورة"><rect width="' + W + '" height="200" fill="' + table + '"/><path d="M0 40H' + W + 'M0 104H' + W + 'M0 164H' + W + '" stroke="#000" stroke-opacity=".14" stroke-width="3"/><circle cx="' + (cx + 3) + '" cy="106" r="76" fill="#000" opacity=".28"/><circle cx="' + cx + '" cy="100" r="76" fill="#e9eceb"/><circle cx="' + cx + '" cy="100" r="60" fill="#dfe4e2"/>' + o + A[kind]() + '</svg>';
 }
 
-// ---------- Screens ----------
-var app = $('app'), filter = 'all', query = '', onlyNew = true, pickDay = null, shown = 8;
-function order(a, b) { var R = { bad: 0, mid: 1, 'new': 2, good: 3 }; return R[a.st.k] - R[b.st.k] || a.st.pct - b.st.pct; }
-function meals(cs) { var m = []; cs.forEach(function (c) { c.days.forEach(function (d) { if (d.ago <= 1) d.meals.forEach(function (x) { m.push(x); }); }); }); return m.sort(function (a, b) { return a.ago - b.ago || b.at - a.at; }); }
-function fresh(cs) { return meals(cs).filter(function (m) { return !S.reviews[m.id]; }); }
-function firstWhy(c) { return c.st.why.map(function (x) { return x[1]; }).filter(function (x, i) { return i < 2; }).join('، '); }
-
-function home() {
-  var cs = clients(), now = new Date(), h = now.getHours(), ok = cs.filter(function (c) { return c.st.k === 'good'; }).length, mid = cs.filter(function (c) { return c.st.k === 'mid'; }).length, bad = cs.filter(function (c) { return c.st.k === 'bad'; }).length;
-  var need = cs.filter(function (c) { return c.st.k === 'bad' || c.st.k === 'mid'; }).sort(order), fm = fresh(cs);
-  return '<div class="scene' + (h < 6 || h >= 17 ? ' dark' : '') + '">' + orchard(cs, now) + '<div class="over"><div><b>' + (h < 5 ? 'ليلة هادية' : h < 12 ? 'صباح الخير' : h < 17 ? 'نهارك سعيد' : 'مساء الخير') + '</b>' + DAYS[now.getDay()] + ' ' + shortDate(now) + '</div><div class="badge"><strong class="num">' + cs.length + '</strong>زباين</div></div><div class="foot">كل زبون زيتونة ببستانك. الخضرا ماشية، والناشفة بدها سقاية.</div></div>' +
-    '<div class="tri"><button type="button" data-f="good"><b class="num good">' + ok + '</b>ماشيين</button><button type="button" data-f="mid"><b class="num mid">' + mid + '</b>بدهم متابعة</button><button type="button" data-f="bad"><b class="num bad">' + bad + '</b>مش ماشيين</button></div>' +
-    '<section class="card"><div class="head"><h2>مين لازم تحكي معه اليوم</h2></div>' + (need.length ? need.slice(0, 4).map(function (c) { return '<div class="need">' + person(c, esc(firstWhy(c))) + '<div class="acts"><button type="button" class="primary" data-msg="' + c.id + '">' + (c.sex === 'f' ? 'ابعثلها رسالة' : 'ابعثله رسالة') + '</button><button type="button" data-open="' + c.id + '">' + (c.sex === 'f' ? 'افتح ملفها' : 'افتح ملفه') + '</button></div></div>'; }).join('') : '<div class="empty"><b>كلهم ماشيين</b><p>ما في حدا بده متابعة اليوم.</p></div>') + '</section>' +
-    '<section class="card"><div class="head"><h2>وجبات ما راجعتها <span class="muted num">' + fm.length + '</span></h2><button type="button" class="lnk" data-go="meals">الكل</button></div>' + (fm.length ? '<div class="feed">' + fm.slice(0, 3).map(function (m) { return '<button type="button" data-meal="' + m.id + '">' + plate(m.art, m.id) + '<span>' + esc(find(m.cid).name) + '<small class="num">' + SLOT[m.slot] + ' · ' + m.kcal + '</small></span></button>'; }).join('') + '</div>' : '<p class="muted">راجعتهن كلهن.</p>') + '</section>';
+// ---------- Screens: two sections, and one page per client ----------
+var app = $('app'), query = '', onlyNew = true, shown = 8;
+function order(a, b) { var R = { bad: 0, mid: 1, 'new': 2, good: 3 }; return R[a.st.k] - R[b.st.k] || a.st.n - b.st.n; }
+function meals(cs, back) { var m = []; cs.forEach(function (c) { c.days.forEach(function (d) { if (d.ago <= back) m = m.concat(d.meals); }); }); return m.sort(function (a, b) { return a.ago - b.ago || b.at - a.at; }); }
+function fresh(cs) { return meals(cs, 1).filter(function (m) { return !S.reviews[m.id]; }); }
+function row(c) { return '<button type="button" class="person" data-open="' + c.id + '"><i class="av ' + c.st.k + '">' + esc(c.name.charAt(0)) + '</i><span class="t"><b>' + esc(c.name) + '</b><span>' + esc(c.st.why[0][1]) + '</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'; }
+function group(t, k, l) { return l.length ? '<section class="card grp"><h2><span class="' + k + '">' + t + '</span> <span class="muted num">' + l.length + '</span></h2>' + l.map(row).join('') + '</section>' : ''; }
+function rows() {
+  var l = clients().filter(function (c) { return c.name.indexOf(query.trim()) !== -1; }).sort(order), by = function (k) { return l.filter(function (c) { return k.indexOf(c.st.k) !== -1; }); };
+  if (!l.length) return '<div class="card empty"><b>ما في زبون بهالاسم</b><p>جرّب اسم ثاني.</p></div>';
+  return group('مش ماشيين', 'bad', by(['bad'])) + group('بدهم متابعة', 'mid', by(['mid'])) + group('ماشيين تمام', 'good', by(['good'])) + group('لسا ما بلّشوا', 'new', by(['new']));
 }
 function clientList() {
-  var cs = clients(), n = function (k) { return cs.filter(function (c) { return c.st.k === k; }).length; };
-  return '<div class="head"><h1 tabindex="-1">الزباين</h1><button type="button" class="primary" data-add>زبون جديد</button></div><input type="search" id="q" aria-label="دوّر على زبون" placeholder="دوّر بالاسم" value="' + esc(query) + '" style="margin-top:12px"><div class="chips">' + [['all', 'الكل', cs.length], ['bad', 'مش ماشيين', n('bad')], ['mid', 'بدهم متابعة', n('mid')], ['good', 'ماشيين', n('good')]].concat(n('new') ? [['new', 'بانتظار الربط', n('new')]] : []).map(function (x) { return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (filter === x[0]) + '">' + x[1] + ' ' + x[2] + '</button>'; }).join('') + '</div><div id="list">' + rows() + '</div>';
-}
-function rows() {
-  var l = clients().filter(function (c) { return (filter === 'all' || c.st.k === filter) && c.name.indexOf(query.trim()) !== -1; }).sort(order);
-  return l.length ? l.map(function (c) {
-    var last = c.weights[c.weights.length - 1];
-    return '<div class="card cl">' + person(c, c.isNew ? 'انضاف ' + shortDate(new Date(c.at)) : 'آخر تسجيل ' + ago(c.st.gap)) + '<div class="mini"><span>الوزن <b class="num">' + kg(last.w) + '</b></span><span>' + (c.isNew ? 'الهدف <b class="num">' + c.goal + '</b>' : (c.st.lost >= 0 ? 'نزل' : 'زاد') + ' <b class="num">' + kg(Math.abs(c.st.lost)) + ' كغ</b>') + '</span><span>الهدف اليومي <b class="num">' + c.target + '</b></span></div></div>';
-  }).join('') : '<div class="card empty"><b>ما في زباين هون</b><p>جرّب اسم ثاني أو اختار «الكل».</p></div>';
+  return '<div class="head"><h1 tabindex="-1">زباينك</h1><button type="button" data-add>زبون جديد</button></div>' + (clients().length > 9 ? '<input type="search" id="q" aria-label="دوّر على زبون" placeholder="دوّر بالاسم" value="' + esc(query) + '" style="margin-top:12px">' : '') + '<div id="list">' + rows() + '</div><p class="muted end">الأسماء والأرقام تجريبية، بس عشان تشوف الشكل.</p>';
 }
 function mealCard(m, who) {
-  var rv = S.reviews[m.id], c = find(m.cid), d = add(today(), -m.ago), day = c.days.filter(function (x) { return x.ago === m.ago; })[0];
-  return '<article class="card meal" id="m-' + m.id + '">' + plate(m.art, m.id, true) + '<div class="in"><div class="head"><div><h2>' + (who ? esc(c.name) + ' · ' : '') + esc(m.name) + '</h2><p class="muted">' + SLOT[m.slot] + '، ' + (m.ago < 2 ? ago(m.ago) : DAYS[d.getDay()]) + ' ' + clock(m.at) + '</p></div><span class="kc num">' + m.kcal + ' سعرة</span></div><ul>' + m.items.map(function (i) { return '<li><span>' + esc(i[0]) + '</span><span class="num">' + i[1] + ' سعرة</span></li>'; }).join('') + '<li><span>مجموع اليوم</span><span class="num' + (day.kcal > c.target * 1.1 ? ' bad' : '') + '">' + day.kcal + ' من ' + c.target + '</span></li></ul>' +
-    (rv ? '<div class="rev"><span>' + (rv.ok ? '👍 ' : '💬 ') + esc(rv.t) + '</span><button type="button" class="lnk" data-undo="' + m.id + '">تراجع</button></div>' : '<div class="acts"><button type="button" class="primary" data-ok="' + m.id + '">👍 ممتازة</button><button type="button" data-note="' + m.id + '">اكتب ملاحظة</button></div>') + '</div></article>';
+  var rv = S.reviews[m.id], c = find(m.cid), d = add(today(), -m.ago);
+  return '<article class="card meal"><div class="mrow">' + plate(m.art, m.id) + '<div>' + (who ? '<h2>' + esc(c.name) + '</h2>' : '') + '<p' + (who ? '' : ' class="b"') + '>' + esc(m.name) + '</p><p class="muted">' + SLOT[m.slot] + '، ' + (m.ago < 2 ? ago(m.ago) : DAYS[d.getDay()] + ' ' + shortDate(d)) + '</p><p class="kc num">' + m.kcal + ' سعرة</p></div></div>' +
+    (rv ? '<div class="rev"><span>' + (rv.ok ? '👍 ' : '💬 ') + esc(rv.t) + '</span><button type="button" class="lnk" data-undo="' + m.id + '">تراجع</button></div>' : '<div class="acts"><button type="button" data-ok="' + m.id + '">👍 ممتازة</button><button type="button" data-note="' + m.id + '">اكتب ملاحظة</button></div>') + '</article>';
 }
 function mealsPage() {
-  var cs = clients(), all = meals(cs), l = onlyNew ? fresh(cs) : all;
-  return '<h1 tabindex="-1">وجبات الزباين</h1><p class="muted">وجبات اليوم وأمس. الصور هون رسومات لحد ما نربط صور الزباين الحقيقية.</p><div class="chips"><button type="button" data-new="1" aria-pressed="' + onlyNew + '">ما راجعتها ' + fresh(cs).length + '</button><button type="button" data-new="" aria-pressed="' + !onlyNew + '">الكل ' + all.length + '</button></div>' + (l.length ? l.slice(0, shown).map(function (m) { return mealCard(m, true); }).join('') + (l.length > shown ? '<button type="button" data-more style="width:100%;margin-top:16px">وجبات أقدم</button>' : '') : '<div class="card empty"><b>خلصت كل الوجبات</b><p>الوجبات الجديدة بتظهر هون.</p></div>');
+  var cs = clients(), all = meals(cs, 1), l = onlyNew ? fresh(cs) : all;
+  return '<h1 tabindex="-1">وجبات اليوم وأمس</h1><div class="chips"><button type="button" data-new="1" aria-pressed="' + onlyNew + '">لسا ما شفتها ' + fresh(cs).length + '</button><button type="button" data-new="" aria-pressed="' + !onlyNew + '">الكل ' + all.length + '</button></div>' + (l.length ? l.slice(0, shown).map(function (m) { return mealCard(m, true); }).join('') + (l.length > shown ? '<button type="button" data-more class="wide">أعرض كمان</button>' : '') + '<p class="muted end">الصور هون رسومات لحد ما نربط صور الزباين.</p>' : '<div class="card empty"><b>شفت كل الوجبات</b><p>الوجبات الجديدة بتظهر هون.</p></div>');
 }
-function progress() {
-  var cs = clients().filter(function (c) { return !c.isNew; }), lost = cs.slice().sort(function (a, b) { return b.st.lost - a.st.lost; }), W = [];
-  for (var w = 5; w >= 0; w--) { var v = []; cs.forEach(function (c) { c.days.forEach(function (d) { if (d.ago >= 1 + w * 7 && d.ago <= 7 + w * 7) v.push(d.marks.reduce(function (a, b) { return a + b; }, 0) / 6); }); }); W.push([w, Math.round(avg(v) * 100)]); }
-  var tot = cs.reduce(function (a, c) { return a + c.st.lost; }, 0);
-  return '<h1 tabindex="-1">التقدم</h1><div class="stats"><div class="stat"><b class="num">' + kg(tot) + ' كغ</b>نزلوا كلهم سوا</div><div class="stat"><b class="num">' + W[5][1] + '٪</b>التزام هالأسبوع</div><div class="stat"><b class="num">' + cs.filter(function (c) { return c.st.lost > .5; }).length + ' من ' + cs.length + '</b>وزنهم نازل</div></div>' +
-    '<section class="card"><h2>التزام الكل، أسبوع بأسبوع</h2><div class="weeks">' + W.map(function (x) { return '<div><b class="num">' + x[1] + '٪</b><i style="height:' + x[1] + 'px"></i>' + (x[0] === 0 ? 'الأخير' : x[0] === 1 ? 'قبله' : 'قبل ' + x[0]) + '</div>'; }).join('') + '</div></section>' +
-    '<section class="card"><h2 style="margin-bottom:6px">قديش قربوا من هدفهم</h2>' + lost.map(function (c) { var p = Math.max(0, Math.min(100, Math.round(c.st.lost / (c.w0 - c.goal) * 100))); return '<button type="button" class="rank" data-open="' + c.id + '/weight"><div class="r"><b>' + esc(c.name) + '</b><span class="num">' + (c.st.lost >= 0 ? 'نزل ' : 'زاد ') + kg(Math.abs(c.st.lost)) + ' من ' + kg(c.w0 - c.goal) + ' كغ</span></div><div class="bar"><i style="width:' + p + '%"></i></div></button>'; }).join('') + '</section>';
+function foodWeek(c) {
+  var f = c.sex === 'f', w = c.days.filter(function (d) { return d.ago >= 1 && d.ago <= 7; }), max = Math.max.apply(0, w.map(function (d) { return d.kcal; }).concat(c.target)) * 1.08, H = 130, steps = w.filter(function (d) { return d.steps; });
+  return '<section class="card"><h2>' + (f ? 'قديش أكلت' : 'قديش أكل') + ' آخر 7 أيام</h2><p class="muted">الخط هو ' + (f ? 'هدفها' : 'هدفه') + ': <b class="num">' + c.target + '</b> سعرة باليوم.</p><div class="wk"><hr style="bottom:' + (c.target / max * H + 48) + 'px">' + w.map(function (d) { var o = d.kcal > c.target * 1.1; return '<div>' + (d.kcal ? '<i class="' + (o ? 'over' : '') + '" style="height:' + Math.round(d.kcal / max * H) + 'px"></i>' : '<em>ما ' + (f ? 'سجّلت' : 'سجّل') + '</em>') + '<b class="num">' + (d.kcal || '–') + '</b><small>' + DAYS[d.date.getDay()] + '</small></div>'; }).join('') + '</div>' + (w.some(function (d) { return d.kcal > c.target * 1.1; }) ? '<p class="muted key"><i></i>فوق الهدف</p>' : '') + '<p class="line">👟 ' + (steps.length ? (f ? 'بتمشي' : 'بيمشي') + ' حوالي <b class="num">' + (Math.round(avg(steps.map(function (d) { return d.steps; })) / 100) * 100).toLocaleString('en') + '</b> خطوة باليوم.' : 'ما في خطوات مسجلة هالأسبوع.') + '</p></section>';
 }
 function weightChart(c) {
-  var w = c.weights; if (w.length < 2) return '<p class="muted" style="margin-top:12px">بدنا قياسين على الأقل عشان نرسم الخط.</p>';
-  var v = w.map(function (x) { return x.w; }), lo = Math.floor(Math.min.apply(0, v) - .5), hi = Math.ceil(Math.max.apply(0, v) + .5), t0 = w[0].date, t1 = w[w.length - 1].date;
-  var X = function (d) { return 35 + (d - t0) / (t1 - t0) * 305; }, Y = function (k) { return 16 + (hi - k) / (hi - lo) * 124; }, pts = w.map(function (x) { return X(x.date).toFixed(1) + ',' + Y(x.w).toFixed(1); }), o = '<svg class="chart" viewBox="0 0 380 175" role="img" aria-label="الوزن من ' + kg(v[0]) + ' إلى ' + kg(v[v.length - 1]) + ' كغ">';
-  var step = Math.max(1, Math.ceil((hi - lo) / 4)); for (var k = lo; k <= hi; k += step) o += '<path d="M25 ' + Y(k) + 'H345" stroke="#fff" stroke-opacity=".1"/><text x="352" y="' + (Y(k) + 4) + '">' + k + '</text>';
-  o += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' + w.map(function (x) { return '<circle cx="' + X(x.date) + '" cy="' + Y(x.w) + '" r="4.500" fill="#060b18" stroke="#2dd4bf" stroke-width="3"/>'; }).join('');
-  return o + '<text x="30" y="168">' + shortDate(t0) + '</text><text x="345" y="168" text-anchor="end">' + shortDate(t1) + '</text></svg>';
+  var w = c.weights; if (w.length < 2) return '';
+  var v = w.map(function (x) { return x.w; }), lo = Math.min.apply(0, v) - .4, hi = Math.max.apply(0, v) + .4, t0 = w[0].date, t1 = w[w.length - 1].date;
+  var X = function (d) { return 30 + (d - t0) / (t1 - t0) * 290; }, Y = function (k) { return 28 + (hi - k) / (hi - lo) * 74; }, n = w.length - 1;
+  return '<svg class="chart" viewBox="0 0 350 135" role="img" aria-label="الوزن من ' + kg(v[0]) + ' إلى ' + kg(v[n]) + ' كغ"><polyline points="' + w.map(function (x) { return X(x.date).toFixed(1) + ',' + Y(x.w).toFixed(1); }).join(' ') + '" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' + w.map(function (x) { return '<circle cx="' + X(x.date) + '" cy="' + Y(x.w) + '" r="4" fill="#2dd4bf"/>'; }).join('') +
+    [0, n].map(function (i) { var x = X(w[i].date); return '<text class="v" x="' + x + '" y="' + (Y(v[i]) - 12) + '" text-anchor="middle">' + kg(v[i]) + '</text><text x="' + x + '" y="128" text-anchor="middle">' + shortDate(w[i].date) + '</text>'; }).join('') + '</svg>';
 }
 function client(id, tab) {
   var c = find(id); if (!c) return '<div class="card empty"><b>هالزبون مش موجود</b><p><button type="button" data-go="clients">رجوع للزباين</button></p></div>';
-  tab = tab || 'sum'; var f = c.sex === 'f', last = c.weights[c.weights.length - 1];
-  var top = '<button type="button" class="back" data-back><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button><div class="head"><div><h1 tabindex="-1">' + esc(c.name) + '</h1><p class="muted num">' + c.age + ' سنة · ' + c.h + ' سم · ' + kg(last.w) + ' كغ</p></div>' + tag(c) + '</div><div class="acts"><button type="button" class="primary" data-msg="' + c.id + '">' + (f ? 'ابعثلها رسالة' : 'ابعثله رسالة') + '</button></div><div class="seg">' + [['sum', 'ملخص'], ['food', 'الأكل'], ['weight', 'الوزن'], ['plan', 'الخطة']].map(function (x) { return '<button type="button" data-open="' + c.id + '/' + x[0] + '" aria-pressed="' + (tab === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>', o = '';
-  if (tab === 'sum') {
-    o = '<section class="card"><h2>' + (c.isNew ? 'لسا ما بلّش' : c.st.k === 'good' ? (f ? 'ماشية على البرنامج' : 'ماشي على البرنامج') : 'ليش ' + label(c)) + '</h2><ul class="why">' + c.st.why.map(function (w) { return '<li class="' + w[0] + '"><i></i><span>' + esc(w[1]) + '</span></li>'; }).join('') + '</ul></section>';
-    if (!c.isNew) {
-      var day = c.days.filter(function (d) { return d.ago === pickDay; })[0] || (c.days[c.days.length - 1].meals.length ? c.days[c.days.length - 1] : c.days[c.days.length - 2]);
-      var cur = c.target - day.kcal, bg = Math.round(Math.min(400, Math.max(150, last.w * 3.5))), from = c.days.filter(function (d) { return d.ago < 28; }), pad = from[0].date.getDay();
-      o += '<section class="card"><h2>آخر 4 أسابيع</h2><p class="muted">اضغط على يوم عشان تشوف تفاصيله.</p><div class="cal">' + DS.map(function (x) { return '<small>' + x + '</small>'; }).join('') + '<i></i>'.repeat(pad) + from.map(function (d) { var n = d.marks.reduce(function (a, b) { return a + b; }, 0); return '<button type="button" data-day="' + d.ago + '" class="num l' + (n === 0 ? 0 : n < 3 ? 1 : n < 5 ? 2 : 3) + (d === day ? ' sel' : '') + '" aria-label="' + shortDate(d.date) + '، ' + n + ' من 6">' + d.date.getDate() + '<span>' + n + '/6</span></button>'; }).join('') + '</div></section>' +
-        '<section class="card" id="day"><h2>ميزان ' + (day.ago < 2 ? ago(day.ago) : DAYS[day.date.getDay()] + ' ' + shortDate(day.date)) + '</h2>' + (day.meals.length || day.steps ? '<div class="net"><b class="num' + (cur < 0 ? ' bad' : '') + '">' + Math.abs(cur) + '</b><span class="muted">' + (cur < 0 ? 'سعرة فوق الهدف' : 'سعرة باقي من الهدف') + '</span></div><div class="g"><div class="r"><b>🍽 أكل</b><span class="num"><b>' + day.kcal + '</b> / ' + c.target + ' سعرة</span></div><div class="bar"><i class="' + (cur < 0 ? 'over' : '') + '" style="width:' + Math.min(100, day.kcal / c.target * 100) + '%"></i></div></div><div class="g"><div class="r"><b>🔥 حرق</b><span class="num"><b>' + day.out + '</b> / ' + bg + ' سعرة</span></div><div class="bar"><i class="burn" style="width:' + Math.min(100, day.out / bg * 100) + '%"></i></div><p class="muted num">' + day.steps.toLocaleString('en') + ' خطوة</p></div>' : '<div class="net"><span class="muted">ما في ولا تسجيل بهاليوم</span></div>') + '<div class="marks">' + MARK.map(function (x, k) { return '<div class="' + (day.marks[k] ? 'd' : '') + '"><i>' + (day.marks[k] ? '✓' : '–') + '</i>' + x + '</div>'; }).join('') + '</div></section>';
-      var g = c.days.reduce(function (a, d) { return a + d.marks.reduce(function (x, y) { return x + y; }, 0); }, 0);
-      o += '<div class="scene" style="margin-top:16px">' + drawTree(Math.sqrt(g / 420), new Date(), day.marks) + '<div class="foot">' + (f ? 'زيتونتها' : 'زيتونته') + ' كبرت مع <b class="num">' + g + '</b> نقطة من ' + shortDate(c.days[0].date) + '.</div></div>';
-    }
-  } else if (tab === 'food') {
-    var ms = []; c.days.forEach(function (d) { if (d.ago <= 10) ms = ms.concat(d.meals); }); ms.sort(function (a, b) { return a.ago - b.ago || b.at - a.at; });
-    o = ms.length ? ms.slice(0, 12).map(function (m) { return mealCard(m); }).join('') : '<div class="card empty"><b>ما في وجبات</b><p>الوجبات بتظهر هون أول ما تتسجل.</p></div>';
-  } else if (tab === 'weight') {
-    var left = last.w - c.goal;
-    o = '<section class="card"><h2>الوزن</h2><div class="stats"><div class="stat"><b class="num">' + kg(c.w0) + '</b>البداية</div><div class="stat"><b class="num">' + kg(last.w) + '</b>الآن</div><div class="stat"><b class="num">' + c.goal + '</b>الهدف</div></div>' + weightChart(c) + '<p style="margin-top:8px">' + (left > 0 ? 'باقي <b class="num">' + kg(left) + ' كغ</b> للهدف.' : 'وصل الهدف.') + '</p></section>';
-  } else {
-    var fl = f ? 1200 : 1500;
-    o = '<form class="card" data-plan="' + c.id + '"><h2>هدف السعرات اليومي</h2><label class="f">سعرة باليوم<input name="t" type="number" inputmode="numeric" min="800" max="5000" required value="' + c.target + '"></label><p class="muted" style="margin-top:8px">أقل من ' + fl + ' ' + (f ? 'للنساء' : 'للرجال') + ' بده متابعة قريبة منك.</p><div class="acts"><button class="primary">احفظ الهدف</button></div></form><form class="card" data-notes="' + c.id + '"><h2>ملاحظاتي</h2><p class="muted">إلك بس، الزبون ما بيشوفها.</p><label class="f"><textarea name="n" aria-label="ملاحظاتي" maxlength="2000" placeholder="حساسية، أدوية، شو اتفقتوا عليه">' + esc(S.notes[c.id] || '') + '</textarea></label><div class="acts"><button class="primary">احفظ الملاحظات</button></div></form>' + (c.isNew ? '<button type="button" data-del="' + c.id + '" class="bad" style="width:100%;margin-top:16px">احذف الزبون</button>' : '');
-  }
-  return top + o;
+  var f = c.sex === 'f', last = c.weights[c.weights.length - 1], left = last.w - c.goal, back = '<button type="button" class="back" data-back><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  if (tab === 'food') { var ms = meals([c], 10); return back + esc(c.name) + '</button><h1 tabindex="-1">' + (f ? 'وجباتها' : 'وجباته') + '</h1>' + (ms.length ? ms.slice(0, shown).map(function (m) { return mealCard(m); }).join('') + (ms.length > shown ? '<button type="button" data-more class="wide">أعرض كمان</button>' : '') : '<div class="card empty"><b>ما في وجبات آخر 10 أيام</b></div>'); }
+  var o = back + 'الزباين</button><h1 tabindex="-1">' + esc(c.name) + '</h1><section class="card verdict ' + c.st.k + '"><h2 class="' + c.st.k + '">' + label(c) + '</h2>' + c.st.why.map(function (w) { return '<p>' + esc(w[1]) + '</p>'; }).join('') + '<div class="acts"><button type="button" class="primary" data-msg="' + c.id + '">' + (f ? 'ابعثلها رسالة' : 'ابعثله رسالة') + '</button></div></section>';
+  if (!c.isNew) o += foodWeek(c);
+  o += '<section class="card"><h2>الوزن</h2><p class="line">' + (c.isNew ? (f ? 'بلّشت' : 'بلّش') + ' على <b class="num">' + kg(c.w0) + '</b> كغ' : Math.abs(c.st.lost) < .1 ? 'الوزن ثابت' : (c.st.lost > 0 ? 'نزل' : 'زاد') + ' <b class="num">' + kg(Math.abs(c.st.lost)) + '</b> كغ من البداية') + '، ' + (left > 0 ? 'وباقي <b class="num">' + kg(left) + '</b> كغ للهدف.' : 'ووصل الهدف.') + '</p>' + weightChart(c) + '</section>';
+  if (!c.isNew) { var mm = meals([c], 10).slice(0, 3); if (mm.length) o += '<section class="card"><div class="head"><h2>' + (f ? 'آخر وجباتها' : 'آخر وجباته') + '</h2><button type="button" class="lnk" data-open="' + c.id + '/food">كلها</button></div><div class="feed">' + mm.map(function (m) { return '<button type="button" data-open="' + c.id + '/food">' + plate(m.art, m.id) + '<span>' + esc(m.name) + '</span></button>'; }).join('') + '</div></section>'; }
+  var fl = f ? 1200 : 1500;
+  return o + '<details class="card"><summary>هدف السعرات <b class="num">' + c.target + '</b></summary><form data-plan="' + c.id + '"><label class="f">سعرة باليوم<input name="t" type="number" inputmode="numeric" min="800" max="5000" required value="' + c.target + '"></label><p class="muted" style="margin-top:8px">أقل من ' + fl + ' ' + (f ? 'للنساء' : 'للرجال') + ' بده متابعة قريبة منك.</p><div class="acts"><button class="primary">احفظ الهدف</button></div></form></details><details class="card"' + (S.notes[c.id] ? ' open' : '') + '><summary>ملاحظاتي الخاصة</summary><form data-notes="' + c.id + '"><label class="f"><textarea name="n" aria-label="ملاحظاتي الخاصة" maxlength="2000" placeholder="حساسية، أدوية، شو اتفقتوا عليه">' + esc(S.notes[c.id] || '') + '</textarea></label><div class="acts"><button class="primary">احفظ الملاحظات</button></div></form></details>' + (c.isNew ? '<button type="button" data-del="' + c.id + '" class="bad wide">احذف الزبون</button>' : '');
 }
 
 // ---------- Messages ----------
@@ -380,41 +258,37 @@ function draft(c) {
   if (s.gap >= 3) return 'مرحبا ' + n + '، صار ' + daysN(s.gap) + ' ما شفت ' + (f ? 'تسجيلك' : 'تسجيلك') + '. كل شي تمام؟ ' + (f ? 'ابدئي' : 'ابدأ') + ' بوجبة وحدة اليوم وبنكمل من هناك.';
   if (s.low >= 3) return 'مرحبا ' + n + '، لاحظت إن ' + 'أكلك قليل هالأسبوع. الأكل القليل كثير بيتعبك. ' + (f ? 'احكيلي' : 'احكيلي') + ' كيف حاسس' + (f ? 'ة' : '') + '، وبنزبط الوجبات سوا.';
   if (s.over >= 3) return 'مرحبا ' + n + '، هالأسبوع كان في كم يوم فوق الهدف، وعادي بصير. شو أكثر وجبة صعبة ' + (f ? 'عليكي' : 'عليك') + '؟ خلينا نلاقيلها بديل.';
-  if (s.k === 'good') return 'مرحبا ' + n + '، شغل مرتب! التزامك ' + s.pct + '٪ هالأسبوع. ' + (f ? 'كملي' : 'كمل') + ' هيك.';
-  return 'مرحبا ' + n + '، كيف ماشي البرنامج معك؟ لاحظت إن الالتزام خفّ شوي. شو اللي صعب ' + (f ? 'عليكي' : 'عليك') + ' هالأيام؟';
+  if (s.k === 'good') return 'مرحبا ' + n + '، شغل مرتب! سجّلت ' + s.n + ' وجبة من ' + s.all + ' هالأسبوع. ' + (f ? 'كملي' : 'كمل') + ' هيك.';
+  return 'مرحبا ' + n + '، كيف ماشي البرنامج معك؟ لاحظت إن تسجيل الوجبات خفّ شوي. شو اللي صعب ' + (f ? 'عليكي' : 'عليك') + ' هالأيام؟';
 }
 var dlg = $('dlg');
 function open(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); }
 function msgBox(c) { open('<h2 id="dlg-t">رسالة لـ' + esc(c.name) + '</h2><p class="muted">عدّلها زي ما بدك. ما بتنبعث إلا لما تبعثها أنت من واتساب.</p><label class="f"><textarea id="msg" aria-label="نص الرسالة">' + esc(draft(c)) + '</textarea></label><div class="acts"><button type="button" class="primary" data-wa="' + c.id + '">افتح واتساب</button><button type="button" data-copy>انسخ</button></div><button type="button" class="lnk" data-x style="width:100%;margin-top:6px">إغلاق</button>'); }
 function noteBox(id) { open('<form data-review="' + id + '"><h2 id="dlg-t">ملاحظة على الوجبة</h2><div class="chips" style="flex-wrap:wrap">' + ['الكمية كبيرة شوي', 'زيد الخضار', 'ناقصها بروتين', 'خفف الزيت', 'خفف السكر'].map(function (t) { return '<button type="button" data-q="' + t + '">' + t + '</button>'; }).join('') + '</div><label class="f"><textarea id="rv" aria-label="الملاحظة" maxlength="400" required placeholder="اكتب ملاحظتك"></textarea></label><div class="acts"><button class="primary">احفظ</button><button type="button" data-x>إلغاء</button></div></form>'); }
-function addBox() { open('<form data-newc><h2 id="dlg-t">زبون جديد</h2><label class="f">الاسم<input name="name" required maxlength="40" autocomplete="off"></label><label class="f">رقم الواتساب، مع مقدمة البلد<input name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="970..."></label><div class="two"><label class="f">الجنس<select name="sex"><option value="f">أنثى</option><option value="m">ذكر</option></select></label><label class="f">العمر<input name="age" type="number" inputmode="numeric" min="18" max="100" required></label><label class="f">الطول (سم)<input name="h" type="number" inputmode="decimal" min="120" max="230" required></label><label class="f">الوزن (كغ)<input name="w" type="number" inputmode="decimal" step="0.1" min="35" max="350" required></label><label class="f">الوزن الهدف<input name="goal" type="number" inputmode="decimal" step="0.1" min="35" max="350" required></label><label class="f">النشاط<select name="act"><option value="1.2">قليل</option><option value="1.375" selected>خفيف</option><option value="1.55">متوسط</option><option value="1.725">عالي</option></select></label></div><p class="muted" style="margin-top:10px">بنحسبله هدف سعرات أولي، وبتقدر تعدّله من «الخطة».</p><div class="acts"><button class="primary">أضف الزبون</button><button type="button" data-x>إلغاء</button></div></form>'); }
+function addBox() { open('<form data-newc><h2 id="dlg-t">زبون جديد</h2><label class="f">الاسم<input name="name" required maxlength="40" autocomplete="off"></label><label class="f">رقم الواتساب، مع مقدمة البلد<input name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="970..."></label><div class="two"><label class="f">الجنس<select name="sex"><option value="f">أنثى</option><option value="m">ذكر</option></select></label><label class="f">العمر<input name="age" type="number" inputmode="numeric" min="18" max="100" required></label><label class="f">الطول (سم)<input name="h" type="number" inputmode="decimal" min="120" max="230" required></label><label class="f">الوزن (كغ)<input name="w" type="number" inputmode="decimal" step="0.1" min="35" max="350" required></label><label class="f">الوزن الهدف<input name="goal" type="number" inputmode="decimal" step="0.1" min="35" max="350" required></label><label class="f">النشاط<select name="act"><option value="1.2">قليل</option><option value="1.375" selected>خفيف</option><option value="1.55">متوسط</option><option value="1.725">عالي</option></select></label></div><p class="muted" style="margin-top:10px">بنحسبله هدف سعرات أولي، وبتقدر تعدّله من ملفه.</p><div class="acts"><button class="primary">أضف الزبون</button><button type="button" data-x>إلغاء</button></div></form>'); }
 var tt; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { $('toast').classList.remove('on'); }, 2200); }
 function copy(t) { var ok = function () { toast('انتسخت الرسالة'); }, old = function () { var a = $('msg'); a.focus(); a.select(); try { document.execCommand('copy') ? ok() : toast('ما انتسخت. حدد النص وانسخه بإيدك'); } catch (e) { toast('ما انتسخت. حدد النص وانسخه بإيدك'); } }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old(); }
 
 // ---------- Navigation ----------
-function route() { var p = location.hash.slice(1).split('/'); return { page: p[0] || 'home', id: p[1], tab: p[2] }; }
+function route() { var p = location.hash.slice(1).split('/'); return { page: p[0] || 'clients', id: p[1], tab: p[2] }; }
 function draw(keep) {
-  var r = route(), y = scrollY, P = { home: home, clients: clientList, meals: mealsPage, progress: progress };
-  app.innerHTML = r.page === 'c' ? client(r.id, r.tab) : (P[r.page] || home)();
-  var cur = r.page === 'c' ? 'clients' : P[r.page] ? r.page : 'home';
+  var r = route(), y = scrollY, P = { clients: clientList, meals: mealsPage };
+  app.innerHTML = r.page === 'c' ? client(r.id, r.tab) : (P[r.page] || clientList)();
+  var cur = r.page === 'meals' ? 'meals' : 'clients';
   document.querySelectorAll('.tabs button').forEach(function (b) { if (b.dataset.go === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   var n = fresh(clients()).length; $('n-meals').hidden = !n; $('n-meals').textContent = n;
   scrollTo(0, keep ? y : 0);
 }
-var prev = '';
-addEventListener('hashchange', function () { var r = route(), same = r.page === 'c' && prev === r.id; if (!same) pickDay = null; prev = r.page === 'c' ? r.id : ''; shown = 8; draw(same); });
+addEventListener('hashchange', function () { shown = 8; draw(); });
 function go(h) { if (location.hash === '#' + h) draw(); else location.hash = h; }
 function review(id, v) { if (v) S.reviews[id] = v; else delete S.reviews[id]; if (save()) toast(v ? 'انحفظت مراجعتك' : 'رجعت لغير المراجَعة'); draw(true); }
 document.addEventListener('click', function (e) {
-  var b = e.target.closest('button,[data-open]'); if (!b) return; var d = b.dataset;
-  if (d.open) { var same = route().page === 'c'; if (same) history.replaceState(null, '', '#c/' + d.open), draw(true); else go('c/' + d.open); }
+  var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.open) go('c/' + d.open);
   else if (d.go) { shown = 8; go(d.go); }
-  else if ('back' in d) go('clients');
-  else if (d.f) { filter = d.f; if (route().page === 'clients') draw(true); else go('clients'); }
-  else if (d.meal) { onlyNew = true; shown = 8; go('meals'); setTimeout(function () { var m = $('m-' + d.meal); if (m) m.scrollIntoView({ block: 'start' }); }, 60); }
+  else if ('back' in d) go(route().tab ? 'c/' + route().id : 'clients');
   else if ('new' in d) { onlyNew = !!d['new']; shown = 8; draw(true); }
   else if ('more' in d) { shown += 8; draw(true); }
-  else if (d.day) { pickDay = +d.day; draw(true); $('day').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   else if (d.ok) review(d.ok, { ok: 1, t: 'ممتازة' });
   else if (d.undo) review(d.undo, null);
   else if (d.note) noteBox(d.note);
@@ -428,7 +302,6 @@ document.addEventListener('click', function (e) {
   else if ('x' in d) dlg.close();
   else if (b.id === 'size') { S.size = S.size ? '' : 'l'; save(); document.documentElement.dataset.size = S.size; }
 });
-document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[data-open]')) { e.preventDefault(); go('c/' + e.target.dataset.open); } });
 dlg.addEventListener('click', function (e) { if (e.target === dlg) { var r = dlg.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) dlg.close(); } });
 document.addEventListener('input', function (e) { if (e.target.id === 'q') { query = e.target.value; $('list').innerHTML = rows(); } });
 document.addEventListener('submit', function (e) {
@@ -441,10 +314,10 @@ document.addEventListener('submit', function (e) {
     var w = +v.get('w'), h = +v.get('h'), age = +v.get('age'), sex = v.get('sex'), goal = +v.get('goal');
     var keep = (10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161)) * +v.get('act'), lose = goal < w && w / Math.pow(h / 100, 2) >= 25, tg = Math.round(lose ? Math.max(keep - 550, Math.min(keep, sex === 'm' ? 1500 : 1200)) : keep);
     var c = { id: 'n' + Date.now(), name: n, phone: String(v.get('phone') || ''), sex: sex, age: age, h: h, w0: w, goal: goal, target0: tg, at: Date.now() };
-    S.added.push(c); if (!save()) { S.added.pop(); return; } dlg.close(); filter = 'all'; query = ''; go('c/' + c.id); toast('انضاف ' + n);
+    S.added.push(c); if (!save()) { S.added.pop(); return; } dlg.close(); query = ''; go('c/' + c.id); toast('انضاف ' + n);
   }
 });
-document.documentElement.dataset.size = S.size; prev = route().page === 'c' ? route().id : ''; draw();
+document.documentElement.dataset.size = S.size; draw();
 })();
 
 </script>
